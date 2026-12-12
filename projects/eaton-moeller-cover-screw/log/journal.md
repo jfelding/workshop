@@ -19,3 +19,10 @@ OCCT returned an empty `tooth & envelope` without an error for the Ø9.4 gauge, 
 one pitch below the shoulder. Starting it 1.37 pitches below fixed it. `threaded_end` now retries other
 offsets and raises if the thread is ever missing. The gauge picture showed it; the volume alone would not
 have.
+
+## 2026-12-12 Rescaled to 56 mm
+
+Owner: "it may be closer to 9 mm and 56 mm, not sure". Overall / thread major is 6.2 on the side photo, and
+56 / 9 = 6.2, so the two readings agree with each other and with the photo. Rescaled by 56/55 (+1.8 %).
+`measurements.py` now stores the pixel counts and derives mm from `OVERALL_L`. Thread estimate 9.05
+(modelled 8.75); gauges 8.35 / 8.75 / 9.15 / 9.55.
