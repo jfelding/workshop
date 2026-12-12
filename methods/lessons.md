@@ -38,3 +38,13 @@ somewhere, not seen here).
 - [U] 2026-11-27, same. **Random PETG blobs with dry filament and 0.95 flow point at travels, not flow.** Orca's
   `reduce_infill_retraction` let ~1,500 travels per part cross the infill without retracting or lifting. Now off
   in the PETG profile; not yet confirmed by a print.
+
+## CAD kernel
+
+- [O] 2026-12-12, Eaton cover screw. **OCCT can return an empty boolean without an error.** A swept helical
+  thread tooth intersected with a revolved envelope came back with zero volume for one diameter. The helix
+  had started exactly one pitch below the envelope's shoulder, so a profile vertex landed on an envelope edge.
+  Starting at 1.37 pitches fixed it. After a boolean that should add material, assert the result has
+  volume, and look at the picture: the volume of a whole multi-part job hid the missing thread.
+- [O] 2026-12-12, same. `workshop.cad.printability.layers` fails with "unclosed section" when a slice height
+  lands exactly on an edge (a 0.5 mm chamfer with 0.2 mm layers sampled at 0.5). Put such edges off the layer midpoints.

@@ -5,6 +5,7 @@ requires-python = ">=3.12"
 [manifest]
 members = [
     "dyson-ontrac-bose-qc-ultra-adapter",
+    "eaton-moeller-cover-screw",
     "workshop",
 ]
 
@@ -343,6 +344,17 @@ requires-dist = [
     { name = "trimesh", specifier = ">=4.4" },
     { name = "workshop", extras = ["cad"], editable = "." },
 ]
+
+[[package]]
+name = "eaton-moeller-cover-screw"
+version = "0.1.0"
+source = { virtual = "projects/eaton-moeller-cover-screw" }
+dependencies = [
+    { name = "workshop", extra = ["cad"] },
+]
+
+[package.metadata]
+requires-dist = [{ name = "workshop", extras = ["cad"], editable = "." }]
 
 [[package]]
 name = "executing"

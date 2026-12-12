@@ -1,0 +1,57 @@
+{
+  "part": "thread_gauges",
+  "thread_major_modelled": [
+    8.2,
+    8.6,
+    9.0,
+    9.4
+  ],
+  "overhangs": [
+    {
+      "steeper_than_45_mm2": 18.26,
+      "flat_ceilings_mm2": 0.0
+    },
+    {
+      "steeper_than_45_mm2": 21.25,
+      "flat_ceilings_mm2": 0.0
+    },
+    {
+      "steeper_than_45_mm2": 24.22,
+      "flat_ceilings_mm2": 0.0
+    },
+    {
+      "steeper_than_45_mm2": 26.34,
+      "flat_ceilings_mm2": 0.0
+    }
+  ],
+  "mesh": {
+    "triangles": 119412,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 4,
+    "signed_volume_mm3": 5766.242,
+    "component_bottoms_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "layers": {
+    "stl": "thread_gauges.stl",
+    "layer_height_mm": 0.2,
+    "first_layer_height_mm": 0.2,
+    "reference_line_width_mm": 0.42,
+    "layers_sampled": 92,
+    "first_layer_material_area_mm2": 695.51,
+    "first_layer_connected_regions": 4,
+    "new_islands_without_previous_layer_overlap": [],
+    "max_downward_surface_angle_from_vertical_deg": 76.266,
+    "worst_layer_boundary_offset_mm": 0.206411,
+    "worst_offset_layer": 3,
+    "approx_line_overlap_at_worst_offset_percent": 50.9,
+    "max_area_outside_45deg_layer_envelope_mm2": 0.711995,
+    "limits": "Footprint geometry only; does not simulate beads, cooling, infill or adhesion."
+  }
+}
