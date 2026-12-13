@@ -9,12 +9,15 @@ import json
 import sys
 from pathlib import Path
 
-from build123d import Box, Cone, Pos
+import math
+
+from build123d import Cone, Cylinder, Pos, RegularPolygon, extrude
 
 from workshop.cad.checks import fits_bed, overhangs, probe
 from workshop.cad.export import export
 from workshop.cad.preview import preview
 from workshop.cad.printability import layers, mesh_check
+from workshop.fits import process
 from workshop.measure import dims
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -40,12 +43,18 @@ def head_and_shank(z_shoulder):
                      (R_SHANK, Z_COLLAR), (R_SHANK, z_shoulder)])
 
 
-def cross_recess():
-    """Combination cross: two slots for a flat blade, a cone in the middle for a PH2 point."""
-    d, span, w = dim('CROSS_DEPTH'), dim('CROSS_SPAN'), dim('CROSS_W')
-    arms = Box(span, w, d * 2) + Box(w, span, d * 2)               # from z = -d to d; the head starts at 0
-    centre = Pos(0, 0, d / 2) * Cone(1.9, 0.6, d)                  # Ø3.8 at the face to Ø1.2 at the floor
-    return arms + centre, d
+HEX_AF = dim('HEX_KEY_AF') + process('neptune-3-pro', 'petg', 0.4).hole_shrink + dim('HEX_SLIP')
+HEX_RC = HEX_AF / math.sqrt(3)          # centre to corner
+
+
+def hex_socket():
+    """Hex socket opening onto the bed: full flats to HEX_FLAT_DEPTH, then a 45° point (blunted to Ø0.6: a sharp apex
+    tessellates into a degenerate triangle), so the roof prints without a bridge. A 0.4 mm 45° chamfer at the mouth takes the elephant foot."""
+    d = dim('HEX_FLAT_DEPTH')
+    prism = extrude(RegularPolygon(HEX_AF / 2, 6, major_radius=False), amount=d + HEX_RC + 2).moved(Pos(0, 0, -1))
+    shape = Pos(0, 0, (d - 1) / 2) * Cylinder(HEX_RC + 1, d + 1) + Pos(0, 0, d + (HEX_RC - 0.3) / 2) * Cone(HEX_RC, 0.3, HEX_RC - 0.3)
+    mouth = Pos(0, 0, -0.5) * Cone(HEX_RC + 0.9, HEX_RC - 0.1, 1.0)    # 45°: 0.4 wider than the corners at z = 0
+    return (prism & shape) + mouth, d
 
 
 def build():
@@ -53,19 +62,22 @@ def build():
     body = head_and_shank(z_shoulder) + threaded_end(
         z_shoulder, dim('OVERALL_L'), R_SHANK, MAJOR, MINOR, dim('THREAD_PITCH'),
         dim('TIP_D'), dim('TIP_CONE_HALF_ANGLE'), dim('SHOULDER_CHAMFER'))
-    recess, d = cross_recess()
+    recess, d = hex_socket()
     return body - recess, d
 
 
 if __name__ == '__main__':
     part, depth = build()
     assert fits_bed(part, BED)
-    span = dim('CROSS_SPAN')
     report = {
         'part': 'screw', 'overall_mm': round(part.bounding_box().size.Z, 2), 'volume_mm3': round(part.volume, 1),
         'thread_major_modelled': MAJOR, 'thread_minor_modelled': MINOR,
-        'wall_head_beyond_cross_arm_mm': round(probe(part, (span / 2 - 0.01, 0, 1), (R_HEAD + 1, 0, 1)), 2),
-        'floor_under_cross_mm': round(probe(part, (0, 0, depth - 0.01), (0, 0, Z_HEAD + 1)), 2),
+        'hex_socket_af_modelled': round(HEX_AF, 2),
+        'wall_head_at_hex_corner_mm': round(min(
+            probe(part, (0.99 * HEX_RC * math.cos(a), 0.99 * HEX_RC * math.sin(a), 2),
+                  ((R_HEAD + 1) * math.cos(a), (R_HEAD + 1) * math.sin(a), 2))
+            for a in [math.radians(15 * i) for i in range(24)]), 2),
+        'material_above_socket_point_mm': round(probe(part, (0, 0, depth + HEX_RC - 0.01), (0, 0, Z_HEAD + 1)), 2),
         'overhangs': {k: round(v, 2) for k, v in overhangs(part).items()},
     }
     stl = export('screw', part, OUT, tolerance=0.01, angular_tolerance=0.1)

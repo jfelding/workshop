@@ -22,13 +22,10 @@ Axis convention: z along the screw, 0 at the top face of the head, positive towa
 OVERALL_L = 56.0            # owner's rough reading, 2026-12-12 (see above); 3230 px on the side photo after
                             #   correcting the head's end-face perspective (raw 3250-3266)
 _PX = 3230 / OVERALL_L      # side photo, px per mm (57.7 at 56 mm)
-_HEAD_PX_END = 392          # end photo (images/drive-end.jpg): the head's diameter, 390-395 px
 
 # --- estimated from photos (not measured; see the docstring) --------------------------------
 HEAD_D = round(666 / _PX, 2)        # 662-670 px
 HEAD_L = round(616 / _PX, 2)        # 602 px between the faces, 630 px with the rounded end rim
-CROSS_SPAN = round(HEAD_D * 236 / _HEAD_PX_END, 2)  # end photo: tip to tip of the worn cross, 220-255 px
-CROSS_W = round(HEAD_D * 59 / _HEAD_PX_END, 2)      # end photo: arm width where not chewed, 52-60 px
 
 COLLAR_D = round(464 / _PX, 2)      # plain collar under the head, 445-480 px; slight draft taper
 COLLAR_L = round(223 / _PX, 2)      # head underside x≈3080 to the flute ends x≈2850-2880
@@ -49,6 +46,10 @@ THREAD_CLEARANCE = 0.3      # diametral, taken off major and minor. Printed shaf
                             #   external-thread fit, so this is a choice; thread_gauges.stl tests it.
 GAUGE_STEPS = (-0.4, 0.0, 0.4, 0.8)   # thread gauges: major diameter relative to the screw's. The modelled
                             #   screw sits 0.3 under the estimate, so the gauges run 0.7 under to 0.5 over it
-CROSS_DEPTH = 4.0           # deep enough for a PH2 or a 1.2 mm flat blade to bite in printed plastic
+HEX_KEY_AF = 6.0            # drive: a 6 mm hex key (Allen). Not the original's cross, which cams out and chews
+                            #   printed plastic. 6 rather than 5 puts the flats further out (less pressure on
+                            #   the plastic) and still leaves 2.3 mm of head wall at the corners
+HEX_SLIP = 0.1              # added to the PETG hole shrink so the key slides in; a tight socket takes the key tapped in
+HEX_FLAT_DEPTH = 6.0        # depth of full hex flats; above them the socket closes in a 45° point (no bridge head-down)
 SHOULDER_CHAMFER = 45.0     # the thread's shank-side shoulder faces down when printed head-down; a 45°
                             #   cone under it prints without support (the original has a flat step)

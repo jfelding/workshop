@@ -26,3 +26,12 @@ Owner: "it may be closer to 9 mm and 56 mm, not sure". Overall / thread major is
 56 / 9 = 6.2, so the two readings agree with each other and with the photo. Rescaled by 56/55 (+1.8 %).
 `measurements.py` now stores the pixel counts and derives mm from `OVERALL_L`. Thread estimate 9.05
 (modelled 8.75); gauges 8.35 / 8.75 / 9.15 / 9.55.
+
+## 2026-12-13 Hex socket instead of the cross
+
+The owner does not need the original drive. Compared orientations and drives for printing. Head-down
+stays: it gives the best thread and needs no support. Lying or tilted is stronger in twisting but puts
+support scars on the thread. Chose a 6 mm hex socket, modelled 6.25 AF (PETG hole shrink 0.15 + 0.1), with
+flats 6 mm deep and a 45° pointed roof. Bridged area went from 21 to 0.3 mm². The worst layer overhang
+outside the 45° rule went from 15.8 to 0.1 mm². Head wall at the corners is 2.2 mm. A sharp cone apex
+tessellated into a degenerate triangle (mesh_check caught it), so the point is blunted to Ø0.6.

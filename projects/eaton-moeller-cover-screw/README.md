@@ -28,7 +28,7 @@ the box, and the shank must stay thinner than the lid hole.
 
 | Picture | Part | File | How many | Notes |
 |---|---|---|---|---|
-| <img src="exports/screw.png" width="200"> | Screw | `exports/screw.stl` / `.step` | as needed | 11.6 × 56 mm. Thread modelled at Ø8.75 (9.05 estimated, less 0.3 clearance). Round shank instead of the original's flutes, for torsional strength. Combination cross recess, 4 mm deep, for a PH2 or a flat blade |
+| <img src="exports/screw.png" width="200"> | Screw | `exports/screw.stl` / `.step` | as needed | 11.6 × 56 mm. Thread modelled at Ø8.75 (9.05 estimated, less 0.3 clearance). Round shank instead of the original's flutes, for torsional strength. 6 mm hex socket (Allen key) instead of the original cross |
 | <img src="exports/thread_gauges.png" width="200"> | Thread gauges | `exports/thread_gauges.stl` / `.step` | 1 set | Four short copies of the threaded end. The notches count the size: 1 = Ø8.35, 2 = Ø8.75 (the screw), 3 = Ø9.15, 4 = Ø9.55 |
 
 ## Printing
@@ -53,10 +53,22 @@ uv run python cad/thread_gauges.py    # exports/thread_gauges.{stl,step,png}
 ./check.sh                            # everything, plus the pictures check
 ```
 
-Checks (from `exports/checks.json`): 2.3 mm of head wall outside the cross arms, a 7.7 mm floor under the
-recess, a watertight STL, and no layer starting in mid-air. The only flat overhang is the recess roof, a
-1.7 mm bridge (21 mm²). The thread's flanks are a cosine profile no steeper than 45°. Under the thread's
-shoulder is a 45° cone where the original has a flat step; that step would face down when printed.
+Checks (from `exports/checks.json`): 2.2 mm of head wall at the hex socket's corners, a watertight STL, and
+no layer starting in mid-air. Nothing needs support, and almost nothing is bridged (0.3 mm²). The socket
+ends in a 45° point instead of a flat roof. The thread's flanks are a cosine profile no steeper than 45°.
+Under the thread's shoulder is a 45° cone where the original has a flat step; that step would face down
+when printed.
+
+### Why a hex socket, and why head down
+
+A cross recess lets the driver cam out, and its thin arms chew up in printed plastic (the original's
+already has). A 6 mm hex key does not cam out, centres itself and spreads the load over six flats far from
+the centre. Opening onto the bed, its walls print as plain holes. The socket is modelled at 6.25 across flats
+(PETG's measured 0.15 hole shrink plus 0.1 slip). If it is tight, tap the key in.
+
+Head down gives the cleanest thread and needs no supports. Printed lying down or tilted, the screw would
+be much stronger in twisting, but supports would scar the thread, the one surface that has to fit. A
+plastic thread in a plastic boss strips long before a Ø7.5 PETG shank at 100 % infill twists off.
 
 ## What I would change
 
