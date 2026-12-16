@@ -4,6 +4,7 @@
     workshop-print preview [JOB]        time, grams, layers and heater targets of a sliced job
     workshop-print status               busy or idle, progress, temperatures
     workshop-print materials            what filament is loaded in each feeder slot
+    workshop-print watch                after Send: wait until layer 1 prints, or stop on the printer's alert
     workshop-print open [JOB]           the sliced job as a project in Bambu Studio, ready for "Print plate"
     workshop-print send --no-start      refuses: the printer takes jobs only from Bambu Studio
     workshop-print start                refuses: same; send and start go through Bambu Studio's window
@@ -13,6 +14,7 @@ import datetime
 import json
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from workshop.printing import bambu
@@ -60,6 +62,32 @@ def _preview(job):
             print(f"    WARNING: {p['warning']}")
 
 
+def watch(minutes=20.0, every=15.0, fetch=None, sleep=time.sleep, clock=time.monotonic):
+    """Follow a just-sent job through the start routine. 0: layer 1 is printing; 1: an alert or stop; 2: timed out."""
+    fetch = fetch or bambu.fetch_report
+    end, last = clock() + minutes * 60, None
+    while True:
+        report = fetch()
+        st = bambu.status(report)
+        line = (f"{st['state']}, stage {st['stage']}, layer {st['layer'][0]}/{st['layer'][1]}, "
+                f"{st['remaining_min']} min left" + "".join(f"; {a}" for a in st["alerts"]))
+        if line != last:
+            print(f"{datetime.datetime.now():%H:%M:%S} {line}", flush=True)
+            last = line
+        verdict = bambu.start_verdict(report)
+        if verdict == "printing":
+            print("layer 1 is printing with no alert")
+            return 0
+        if verdict == "fault":
+            print("STOPPED: the printer reports a problem or the job is not running. Look at Bambu Studio's "
+                  "Device tab or the printer's screen, and tell the person; do not resume or reprint yourself")
+            return 1
+        if clock() >= end:
+            print(f"still not at layer 1 after {minutes:g} min: look at Bambu Studio's Device tab")
+            return 2
+        sleep(every)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="workshop-print", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -72,6 +100,8 @@ def main(argv=None):
     sub.add_parser("open").add_argument("job", nargs="?")
     for name in ("status", "materials"):
         sub.add_parser(name).add_argument("--json", action="store_true")
+    w = sub.add_parser("watch")
+    w.add_argument("--minutes", type=float, default=20.0, help="give up after this long (default 20)")
     sub.add_parser("send").add_argument("--no-start", action="store_true")
     sub.add_parser("start")
     a = ap.parse_args(argv)
@@ -104,6 +134,8 @@ def main(argv=None):
                 print(f"opened {project} in Bambu Studio")
             print(f"before Print plate, check the Strength tab shows {_strength(job) or 'the walls and infill the part needs'}")
             print("nothing was sent to the printer")
+        elif a.cmd == "watch":
+            return watch(a.minutes)
         elif a.cmd in ("status", "materials"):
             report = bambu.fetch_report()
             data = bambu.status(report) if a.cmd == "status" else {
@@ -117,8 +149,10 @@ def main(argv=None):
                       f"feeding from slot {data['active_slot']}")
                 print(f"local commands: {'locked (Developer mode off)' if data['commands_locked'] else 'open'}; "
                       f"local video: {'on' if data['local_video'] else 'off'}")
-                if data["errors"]:
-                    print(f"error codes: {data['errors']}")
+                if not bambu.is_idle(report) and data["stage"] not in (None, 0):
+                    print(f"stage {data['stage']}: not printing yet (start routine) or paused")
+                for alert in data["alerts"]:
+                    print(f"ALERT: {alert}")
             else:
                 for t in data["tools"]:
                     print(f"tool {t['slot']}: {t['nozzle_mm']} mm {t['hotend']}, holds {t['preset'] or 'nothing'} "

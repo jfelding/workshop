@@ -4,6 +4,9 @@ Versions of the `workshop` library (`src/workshop`). Knowledge files and project
 
 ## Unreleased
 
+- `workshop-print watch`: follows a just-sent job through the P3C's start routine; exit 0 when layer 1 prints
+  with no alert, 1 on an alert, pause or stop, 2 after 20 min. `status` now prints the printer's alerts
+  (`print_error` and HMS, as Bambu Studio writes the codes) and the stage while it is not printing.
 - `workshop-print slice` now names the job's non-stock process settings in `job.3mf`
   (`different_settings_to_system`, found by comparing with the `*-stock` profile of the same preset name).
   Without it Bambu Studio showed the stock preset on *Open Project*: 2 walls for a 4-wall job.

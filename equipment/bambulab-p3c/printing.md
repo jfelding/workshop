@@ -61,7 +61,10 @@ number in a doc, a log or an earlier session is history, not the current state.
 3. The plate is the Textured PEI one: it is the only plate the workshop has (the owner, 2026-12-16), so do
    not ask. The printer does not report the plate; if another is ever bought, ask again from then on.
 4. A person says the plate is clear, for this job. **Check it in the camera**: Bambu Studio's Device tab
-   shows the plate live, from anywhere through Bambu's cloud.
+   shows the plate live, from anywhere through Bambu's cloud. "Clear" includes
+   **seated**: after a part is taken off, the plate goes back flat and pushed against the rear pins. A
+   crooked plate stops the job minutes later (pitfall 8), and neither the camera nor a command shows it
+   before then.
 5. `uv run workshop-print open` starts Bambu Studio with the job. If Studio is already running, it prints the
    path to open with *File → Open Project*; close any project that is open first, without saving.
 6. On the Strength tab, walls and infill read as the job's, flagged as changed, and the process preset's
@@ -79,7 +82,24 @@ number in a doc, a log or an earlier session is history, not the current state.
    corners bulge or seams look rough, switch Flow Dynamics Calibration back on before changing anything
    else. If the first layer is uneven across the plate, switch Auto Bed Leveling back on. These two are
    not the "printer's own checks" of the README, which stay on.
-9. Watch the first layer in the camera view.
+9. **Follow the start routine, do not report "started" from one look.** For several minutes after Send
+   (homing, plate checks, heating; Studio's "Prepare time", about 7 min) the printer reads RUNNING at layer 0
+   whether or not it will print. Run, in the background:
+
+   ```bash
+   uv run workshop-print watch
+   ```
+
+   It prints each change of state, stage and alert and ends with exit code 0 when layer 1 prints with no
+   alert, 1 on an alert, a pause or a stop, and 2 if it is still preparing after 20 min. Report "printing"
+   only on 0. On 1 or 2, tell the person the code and what Studio says, and leave the printer alone: clearing
+   an alert, resuming and reprinting are theirs. `workshop-print status` shows the same alerts (`ALERT:`) and
+   the stage (0 = printing) at any time.
+   **Backup by computer use**, when the command cannot reach the printer or its codes need words: Bambu
+   Studio's *Device* tab. A red banner or pop-up names the problem; *Assistant (HMS)* lists the alerts; the
+   *Printing Progress* panel shows the stage; the camera shows the plate. The printer's own screen says the
+   same. Read, do not click anything there that resumes, skips or retries.
+10. Watch the first layer in the camera view.
 
 ## 5. Inspect and record
 
@@ -113,3 +133,7 @@ Leave the part on the plate until it is cool. Then:
    comparing with the `*-stock` profile of the same preset name, so keep one flattened stock profile per
    process preset. Confirmed in the window: the job opens at 4 walls and 20 %, flagged as changed. A job
    sliced before the fix is patched with `bambu.mark_changed_settings(job_dir, profiles_dir)`. 2026-12-16.
+8. **"RUNNING, layer 0" is not a started print.** The LED board carrier was reported started 15 s after
+   Send; minutes later the printer stopped it for a build plate misalignment that the agent did not see.
+   The plate check runs inside the start routine, after that first look. Since then: the person confirms the
+   plate is seated, and `workshop-print watch` follows the job to layer 1 (section 4, step 9). 2026-12-16.
