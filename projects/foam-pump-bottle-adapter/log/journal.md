@@ -192,3 +192,7 @@ split PLA ring on glass in `workshop.fits`, hence the gauge.
 Jacob, in chat: after the shim he printed a single ring and it seemed OK, so the split-ring gauge is not needed. It was
 ring v5 (`scratch/amber5_ring-20261126`, confirmed by Jacob); no fit numbers taken. The gauge
 and ring v6 stay in the repo unprinted. Next is the to-measure checklist and gluing the holder up.
+
+2026-12-16 (correction). The entry above is wrong about v5. The "single ring" Jacob printed was the shim, under ring
+v4; ring v5 has not been printed. What seems OK is v4 + shim, which is modelled to behave as v5. The gauge stays skipped.
+Jacob wants the holder again in PETG on the Bambu P3C (filament 1, Bambu PETG Basic); no P3C fits are recorded.
