@@ -1,7 +1,7 @@
 # Status
 
 2026-11-24. Main design: our own wall holder for the amber glass bottle with the black pump (C), concept 7,
-**holder v2 printed 2026-11-26; v4 ring + shim printed, works but slightly loose (bore 44.5 on a 43.5 neck). Since then Jacob printed a single ring and it seemed OK (said 2026-12-16; which version is not recorded, v5 was the one sliced). Split-ring gauge and ring v6 skipped unless it turns out loose in use. Next: glue up.** The first print (from seller estimates) was too roomy and its ring
+**holder v2 printed 2026-11-26; v4 ring + shim printed, works but slightly loose (bore 44.5 on a 43.5 neck). Since then Jacob printed ring v5 and it seemed OK (said 2026-12-16). Split-ring gauge and ring v6 skipped unless it turns out loose in use. Next: glue up.** The first print (from seller estimates) was too roomy and its ring
 sat round the neck instead of the collar. Two printed parts, `cad/amber_holder.py`:
 
 - holder: spine, foot and front lip, one 30 mm wide profile, 112 × 81 × 30 mm, 47.2 cm³, printed on its side.

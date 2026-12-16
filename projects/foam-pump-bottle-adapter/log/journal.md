@@ -188,7 +188,7 @@ A taller shim would only push the ring (and key) up. Next: a split ring that sna
 plate. Spreading the 43.2 one over the 44.0 thread strains it about 0.2 % (PLA yields at 2-3 %). No grip fit for a
 split PLA ring on glass in `workshop.fits`, hence the gauge.
 
-### 2026-12-16 Single ring printed, seems OK; gauge skipped
-Jacob, in chat: after the shim he printed a single ring and it seemed OK, so the split-ring gauge is not needed. Which
-ring it was is not recorded (v5 was the one sliced, `scratch/amber5_ring-20261126`); no fit numbers taken. The gauge
+### 2026-12-16 Ring v5 printed, seems OK; gauge skipped
+Jacob, in chat: after the shim he printed a single ring and it seemed OK, so the split-ring gauge is not needed. It was
+ring v5 (`scratch/amber5_ring-20261126`, confirmed by Jacob); no fit numbers taken. The gauge
 and ring v6 stay in the repo unprinted. Next is the to-measure checklist and gluing the holder up.
