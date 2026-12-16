@@ -1,7 +1,7 @@
 # Todo
 
-1. Print `exports/amber_split_gauge.stl` when Jacob asks (bed clear). He tries the four rings on the neck (pump off) and
-   picks the smallest that goes on by hand and sits snug. Then ring v6: v5 with that bore over the straight neck and a slot.
+1. Skipped 2026-12-16: the split-ring gauge (`exports/amber_split_gauge.stl`) and ring v6. Jacob printed a single ring and it
+   seemed OK. Come back to it only if the ring is loose in use.
 2. Jacob: go through the checklist in `inventory/to-measure.md`.
 3. Glue it up with montagelim on a clean wall and let it cure before loading it.
 4. Record the key-in-channel fit (printed on its side against printed flat) in the workshop repo's
