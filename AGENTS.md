@@ -15,6 +15,17 @@ Units are metric and prices are in DKK. Be direct and decisive. Do not hedge eve
 
 ## Machines: what needs a person
 
+- **Bambu Lab P3C** (the primary printer; `equipment/bambulab-p3c/README.md`).
+  - Start a print only when a person asks for that job and says the plate is clear. They may check it in
+    Bambu Studio's camera view instead of walking to the printer; tell them so.
+  - After that word, an agent may send and start the job by operating Bambu Studio's window
+    (`workshop-print open`, then *Print plate*). Before clicking, read `workshop-print status` and
+    `materials` fresh: spools and plates change between jobs. Ask the person what any untagged spool is and
+    which plate is on. Never send from code; do not ask for Developer mode.
+  - Reading status and loaded materials (`workshop-print status`, `materials`) is free.
+  - Leave running prints alone. Slice with the stock presets. Never switch off the printer's own detection.
+  - The access code stays in `~/.config/workshop/printers.toml`, never in git or chat. So do the printer's
+    address and serial number, and anything about the network it is on: this repo is public.
 - **Neptune 3 Pro.**
   - Start a print only when a person asks, after they confirm the bed is clear.
   - Never open the serial port while a host is running or a print is going (`equipment/neptune-3-pro/README.md`).
@@ -26,13 +37,14 @@ Units are metric and prices are in DKK. Be direct and decisive. Do not hedge eve
 
 - Follow `methods/cad-in-code.md`. Every physical dimension comes from the project's `measurements.py` through
   `workshop.measure.mm()`.
-- **Keep build123d current.** At the start of every new agentic coding session, check upstream `dev` for changes;
+- **Keep build123d current.** At the start of every new agentic coding session, check upstream `main` for changes;
   before CAD work, proactively refresh build123d via `uv lock --upgrade-package build123d` to a recent CI-passing
   commit, run relevant checks and fix API regressions; if blocked, retain the last working lock and record the
   failure rather than waiting for the next release. How: `methods/cad-in-code.md`, "Keeping build123d current".
 - An unmeasured value stays `None` and goes into `inventory/to-measure.md`. Never guess it from a photo or a web page.
   Measure interfaces from vendor STEP files.
-- Size fits with `workshop.fits`. If it raises `Uncharacterised`, say so, and propose a cheap real part to measure
+- Size fits with `workshop.fits`, naming the printer: `process('bambulab-p3c', 'pla', 0.4)`. A fit measured on
+  one printer never carries to the other. If it raises `Uncharacterised`, say so, and propose a cheap real part to measure
   the fit. Do not invent a number.
 - Check against the solid: overlap volume, wall probes, motion sweeps, bed fit and overhang area.
   Report the numbers.

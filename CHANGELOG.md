@@ -4,6 +4,16 @@ Versions of the `workshop` library (`src/workshop`). Knowledge files and project
 
 ## Unreleased
 
+- **Bambu Lab P3C** is the primary printer. New `workshop.printing` and the `workshop-print` command: `slice`
+  and `preview` through Bambu Studio's command line, `status` and `materials` read the printer (listen-only),
+  `open` hands a sliced job to Bambu Studio as a project and sends nothing (if Studio is already running it
+  prints the path for *File → Open Project* instead of starting a second copy). `send` and `start` refuse:
+  a person, or an agent operating Studio's window after the person's word, starts a print. Credentials live in
+  `~/.config/workshop/printers.toml`. Notes in `equipment/bambulab-p3c/`.
+- `workshop.fits`: `process()` rejects an unknown machine by name; `('bambulab-p3c', 'pla', 0.4)` exists with
+  nothing measured. Parts name their printer once (`PROCESS = process(...)`).
+- `printer` extra adds `paho-mqtt`. Python floor is 3.12 (build123d needs it).
+- build123d now tracks upstream `main` (upstream removed `dev`).
 - `workshop.fits`: first PETG process, `('neptune-3-pro', 'petg', 0.4)`. Hole shrink 0.15 mm (measured), and
   side-entry nut slots under a bridged ceiling: `slot_tight` (+0.1 AF, +0.4 height, measured) and `slot`
   (+0.3 AF, +1.0 height, untested). No `clearance` or `press` pocket for PETG yet (`materials/fits.md`).

@@ -8,9 +8,13 @@ dimensions: a guess here costs a print. The evidence behind every number is in
 `materials/fits.md`; change a number there and here together, with the date and the part
 that showed it.
 
-    from workshop.fits import hole_for, nut_pocket
-    bore = hole_for(6.0, 'running')          # Ø6 pin turning in PLA on the Neptune: 6.5
-    af, depth = nut_pocket(5.2, 2.1, 'press')  # thin M3 nut: 5.35 AF, 2.4 deep
+    from workshop.fits import hole_for, nut_pocket, process
+    p = process('neptune-3-pro', 'pla', 0.4)        # name the printer the part is made on
+    bore = hole_for(6.0, 'running', p)              # Ø6 pin turning in PLA on the Neptune: 6.5
+    af, depth = nut_pocket(5.2, 2.1, 'press', p)    # thin M3 nut: 5.35 AF, 2.4 deep
+
+A project names its process once and passes it to every call, so its parts stay tied to the
+printer that proved them when the workshop's default printer changes.
 """
 from dataclasses import dataclass, field
 
@@ -86,16 +90,29 @@ PROCESSES = {
         machine='neptune-3-pro', material='pla', nozzle=0.2,
         hole_shrink=None, elephant_foot=0.10,
     ),
+    # Bambu Lab P3C: nothing measured yet. It does not inherit the Neptune's numbers; every allowance
+    # raises Uncharacterised until a real part printed on the P3C is measured (materials/fits.md).
+    ('bambulab-p3c', 'pla', 0.4): Process(
+        machine='bambulab-p3c', material='pla', nozzle=0.4,
+        hole_shrink=None,
+    ),
 }
+
+#: The machines this module knows. A name outside it is a typo, not an unmeasured printer.
+MACHINES = ('neptune-3-pro', 'bambulab-p3c')
 
 #: ISO 273 medium clearance holes. Model them at this size; a tight one is reamed.
 CLEARANCE = {'M2': 2.4, 'M2.5': 2.9, 'M3': 3.4, 'M4': 4.5, 'M5': 5.5, 'M6': 6.6, 'M8': 9.0}
 
+#: What a call without a process gets. Still the Neptune, because it is the only characterised printer;
+#: this becomes the P3C once its PLA fits are measured. Projects pass their own process and do not rely on it.
 DEFAULT = ('neptune-3-pro', 'pla', 0.4)
 
 
 def process(machine=DEFAULT[0], material=DEFAULT[1], nozzle=DEFAULT[2]):
     """The measured process, or :class:`Uncharacterised` saying what to print first."""
+    if machine not in MACHINES:
+        raise Uncharacterised(f"unknown machine '{machine}'; known: {', '.join(MACHINES)}")
     try:
         return PROCESSES[(machine, material, nozzle)]
     except KeyError:

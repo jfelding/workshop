@@ -1,0 +1,96 @@
+# Printing on the P3C: from CAD to a measured part
+
+## 1. Export from CAD
+
+As for any part (`methods/cad-in-code.md`): `workshop.cad.export` writes the STL, STEP and picture. Name the
+process once in the part's script:
+
+```python
+PROCESS = process("bambulab-p3c", "pla", 0.4)   # raises Uncharacterised until measured
+BED = (256, 256, 260)
+```
+
+For a part in more than one material, see `methods/multi-material-printing.md`.
+
+## 2. Slice
+
+A **new job directory** for every job, in the project's git-ignored `scratch/`. `workshop-print` makes it,
+copies the profile into it and refuses to reuse one: the directory is the record of what was sliced.
+
+```sh
+uv run workshop-print slice exports/part.stl --profile pla-basic-standard-0.4-stock
+```
+
+It runs Bambu Studio's command line with `--arrange 1 --orient 0 --ensure-on-bed` and writes `job.3mf`
+(the sliced project), `plate_1.gcode`, `result.json` and `slice.log`. The part keeps the orientation it
+was exported in. Verified 2026-12-16 on single-material jobs; a job that uses two filaments crashes the
+command line ([`automation.md`](automation.md)), so slice those in the Bambu Studio window.
+
+## 3. Preview
+
+```sh
+uv run workshop-print preview            # the newest job under scratch/, or name one
+```
+
+Check before anything is sent:
+
+- time and grams are plausible (the slicer's own estimate; not yet compared with a real print);
+- layer count × layer height equals the part's height;
+- every object is listed;
+- nozzle and bed targets match the material (PLA Basic: 220 °C, textured plate 55 °C);
+- no warning line;
+- **walls and infill match the part's job.** If the part carries load (holds something up, is clamped by
+  screws, flexes, or sits in a load path), use the walls and infill its project README names under
+  *Printing*. Stock is 2 walls and 15 % infill, which is for covers. Walls carry clamping and compression, so
+  cut infill before walls. If the README names nothing and the part is not decorative, ask.
+
+Then open `job.3mf` in Bambu Studio and look at the sliced plate: first layer, seams, supports, and where the
+prime tower (the small sacrificial block a multi-tool job prints to prime each nozzle) stands.
+
+## 4. Send and start
+
+**Assume the printer changed since the last job.** Someone may have swapped a spool or the plate. A slot
+number in a doc, a log or an earlier session is history, not the current state.
+
+1. `uv run workshop-print status` says IDLE or FINISH.
+2. `uv run workshop-print materials`, read now:
+   - the job's filament is in a tool, and the job is mapped to that slot;
+   - the spool holds more than the job's grams. An untagged spool shows `None % left`: ask;
+   - **an untagged spool is whatever someone typed at the screen**, and a swap does not change it. Ask the
+     person what is on that slot. Bambu's own spools carry a tag the feeder reads, so those are reliable.
+3. Ask which plate is on the bed. The printer does not report it, and the profile assumes Textured PEI.
+4. A person says the plate is clear, for this job. **Check it in the camera**: Bambu Studio's Device tab
+   shows the plate live, from anywhere through Bambu's cloud.
+5. `uv run workshop-print open` starts Bambu Studio with the job. If Studio is already running, it prints the
+   path to open with *File → Open Project*, and the walls and infill to check on the Strength tab.
+6. *Print plate*, choose the printer, map each filament to its feeder slot, send. The person clicks, or an
+   agent operating the window does after step 4.
+7. Watch the first layer in the camera view.
+
+## 5. Inspect and record
+
+Leave the part on the plate until it is cool. Then:
+
+- look at the first layer from below and the top surface;
+- caliper the dimensions that carry a fit, each three times;
+- try the mating part;
+- write the outcome in the project's `log/journal.md`, and each fit in `materials/fits.md` and
+  `src/workshop/fits.py` together, with the date, the part and the profile;
+- a JPEG of the part goes in the project's `images/`.
+
+## Pitfalls seen
+
+1. **Default plate is the Cool Plate (35 °C)** when `curr_bed_type` is not set, the same trap as in Orca.
+   The saved profile sets `Textured PEI Plate` (55 °C for PLA Basic). 2026-12-16.
+2. **The command line needs flattened presets.** Stock presets inherit from parents and include G-code
+   templates; `flatten.py` merges them. 2026-12-16.
+3. **`Invalid T command (T65535)`** appears in every slice log. The slice still succeeds and the G-code
+   selects tool 0; treat it as noise unless a print shows otherwise. 2026-12-16.
+4. **Stock elephant-foot compensation is 0.18 mm** (the Neptune profiles use 0.15). It trims the first
+   layer's outline; measure a first-layer dimension before trusting either. 2026-12-16.
+5. **File → Import drops a job's settings.** It brings in only the geometry, and the plate takes the window's
+   current preset: a clamped PETG spacer came in at 2 walls and 15 % infill instead of 4 and 40 %, and was nearly
+   sent like that. Open the job as a project (*File → Open Project*), then check walls and infill on the
+   Strength tab. 2026-12-16.
+6. **`open -a BambuStudio` starts a second copy** when Studio is already running, so `workshop-print open`
+   does not launch it then. 2026-12-16.
