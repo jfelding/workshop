@@ -92,3 +92,26 @@ def test_open_does_not_start_a_second_bambu_studio(tmp_path, monkeypatch, capsys
     assert ran == []
     out = capsys.readouterr().out
     assert "Open Project (not Import)" in out and str((tmp_path / "job.3mf").resolve()) in out
+
+
+def test_a_job_names_its_non_stock_settings_for_bambu_studio(tmp_path):
+    import zipfile
+    profiles, job = tmp_path / "profiles", tmp_path / "job"
+    (profiles / "x-stock").mkdir(parents=True)
+    job.mkdir()
+    (profiles / "x-stock" / "process.json").write_text(
+        json.dumps({"name": "std", "wall_loops": "2", "sparse_infill_density": "15%", "layer_height": "0.2"}))
+    (job / "process.json").write_text(
+        json.dumps({"name": "std", "wall_loops": "4", "sparse_infill_density": "20%", "layer_height": "0.2"}))
+    with zipfile.ZipFile(job / "job.3mf", "w") as z:
+        z.writestr("Metadata/project_settings.config",
+                   json.dumps({"wall_loops": "4", "different_settings_to_system": ["", "", ""]}))
+        z.writestr("Metadata/plate_1.gcode", "G1 X1\n")
+    assert bambu.mark_changed_settings(job, profiles) == ["sparse_infill_density", "wall_loops"]
+    with zipfile.ZipFile(job / "job.3mf") as z:
+        cfg = json.loads(z.read("Metadata/project_settings.config"))
+        assert cfg["different_settings_to_system"] == ["sparse_infill_density;wall_loops", "", ""]
+        assert z.read("Metadata/plate_1.gcode") == b"G1 X1\n"
+    (job / "process.json").write_text(json.dumps({"name": "other"}))
+    with pytest.raises(bambu.PrinterError):
+        bambu.mark_changed_settings(job, profiles)

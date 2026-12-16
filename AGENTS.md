@@ -24,6 +24,8 @@ Units are metric and prices are in DKK. Be direct and decisive. Do not hedge eve
     The plate is always Textured PEI (the only one owned). Never send from code; do not ask for Developer mode.
   - Reading status and loaded materials (`workshop-print status`, `materials`) is free.
   - Leave running prints alone. Slice with the stock presets. Never switch off the printer's own detection.
+  - Bed levelling and flow calibration in the send dialog are the person's choice: leave them as the dialog
+    shows, Off included, and do not ask (`equipment/bambulab-p3c/printing.md`, section 4).
   - The access code stays in `~/.config/workshop/printers.toml`, never in git or chat. So do the printer's
     address and serial number, and anything about the network it is on: this repo is public.
 - **Neptune 3 Pro.**
