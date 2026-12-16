@@ -24,4 +24,5 @@ uv run python cad/example_part.py     # writes exports/example_part.{stl,step,pn
 
 ## Printing
 
-<Profile from the workshop repo's equipment/neptune-3-pro/profiles/, orientation, what to ream.>
+<Target printer (`bambulab-p3c` or `neptune-3-pro`, the same one `PROCESS` names in `cad/`), the profile from
+that machine's `profiles/` in the workshop repo, orientation, material per body, what to ream.>

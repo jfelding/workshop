@@ -1,0 +1,222 @@
+"""Bambu Lab P3C: slice from the command line, and ask the printer what it is doing and what is loaded.
+
+Slicing is verified (Bambu Studio 02.09.02.65, 2026-12-16). The printer side speaks the local MQTT
+protocol Bambu's other printers use (TLS on port 8883, user `bblp`, the access code from the printer's
+screen as password); it is written from that protocol and has NOT yet been run against our P3C. This
+module only asks for a status report. It has no code that uploads a job or starts a print:
+see equipment/bambulab-p3c/automation.md for what is verified.
+
+Credentials live outside git, in ~/.config/workshop/printers.toml (mode 600):
+
+    [bambulab-p3c]
+    host = "192.168.1.50"
+    serial = "331..."
+    access_code = "........"
+"""
+import json
+import os
+import ssl
+import subprocess
+import tomllib
+from pathlib import Path
+
+MACHINE = "bambulab-p3c"
+STUDIO = Path("/Applications/BambuStudio.app/Contents/MacOS/BambuStudio")
+CONFIG = Path(os.environ.get("WORKSHOP_PRINTERS", "~/.config/workshop/printers.toml")).expanduser()
+#: Usable volume from Bambu Studio's machine preset. Not yet checked against a print at the edges.
+BED = (256, 256, 260)
+
+
+class PrinterError(RuntimeError):
+    pass
+
+
+def profiles_dir(repo=None):
+    repo = Path(repo) if repo else Path(__file__).resolve().parents[3]
+    return repo / "equipment" / MACHINE / "profiles"
+
+
+def slice_job(model, profile_dir, job_dir, extra_filaments=()):
+    """Slice `model` (STL, STEP or 3MF) with the saved preset set in `profile_dir` into a new `job_dir`.
+
+    Returns the parsed result.json. The profile files are copied into the job directory first, so the
+    directory is the whole record of what was sliced. Never reuses a job directory.
+    """
+    model, profile_dir, job_dir = Path(model).resolve(), Path(profile_dir).resolve(), Path(job_dir).resolve()
+    if not STUDIO.exists():
+        raise PrinterError(f"Bambu Studio not found at {STUDIO}")
+    job_dir.mkdir(parents=True, exist_ok=False)
+    for name in ("machine.json", "process.json", "filament.json"):
+        (job_dir / name).write_bytes((profile_dir / name).read_bytes())
+    filaments = [job_dir / "filament.json", *(Path(f).resolve() for f in extra_filaments)]
+    with (job_dir / "slice.log").open("w") as log:
+        subprocess.run(
+            [str(STUDIO), "--debug", "2",
+             "--load-settings", f"{job_dir / 'machine.json'};{job_dir / 'process.json'}",
+             "--load-filaments", ";".join(map(str, filaments)),
+             "--arrange", "1", "--orient", "0", "--ensure-on-bed", "--slice", "0",
+             "--export-3mf", "job.3mf", "--outputdir", str(job_dir), str(model)],
+            cwd=job_dir, stdout=log, stderr=subprocess.STDOUT, check=False)
+    result = job_dir / "result.json"
+    if not result.exists():
+        raise PrinterError(f"slicer wrote no result.json; read {job_dir / 'slice.log'}")
+    data = json.loads(result.read_text())
+    if data.get("return_code") != 0:
+        raise PrinterError(f"slice failed: {data.get('error_string')} ({job_dir / 'slice.log'})")
+    return data
+
+
+def summary(job_dir):
+    """What a person checks before a job goes anywhere: time, grams, layers, height, heater targets."""
+    job_dir = Path(job_dir)
+    data = json.loads((job_dir / "result.json").read_text())
+    plates = []
+    for plate in data["sliced_plates"]:
+        gcode = job_dir / f"plate_{plate['id']}.gcode"
+        header, nozzle, bed = {}, set(), set()
+        for line in gcode.read_text(errors="replace").splitlines():
+            if line.startswith("; ") and ":" in line and len(header) < 12:
+                key, _, value = line[2:].partition(":")
+                header[key.strip()] = value.strip()
+            word = line.split(";")[0].split()
+            if word and word[0] in ("M104", "M109", "M140", "M190"):
+                target = next((w[1:] for w in word[1:] if w[0] == "S" and w[1:].isdigit()), None)
+                if target and target != "0":
+                    (nozzle if word[0] in ("M104", "M109") else bed).add(int(target))
+        plates.append({
+            "plate": plate["id"],
+            "print_s": round(plate["main_predication"]),
+            "total_s": round(plate["total_predication"]),   # with the start routine (homing, levelling, heating)
+            "grams": [round(f["total_used_g"], 2) for f in plate["filaments"]],
+            "tool_changes": plate["filament_change_times"],
+            "layers": int(header.get("total layer number", 0)),
+            "max_z": float(header.get("max_z_height", 0)),
+            "nozzle_targets": sorted(nozzle), "bed_targets": sorted(bed),
+            "objects": [o["name"] for o in plate["objects"]],
+            "warning": plate.get("warning_message", ""),
+        })
+    return plates
+
+
+def load_config(path=CONFIG):
+    if not path.exists():
+        raise PrinterError(f"no printer credentials at {path}: see equipment/bambulab-p3c/setup.md")
+    if path.stat().st_mode & 0o077:
+        raise PrinterError(f"{path} is readable by others: chmod 600 it")
+    cfg = tomllib.loads(path.read_text()).get(MACHINE)
+    if not cfg or not all(cfg.get(k) for k in ("host", "serial", "access_code")):
+        raise PrinterError(f"{path} needs [{MACHINE}] with host, serial and access_code")
+    return cfg
+
+
+def fetch_report(cfg=None, timeout=10.0):
+    """One full status report from the printer over local MQTT, by listening only.
+
+    The P3C broadcasts a complete report about once a second (observed 2026-12-16, firmware 01.01.00.00,
+    during a print), so nothing is published to the printer at all: no `pushall`, no command.
+    """
+    try:
+        import paho.mqtt.client as mqtt
+    except ImportError:
+        raise PrinterError("needs the 'printer' extra: uv sync --extra printer") from None
+    import threading
+
+    cfg = cfg or load_config()
+    got, report = threading.Event(), {}
+    client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
+    client.username_pw_set("bblp", cfg["access_code"])
+    # The printer presents a certificate signed by Bambu's own CA for its serial number, not for its IP.
+    # Verification is off; the connection stays on the local network and the access code is the secret.
+    context = ssl.create_default_context()
+    context.check_hostname = False
+    context.verify_mode = ssl.CERT_NONE
+    client.tls_set_context(context)
+
+    def on_connect(c, _u, _f, reason, _p):
+        if reason.is_failure:
+            report["error"] = str(reason)
+            got.set()
+            return
+        c.subscribe(f"device/{cfg['serial']}/report")
+
+    def on_message(_c, _u, msg):
+        body = json.loads(msg.payload).get("print", {})
+        report.update(body)                 # later messages are partial updates; keep merging
+        if "gcode_state" in report:
+            got.set()
+
+    client.on_connect, client.on_message = on_connect, on_message
+    try:
+        client.connect(cfg["host"], 8883, keepalive=30)
+    except OSError as exc:
+        raise PrinterError(f"cannot reach {cfg['host']}:8883 ({exc})") from None
+    client.loop_start()
+    ok = got.wait(timeout)
+    client.loop_stop()
+    client.disconnect()
+    if report.get("error"):
+        raise PrinterError(f"printer refused the connection: {report['error']} (wrong access code?)")
+    if not ok:
+        raise PrinterError(f"no status report from {cfg['host']} in {timeout:.0f} s (serial number wrong?)")
+    return report
+
+
+def status(report):
+    """The few fields that say whether the printer is busy."""
+    return {
+        "state": report.get("gcode_state"),          # IDLE, PREPARE, RUNNING, PAUSE, FINISH, FAILED
+        "job": report.get("subtask_name") or None,
+        "percent": report.get("mc_percent"),
+        "remaining_min": report.get("mc_remaining_time"),
+        "layer": (report.get("layer_num"), report.get("total_layer_num")),
+        "nozzle_c": report.get("nozzle_temper"), "bed_c": report.get("bed_temper"),
+        "chamber_c": report.get("device", {}).get("ctc", {}).get("info", {}).get("temp"),
+        "active_slot": report.get("ams", {}).get("tray_now"),
+        # Bit 0x20000000 of `fun`: the printer accepts only signed commands, i.e. Developer mode is off
+        # (the bit and its meaning are from ha-bambulab's const.py). None when `fun` is absent.
+        "commands_locked": bool(int(report["fun"], 16) & 0x20000000) if report.get("fun") else None,
+        "local_video": report.get("ipcam", {}).get("rtsp_url") not in (None, "disable"),
+        "errors": [h.get("code") for h in report.get("hms", [])],
+    }
+
+
+def is_idle(report):
+    return report.get("gcode_state") in ("IDLE", "FINISH", "FAILED")
+
+
+def materials(report):
+    """Loaded filament per feeder slot, as the printer reports it (RFID spools, or what a person entered).
+
+    One dict per slot. An open issue in ha-bambulab (2487) says the AMS 3P reports an empty slot
+    as not empty, so `type` being blank is the test for an empty slot, not a flag.
+    """
+    out = []
+    for unit in report.get("ams", {}).get("ams", []):
+        for tray in unit.get("tray", []):
+            kind = tray.get("tray_type") or ""
+            out.append({
+                "feeder": unit.get("id"), "slot": tray.get("id"),
+                "type": kind or None,
+                "name": tray.get("tray_sub_brands") or None,
+                "colour": (tray.get("tray_color") or "")[:6] or None,
+                "remaining_percent": tray.get("remain") if tray.get("remain", -1) >= 0 else None,
+                "nozzle_c": (tray.get("nozzle_temp_min"), tray.get("nozzle_temp_max")) if kind else None,
+                "preset": tray.get("tray_info_idx") or None,
+            })
+    return out
+
+
+def tools(report):
+    """The PrintTools in the rack, one dict per slot, from `device.nozzle.info`.
+
+    `mounted` marks the tool on the carriage: its `snow` value equals the extruder's. `preset` is the
+    filament the printer believes is in that tool (`GFA00` is Bambu PLA Basic, `GFG00` PETG Basic).
+    """
+    device = report.get("device", {})
+    on_head = {e.get("snow") for e in device.get("extruder", {}).get("info", [])}
+    return [{
+        "slot": n.get("addr_id"), "nozzle_mm": n.get("diameter"), "hotend": n.get("type"),
+        "max_c": n.get("tm"), "preset": n.get("fila_id") or None,
+        "colour": (n.get("color_m") or "")[:6] or None,
+        "wear": n.get("wear"), "mounted": n.get("snow") in on_head,
+    } for n in device.get("nozzle", {}).get("info", [])]

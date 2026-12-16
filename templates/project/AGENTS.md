@@ -10,7 +10,8 @@ Read the workshop repo's `AGENTS.md` first. Its machine rules (print only when a
 
 - Every physical dimension is in `cad/measurements.py`, read through `workshop.measure.mm()`. An unmeasured
   value is `None` and listed in `inventory/to-measure.md` (methods/cad-in-code.md).
-- Fits come from `workshop.fits`. When you measure a new fit, add it to the workshop repo.
+- Fits come from `workshop.fits`, with the target printer named once per part
+  (`PROCESS = process("<machine>", "<material>", <nozzle>)`). When you measure a new fit, add it to the workshop repo.
 - Logging: `log/journal.md` (append, dated), `log/decisions.md` (made choices),
   `log/status.md` (snapshot), `log/todo.md` (next, ordered). See methods/agent-workflow.md.
 - **Pictures, always.** Every part has a 3D picture (`exports/<part>.png`, written by `workshop.cad.export`

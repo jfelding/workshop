@@ -137,10 +137,27 @@ from below), shaded, outlined, titled with the part's name and size. For an STL 
 of the whole thing (`exports/preview.png`). Without them nobody can tell which file is which part, and a
 reviewer cannot see a wrong part without building it. `ws-check-pictures` enforces this in `check.sh` and CI.
 
+## Which printer, and more than one material
+
+A part names its process once, at the top of its script, and passes it to every fit:
+
+```python
+PROCESS = process("neptune-3-pro", "pla", 0.4)    # or "bambulab-p3c"
+BED = (220, 220, 270)                             # P3C: (256, 256, 260)
+d = hole_for(6.0, "running", p=PROCESS)
+```
+
+Do not rely on `fits.DEFAULT`: it is the Neptune today and becomes the P3C once the P3C's PLA fits are
+measured, and a part fitted on one printer must not silently change size. Moving a part to the other printer
+is a change to that one line, followed by a fit check on a real print.
+
+A part in several materials is exported as several aligned bodies:
+[`multi-material-printing.md`](multi-material-printing.md).
+
 ## Keeping build123d current
 
-build123d's `dev` branch moves far faster than its releases, and we take its fixes as they land. The `cad`
-extra still asks for `build123d`; `[tool.uv.sources]` in the root `pyproject.toml` points it at the `dev`
+build123d's `main` branch moves far faster than its releases, and we take its fixes as they land. The `cad`
+extra still asks for `build123d`; `[tool.uv.sources]` in the root `pyproject.toml` points it at the `main`
 branch, and `uv.lock` records the exact commit. The branch is the policy, the lock is the build: CI runs
 `uv sync --locked` and never fetches a moving branch.
 
@@ -148,15 +165,15 @@ Refresh at the start of a session, before CAD work, from the repo root:
 
 1. **Baseline.** On the current lock, run every project's `check.sh` and keep a copy of its `exports/`
    (volumes, bounding boxes, `checks.json`, STEP) to compare against.
-2. **Pick a green commit.** `gh run list -R gumyr/build123d --branch dev -L 12`. Every workflow for the
+2. **Pick a green commit.** `gh run list -R gumyr/build123d --branch main -L 12`. Every workflow for the
    head SHA must say `success`. If the head is still running or failing, keep the current lock and try later,
-   or set `rev = "<last green sha>"` in place of `branch = "dev"` until the head is green again.
+   or set `rev = "<last green sha>"` in place of `branch = "main"` until the head is green again.
 3. **Lock.** `uv lock --upgrade-package build123d`. Read `git diff uv.lock`: it should change build123d's SHA
    and only what build123d itself added or dropped.
 4. **Check.** `uv sync --locked --extra cad --extra printer`, then `uv run pytest -q`,
    `uv run ws-check-file-sizes`, `uv run ws-check-pictures --committed projects/*/` and every `check.sh`.
    Run them with `PYTHONWARNINGS=always::DeprecationWarning` and move deprecated calls to the new API (the
-   [dev docs](https://build123d.readthedocs.io/en/latest/) and the source name the replacement).
+   [latest docs](https://build123d.readthedocs.io/en/latest/) and the source name the replacement).
 5. **Compare geometry with the baseline**, not bytes. Same volume, bounding box, fit and printability numbers
    and a zero boolean difference between the old and new STEP mean the part did not change, even when the
    triangle count did. Keep the committed exports then. When a solid did change, check it as a new part
@@ -165,7 +182,7 @@ Refresh at the start of a session, before CAD work, from the repo root:
 
 **Rollback.** If a regression cannot be fixed in the session, keep the last good lock
 (`git checkout origin/main -- uv.lock`) and record the failing SHA, the symptom and the follow-up in an issue.
-Stay on `dev`; do not go back to release pins.
+Stay on `main`; do not go back to release pins.
 
 ## Sharing a helper
 

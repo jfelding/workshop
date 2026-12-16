@@ -8,17 +8,21 @@ from workshop.cad.checks import fits_bed, overhangs, probe
 from workshop.cad.export import export
 from workshop.cad.geometry import box, cylinder, hex_pocket
 from workshop.cad.preview import preview
-from workshop.fits import hole_for, nut_pocket
+from workshop.fits import hole_for, nut_pocket, process
 from workshop.measure import dims
 
 import measurements as m
 
 dim = dims(m)
 OUT = Path(__file__).parents[1] / "exports"   # writes .stl, .step and a .png picture
-BED = (220, 220, 270)   # Neptune 3 Pro, from equipment/neptune-3-pro
+# The printer this part is made on: fits and bed belong to it and do not carry to another printer.
+# The Neptune 3 Pro is the only printer with measured fits. For the Bambu Lab P3C use
+# process("bambulab-p3c", "pla", 0.4) and BED = (256, 256, 260); it raises Uncharacterised until measured.
+PROCESS = process("neptune-3-pro", "pla", 0.4)
+BED = (220, 220, 270)   # from equipment/neptune-3-pro
 
-bore = hole_for(dim("SHAFT_DIAMETER"), "running")
-af, depth = nut_pocket(dim("NUT_M3_ACROSS_FLATS"), dim("NUT_M3_THICKNESS"), "press")
+bore = hole_for(dim("SHAFT_DIAMETER"), "running", PROCESS)
+af, depth = nut_pocket(dim("NUT_M3_ACROSS_FLATS"), dim("NUT_M3_THICKNESS"), "press", PROCESS)
 size = bore + 2 * dim("WALL") + 10
 
 part = box(0, size, 0, size, 0, 12)

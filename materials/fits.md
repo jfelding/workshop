@@ -75,8 +75,17 @@ pulls it up against the ceiling and the clamp flattens any sag. Slower bridges (
 in the profile) and full fan might sag less; untried. Bottom-opening pockets (`press`, `clearance`) are not
 measured in PETG.
 
+## Bambu Lab P3C, PLA, 0.4 mm nozzle
+
+**Nothing measured yet** (2026-12-16). `process('bambulab-p3c', 'pla', 0.4)` exists so a part can name it, and
+every allowance raises `Uncharacterised`. The Neptune's 0.2 mm hole shrink is **not** carried over: the P3C is
+a different motion system, with input shaping and a different slicer, at about four times the wall speed.
+Plan and results: `equipment/bambulab-p3c/tests/README.md`. The stock profile's XY hole compensation is 0 and
+stays 0.
+
 ## Not yet characterised
 
+- **Bambu Lab P3C**: everything, see above.
 - **PETG** press and clearance fits, bottom-opening nut pockets, other nozzles.
 - **Horizontal holes.** These print differently from vertical holes; use `workshop.cad.geometry.teardrop` and
   ream.
