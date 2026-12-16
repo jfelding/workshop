@@ -63,10 +63,20 @@ number in a doc, a log or an earlier session is history, not the current state.
 4. A person says the plate is clear, for this job. **Check it in the camera**: Bambu Studio's Device tab
    shows the plate live, from anywhere through Bambu's cloud.
 5. `uv run workshop-print open` starts Bambu Studio with the job. If Studio is already running, it prints the
-   path to open with *File → Open Project*, and the walls and infill to check on the Strength tab.
-6. *Print plate*, choose the printer, map each filament to its feeder slot, send. The person clicks, or an
-   agent operating the window does after step 4.
-7. Watch the first layer in the camera view.
+   path to open with *File → Open Project*; close any project that is open first, without saving.
+6. On the Strength tab, walls and infill read as the job's, flagged as changed, and the process preset's
+   name starts with `*`. If they read as stock (2 walls, 15 %), stop: see pitfall 7.
+7. *Print plate* stays grey until Studio has sliced the plate itself. Slice it with no setting changed; time,
+   grams and layers must match `workshop-print preview`.
+8. *Print plate*, choose the printer, map each filament to its feeder slot (Studio counts slots from 1, the
+   printer from 0), send. The person clicks, or an agent operating the window does after step 4.
+   **Auto Bed Leveling and Flow Dynamics Calibration are the person's choice.** Studio remembers them from
+   the last send; leave them as the dialog shows, Off included, and do not ask. The owner keeps them off to
+   save time when the plate, nozzle and filament are the same as last time (2026-12-16); the printer then
+   uses its stored height map and stored pressure-advance value (how far nozzle pressure lags the extruder).
+   Say so, once, when the filament in that slot is new to the printer. These two are not the "printer's own
+   checks" of the README, which stay on.
+9. Watch the first layer in the camera view.
 
 ## 5. Inspect and record
 
@@ -90,8 +100,13 @@ Leave the part on the plate until it is cool. Then:
 4. **Stock elephant-foot compensation is 0.18 mm** (the Neptune profiles use 0.15). It trims the first
    layer's outline; measure a first-layer dimension before trusting either. 2026-12-16.
 5. **File → Import drops a job's settings.** It brings in only the geometry, and the plate takes the window's
-   current preset: a clamped PETG spacer came in at 2 walls and 15 % infill instead of 4 and 40 %, and was nearly
-   sent like that. Open the job as a project (*File → Open Project*), then check walls and infill on the
-   Strength tab. 2026-12-16.
+   current preset (2 walls and 15 % infill for a 4-wall job, nearly sent like that). Open the job as a
+   project (*File → Open Project*), then check walls and infill on the Strength tab. 2026-12-16.
 6. **`open -a BambuStudio` starts a second copy** when Studio is already running, so `workshop-print open`
    does not launch it then. 2026-12-16.
+7. **A job file must name what it changed.** Bambu Studio's command line writes every setting into `job.3mf`
+   but leaves `different_settings_to_system` empty. *Open Project* then shows the stock preset: 2 walls for
+   a 4-wall job, caught at the Strength tab before sending. `workshop-print slice` now fills the list in by
+   comparing with the `*-stock` profile of the same preset name, so keep one flattened stock profile per
+   process preset. Confirmed in the window: the job opens at 4 walls and 20 %, flagged as changed. A job
+   sliced before the fix is patched with `bambu.mark_changed_settings(job_dir, profiles_dir)`. 2026-12-16.
