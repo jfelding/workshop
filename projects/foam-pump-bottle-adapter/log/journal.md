@@ -196,3 +196,15 @@ and ring v6 stay in the repo unprinted. Next is the to-measure checklist and glu
 2026-12-16 (correction). The entry above is wrong about v5. The "single ring" Jacob printed was the shim, under ring
 v4; ring v5 has not been printed. What seems OK is v4 + shim, which is modelled to behave as v5. The gauge stays skipped.
 Jacob wants the holder again in PETG on the Bambu P3C (filament 1, Bambu PETG Basic); no P3C fits are recorded.
+
+### 2026-12-16 PETG on the Bambu P3C: PLA plug for the channel, test coupon
+Jacob will print the holder and ring v5 in PETG on the Bambu Lab P3C (tool changer; facts from the pufin-workshop
+repo's `equipment/bambulab-p3c`). Bambu Studio warned of a floating cantilever on the holder: the channel's upper
+flank, on its side, starts as strands in the air along the 17 mm channel, held only at the floor end. The
+workshop's overhang check does not see it (0 mm² steeper than 45°: the flank is 60° from flat, it just starts on
+nothing). Asked about the old asymmetry: that was the v1 ring key's slimmer +x flank, gone since v2; holder and
+ring are symmetric. New `cad/amber_p3c.py`: a PLA plug (channel minus 0.2 off the back wall and floor end, zero
+gap under the roof flank and on the lower flank, a 4 × 5 × 2.5 screwdriver slot), 0.70 cm³, overlap with the holder
+0.0 mm³, 96 two-material layers; and a 26 × 10 × 30 coupon of the spine's top end with the same plug. Holder STL
+unchanged. Nothing printed; no P3C or PETG fit exists for the key, so the coupon and ring are the measurement.
+Jacob also finds the foot reaches too far forward (model: 4.5 mm past the glass); not changed, waiting for his number.

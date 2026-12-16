@@ -47,3 +47,6 @@ only if the shim fails or the stack feels wobbly.
 The bore must pass the 44.0 thread, leaving 0.5 radial play on the 43.5 neck. A slotted ring springs over the thread
 and closes on the neck with no new measurements; a ring screwed past the thread would need the glass thread's pitch,
 depth and start, all unmeasured. Gauge first, since no split-ring grip fit is characterised.
+
+## 2026-12-16 PLA plug in the channel for the PETG print on the P3C
+PETG holder on the P3C gets a sacrificial PLA plug in the dovetail channel instead of slicer supports or a break-off fin: the plug is a CAD body, so what supports the hanging flank is checked (0 overlap) and the same every time; cost is 96 layers with a tool swap each way. A coupon of the spine top is printed first because nothing about it is tested

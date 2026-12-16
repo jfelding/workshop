@@ -136,6 +136,15 @@ SPLIT_GAUGE_BORES = (43.2, 43.4, 43.6, 43.8)
 SPLIT_GAUGE_HEIGHT = 3.0      # strain when spreading depends on the wall, not the height, so a short ring tests it
 SPLIT_SLOT = 2.0              # gap through the wall; wider than any squish closing it, narrow under the collar
 
+# two-material print on the Bambu P3C (2026-12-16): a sacrificial PLA plug fills the dovetail channel while the PETG
+# holder prints on its side, so the channel's hanging roof flank is printed on something instead of in the air.
+# PLA and PETG bond weakly; the plug is pushed out of the channel's open top end afterwards. Untested: cad/amber_p3c.py
+PLUG_SIDE_GAP = 0.2           # air between the plug and the channel's back wall and floor end, the two faces that are vertical in the print and carry nothing; the roof and the lower flank touch (gap 0), they are the support
+PLUG_SLOT_WIDTH = 4.0         # screwdriver slot in the plug, along the channel: a 3 mm blade goes in from the front and levers the plug towards the open end
+PLUG_SLOT_DEPTH = 2.5         # into the plug from the spine face; the plug is 3.3 deep there
+PLUG_SLOT_HALF_HEIGHT = 2.5   # slot is 5 of the 8 mm mouth, centred, so the plug keeps a full skin under the roof flank
+COUPON_BELOW_FLOOR = 9.0      # test coupon: the spine's top end, from this far below the channel floor. Enough solid spine for the key's bottom end to land on and for the coupon to stand while printing
+
 # --- amber holder: design loads and PLA allowables (Jacob, 2026-11-22), for amber_strength.py ---
 LOAD_BOTTLE = 6.0             # N, full bottle, 0.6 kg
 LOAD_PUSH = 30.0              # N, hard push down on the pump head, on the bottle axis

@@ -1,7 +1,7 @@
 # Status
 
 2026-11-24. Main design: our own wall holder for the amber glass bottle with the black pump (C), concept 7,
-**holder v2 printed 2026-11-26; v4 ring + shim printed, works but slightly loose (bore 44.5 on a 43.5 neck). Jacob, 2026-12-16: that v4 + shim fit seems OK. Ring v5 (v4 and shim in one piece) has NOT been printed. Split-ring gauge and ring v6 skipped unless it turns out loose in use. Next: holder and ring v5 in PETG on the Bambu P3C, then glue up.** The first print (from seller estimates) was too roomy and its ring
+**holder v2 printed 2026-11-26; v4 ring + shim printed, works but slightly loose (bore 44.5 on a 43.5 neck). Jacob, 2026-12-16: that v4 + shim fit seems OK. Ring v5 (v4 and shim in one piece) has NOT been printed. Split-ring gauge and ring v6 skipped unless it turns out loose in use. Next: holder and ring v5 in PETG on the Bambu P3C, coupon first (`cad/amber_p3c.py`: PLA plug in the channel, untested), then glue up. Open: Jacob finds the foot reaches too far forward; waiting for his glass-to-lip gap before changing it.** The first print (from seller estimates) was too roomy and its ring
 sat round the neck instead of the collar. Two printed parts, `cad/amber_holder.py`:
 
 - holder: spine, foot and front lip, one 30 mm wide profile, 112 × 81 × 30 mm, 47.2 cm³, printed on its side.

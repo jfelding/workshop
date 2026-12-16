@@ -1,0 +1,34 @@
+{
+ "amber_holder": {
+  "body_plug_overlap_mm3": 0.0,
+  "plug_volume_cm3": 0.7,
+  "plug_z_from": 5.39,
+  "plug_z_to": 24.61,
+  "layers_with_both_materials": 96,
+  "body_size_mm": [
+   112.0,
+   81.0,
+   30.0
+  ],
+  "body_volume_cm3": 47.15
+ },
+ "amber_coupon": {
+  "body_plug_overlap_mm3": 0.0,
+  "plug_volume_cm3": 0.7,
+  "plug_z_from": 5.39,
+  "plug_z_to": 24.61,
+  "layers_with_both_materials": 96,
+  "body_size_mm": [
+   26.0,
+   10.0,
+   30.0
+  ],
+  "body_volume_cm3": 6.97
+ },
+ "channel_volume_cm3": 0.83,
+ "channel_left_empty_cm3": 0.125,
+ "materials": {
+  "body": "Bambu PETG Basic @BBL P3C",
+  "plug": "Bambu PLA Basic @BBL P3C"
+ }
+}
