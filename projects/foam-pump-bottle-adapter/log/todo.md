@@ -2,7 +2,7 @@
 
 1. Skipped 2026-12-16: the split-ring gauge (`exports/amber_split_gauge.stl`) and ring v6. The printed v4 ring + shim
    seems OK (v5 is not printed). Come back to it only if the ring is loose in use.
-2. P3C, PETG, first: Jacob prints `amber_holder_tied` in PETG alone (ring v5 is already printed in PETG). Cut the tie out,
+2. P3C, PETG, first: Jacob prints `amber_holder_tied` in PETG alone (ring v5 is already printed in PETG). Snip the tie's middle out (no filing: it sits above the top face),
    try the key. Record the flank, the key fit and the ring on the neck. Only if the flank is bad, the plug below.
    Plug route: Jacob prints `amber_coupon__body` + `amber_coupon__plug` (PLA) and ring v5, when he chooses. Record: does
    the plug come out, how is the roof flank, does the v5 key slide in (0.15 play per side was tuned in PLA on the

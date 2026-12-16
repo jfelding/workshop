@@ -32,14 +32,16 @@
   "plug": "Bambu PLA Basic @BBL P3C"
  },
  "amber_holder_tied": {
-  "tie_volume_mm3": 12.7,
+  "tie_volume_mm3": 17.3,
   "tie_size_mm": [
    0.8,
    1.5,
-   13.1
+   14.8
   ],
-  "flank_first_strand_span_mm": 16.2,
+  "flank_first_strand_span_mm": 17.0,
   "solids": 1,
-  "added_volume_mm3": 12.7
+  "tie_to_pump_collar_mm": 7.75,
+  "tie_ring_overlap_mm3": 0.0,
+  "added_volume_mm3": 17.3
  }
 }

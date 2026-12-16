@@ -217,3 +217,10 @@ holder plus a 0.8 thick, 1.5 deep tie across the channel mouth at the open top e
 hanging flank's first strand runs along the mouth edge and was held only at the channel floor; with the tie it
 spans 16.2 mm between two supports. The rest of the flank is 60° from flat and rests on the strand before it.
 The tie is cut out before the ring goes in. Not printed. Foot reach still not changed.
+
+### 2026-12-16 Tie moved on top of the spine: no finishing
+Jacob does not want to sand or file. The first tie sat inside the channel mouth, where its cut ends would have to
+be shaved flush for the key (0.15 play per side). Moved it onto the spine's top face: 0.8 high, 1.5 deep, ±7 across
+the ±4 mouth, with a 45° ramp at the end that prints first. Only the middle is snipped out; the ends stay fused to
+the top face, above everything that slides or seats (ring top is at 103, the face at 104). Tie 17.3 mm³, one
+solid, 0.0 mm³ against the ring, 7.75 mm clear of pump C's collar, flank's first strand spans 17.0 mm. Not printed.

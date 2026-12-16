@@ -143,8 +143,9 @@ PLUG_SIDE_GAP = 0.2           # air between the plug and the channel's back wall
 PLUG_SLOT_WIDTH = 4.0         # screwdriver slot in the plug, along the channel: a 3 mm blade goes in from the front and levers the plug towards the open end
 PLUG_SLOT_DEPTH = 2.5         # into the plug from the spine face; the plug is 3.3 deep there
 PLUG_SLOT_HALF_HEIGHT = 2.5   # slot is 5 of the 8 mm mouth, centred, so the plug keeps a full skin under the roof flank
-TIE_THICKNESS = 0.8           # single-material PETG holder: a break-off tie across the channel mouth at its open top end, two 0.4 strands thick along the channel. The hanging flank's first strand then spans from the channel floor to the tie (a bridge) instead of ending in the air
-TIE_DEPTH = 1.5               # how far the tie reaches into the channel from the spine face; it stands on the lower flank and meets the upper one
+TIE_THICKNESS = 0.8           # single-material PETG holder: a tie bar on top of the spine's top face, across the channel mouth, standing this far above the face (two 0.4 strands). The hanging flank's first strand then spans from the channel floor to the tie (a bridge) instead of ending in the air. Above the top face nothing slides or seats, so the cut ends need no finishing
+TIE_DEPTH = 1.5               # tie's size into the spine from its front face
+TIE_HALF_SPAN = 7.0           # tie reaches this far each side of the channel centre; the mouth is +-4, so 3 mm each side is fused to the top face and stays there after the middle is snipped out
 COUPON_BELOW_FLOOR = 9.0      # test coupon: the spine's top end, from this far below the channel floor. Enough solid spine for the key's bottom end to land on and for the coupon to stand while printing
 
 # --- amber holder: design loads and PLA allowables (Jacob, 2026-11-22), for amber_strength.py ---
