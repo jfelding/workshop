@@ -74,8 +74,11 @@ number in a doc, a log or an earlier session is history, not the current state.
    the last send; leave them as the dialog shows, Off included, and do not ask. The owner keeps them off to
    save time when the plate, nozzle and filament are the same as last time (2026-12-16); the printer then
    uses its stored height map and stored pressure-advance value (how far nozzle pressure lags the extruder).
-   Say so, once, when the filament in that slot is new to the printer. These two are not the "printer's own
-   checks" of the README, which stay on.
+   Say so, once, when the filament in that slot is new to the printer. For an untagged spool the stored
+   pressure-advance value may be a generic one, since the printer cannot tell which filament it is: if
+   corners bulge or seams look rough, switch Flow Dynamics Calibration back on before changing anything
+   else. If the first layer is uneven across the plate, switch Auto Bed Leveling back on. These two are
+   not the "printer's own checks" of the README, which stay on.
 9. Watch the first layer in the camera view.
 
 ## 5. Inspect and record
