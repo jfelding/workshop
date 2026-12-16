@@ -35,3 +35,14 @@ support scars on the thread. Chose a 6 mm hex socket, modelled 6.25 AF (PETG hol
 flats 6 mm deep and a 45° pointed roof. Bridged area went from 21 to 0.3 mm². The worst layer overhang
 outside the 45° rule went from 15.8 to 0.1 mm². Head wall at the corners is 2.2 mm. A sharp cone apex
 tessellated into a degenerate triangle (mesh_check caught it), so the point is blunted to Ø0.6.
+
+## 2026-12-16 Moved to the P3C
+
+The owner: print on the P3C, not the Neptune; PETG works well there. Rebased onto main, which made the P3C
+the primary printer. `workshop.fits` has no P3C PETG numbers (`process()` raises `Uncharacterised`), so the
+hex socket no longer takes the Neptune's 0.15 hole shrink: it is 6.2 AF provisional, and the thread gauges now
+carry 6.1 / 6.2 / 6.3 / 6.4 sockets (disc raised to 5 mm; 2.05 mm of neck wall beside the largest
+socket's point). The gauge print is also the P3C's first PETG fit measurement. Profile
+`petg-generic-4wall-40-0.4` instead of 100 % infill: 4 walls carry over 90 % of a solid shank's torsion.
+Reconsidered a lying print with a PLA support interface; stayed head-down. Bambu Studio is not installed on
+this Mac, so nothing was sliced.

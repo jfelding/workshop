@@ -28,23 +28,29 @@ the box, and the shank must stay thinner than the lid hole.
 
 | Picture | Part | File | How many | Notes |
 |---|---|---|---|---|
-| <img src="exports/screw.png" width="200"> | Screw | `exports/screw.stl` / `.step` | as needed | 11.6 × 56 mm. Thread modelled at Ø8.75 (9.05 estimated, less 0.3 clearance). Round shank instead of the original's flutes, for torsional strength. 6 mm hex socket (Allen key) instead of the original cross |
-| <img src="exports/thread_gauges.png" width="200"> | Thread gauges | `exports/thread_gauges.stl` / `.step` | 1 set | Four short copies of the threaded end. The notches count the size: 1 = Ø8.35, 2 = Ø8.75 (the screw), 3 = Ø9.15, 4 = Ø9.55 |
+| <img src="exports/screw.png" width="200"> | Screw | `exports/screw.stl` / `.step` | as needed | 11.6 × 56 mm. Thread modelled at Ø8.75 (9.05 estimated, less 0.3 clearance). Round shank instead of the original's flutes, for torsional strength. 6 mm hex socket (Allen key) instead of the original cross, 6.2 across flats |
+| <img src="exports/thread_gauges.png" width="200"> | Thread gauges | `exports/thread_gauges.stl` / `.step` | 1 set | Four short copies of the threaded end. The notches count the size: 1 = Ø8.35, 2 = Ø8.75 (the screw), 3 = Ø9.15, 4 = Ø9.55. Hex sockets in the discs, 6.1 / 6.2 / 6.3 / 6.4 in the same order |
 
 ## Printing
 
+On the **Bambu Lab P3C**, in PETG, with [`petg-generic-4wall-40-0.4`](../../equipment/bambulab-p3c/profiles/petg-generic-4wall-40-0.4/)
+(0.2 mm layers, 4 walls, 40 % infill, 5 mm brim, no supports). Either loaded PETG will do; pick the
+filament preset that matches the spool.
+
 1. **Print the gauges first.** Try each in the lid hole and in the box. The right one goes in by hand
    without wobble and pulls snug. If it is not 2 notches, change `THREAD_CLEARANCE` in
-   `cad/measurements.py` by the difference (1 notch: +0.4; 3 notches: −0.4; 4 notches: −0.8), run
-   `./check.sh` and print the screw.
-2. **Print the screw head down**, tip up, no supports. Use a 5 mm brim, because it is 56 mm tall on a
-   12 mm foot.
+   `cad/measurements.py` by the difference (1 notch: +0.4; 3 notches: −0.4; 4 notches: −0.8). Then try the
+   6 mm key in each gauge's socket (6.1 / 6.2 / 6.3 / 6.4 across flats, in notch order) and set
+   `HEX_SOCKET_AF` to the smallest one it slides into. Run `./check.sh` and print the screw. Record both
+   results in `log/journal.md` and, as the P3C's first PETG fits, in `materials/fits.md`.
+2. **Print the screw head down**, tip up, with the brim: it is 56 mm tall on a 12 mm foot.
 
-Target printer: the **Neptune 3 Pro**, because it is the only one with measured PETG fits (the hex socket's
-allowance comes from them). PETG with [`petg-pro-fast-0.4`](../../equipment/neptune-3-pro/profiles/petg-pro-fast-0.4/) (0.2 mm layers),
-with **infill at 100 %**. The shank is only 7.5 mm across and twisting is what breaks a printed screw. PETG
-over PLA because it is tougher and creeps less in a box that gets warm. Avoid any metal- or carbon-filled
-filament: the enclosure is insulated, and the screw is part of that insulation.
+**Why PETG.** It is tougher than PLA and creeps less in a box that gets warm, and it is loaded. PC or
+nylon would be tougher still, but neither is in the printer, and nylon needs drying. Avoid any metal- or
+carbon-filled filament: the enclosure is insulated, and the screw is part of that insulation.
+
+**Why 4 walls are enough.** Twisting stress is highest at the surface. On the Ø7.5 shank, 4 walls (about
+1.8 mm) carry over 90 % of what a solid shank would; the head and thread are all wall anyway.
 
 ## Build
 
@@ -64,12 +70,15 @@ when printed.
 
 A cross recess lets the driver cam out, and its thin arms chew up in printed plastic (the original's
 already has). A 6 mm hex key does not cam out, centres itself and spreads the load over six flats far from
-the centre. Opening onto the bed, its walls print as plain holes. The socket is modelled at 6.25 across flats
-(PETG's measured 0.15 hole shrink plus 0.1 slip). If it is tight, tap the key in.
+the centre. Opening onto the bed, its walls print as plain holes. The socket is modelled at 6.2 across flats.
+Nothing has been measured on the P3C yet, so the gauges carry four socket sizes to pick from.
 
-Head down gives the cleanest thread and needs no supports. Printed lying down or tilted, the screw would
-be much stronger in twisting, but supports would scar the thread, the one surface that has to fit. A
-plastic thread in a plastic boss strips long before a Ø7.5 PETG shank at 100 % infill twists off.
+Head down gives the cleanest thread and needs no supports, so the P3C's second material has nothing to
+do. Lying down, the layers would run along the screw and it would be much stronger in twisting. With a PLA
+support interface under PETG (a pair that peels apart; `methods/multi-material-printing.md`) the supports
+would come off cleanly. But they would still sit on the underside of the thread, the one surface that has
+to fit, and that interface is untested on the P3C. A plastic thread in a plastic boss strips long before a
+Ø7.5 PETG shank twists off, so the strength is not needed.
 
 ## What I would change
 

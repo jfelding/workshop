@@ -49,7 +49,10 @@ GAUGE_STEPS = (-0.4, 0.0, 0.4, 0.8)   # thread gauges: major diameter relative t
 HEX_KEY_AF = 6.0            # drive: a 6 mm hex key (Allen). Not the original's cross, which cams out and chews
                             #   printed plastic. 6 rather than 5 puts the flats further out (less pressure on
                             #   the plastic) and still leaves 2.3 mm of head wall at the corners
-HEX_SLIP = 0.1              # added to the PETG hole shrink so the key slides in; a tight socket takes the key tapped in
+HEX_SOCKET_AF = 6.2         # across flats as modelled. workshop.fits has no P3C PETG numbers (Uncharacterised), so
+                            #   this is the provisional middle of GAUGE_HEX_AF: the gauges carry the same socket and
+                            #   the one the key slides into sets it. 0.2 over the key: printed holes come out small
+GAUGE_HEX_AF = (6.1, 6.2, 6.3, 6.4)   # hex sockets in thread gauges 1-4; gauge 2 matches the screw
 HEX_FLAT_DEPTH = 6.0        # depth of full hex flats; above them the socket closes in a 45° point (no bridge head-down)
 SHOULDER_CHAMFER = 45.0     # the thread's shank-side shoulder faces down when printed head-down; a 45°
                             #   cone under it prints without support (the original has a flat step)

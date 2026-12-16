@@ -17,7 +17,6 @@ from workshop.cad.checks import fits_bed, overhangs, probe
 from workshop.cad.export import export
 from workshop.cad.preview import preview
 from workshop.cad.printability import layers, mesh_check
-from workshop.fits import process
 from workshop.measure import dims
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -26,9 +25,10 @@ from threaded_end import revolved, threaded_end              # noqa: E402
 
 dim = dims(m)
 OUT = Path(__file__).parents[1] / 'exports'
-BED = (220, 220, 270)   # Neptune 3 Pro, equipment/neptune-3-pro
-# The Neptune, because it has the only measured PETG fits; the P3C has none yet (workshop.fits).
-PROCESS = process('neptune-3-pro', 'petg', 0.4)
+BED = (256, 256, 260)   # Bambu Lab P3C, equipment/bambulab-p3c
+# Target printer: P3C, PETG, 0.4 mm. workshop.fits.process() raises Uncharacterised for it (nothing measured
+# on the P3C yet), so no allowance comes from it: the thread gauges test the thread and the hex socket instead.
+PRINTER = ('bambulab-p3c', 'petg', 0.4)
 
 R_HEAD = dim('HEAD_D') / 2
 Z_HEAD = dim('HEAD_L')
@@ -45,17 +45,18 @@ def head_and_shank(z_shoulder):
                      (R_SHANK, Z_COLLAR), (R_SHANK, z_shoulder)])
 
 
-HEX_AF = dim('HEX_KEY_AF') + PROCESS.hole_shrink + dim('HEX_SLIP')
+HEX_AF = dim('HEX_SOCKET_AF')
 HEX_RC = HEX_AF / math.sqrt(3)          # centre to corner
 
 
-def hex_socket():
+def hex_socket(af=HEX_AF, d=None):
     """Hex socket opening onto the bed: full flats to HEX_FLAT_DEPTH, then a 45° point (blunted to Ø0.6: a sharp apex
     tessellates into a degenerate triangle), so the roof prints without a bridge. A 0.4 mm 45° chamfer at the mouth takes the elephant foot."""
-    d = dim('HEX_FLAT_DEPTH')
-    prism = extrude(RegularPolygon(HEX_AF / 2, 6, major_radius=False), amount=d + HEX_RC + 2).moved(Pos(0, 0, -1))
-    shape = Pos(0, 0, (d - 1) / 2) * Cylinder(HEX_RC + 1, d + 1) + Pos(0, 0, d + (HEX_RC - 0.3) / 2) * Cone(HEX_RC, 0.3, HEX_RC - 0.3)
-    mouth = Pos(0, 0, -0.5) * Cone(HEX_RC + 0.9, HEX_RC - 0.1, 1.0)    # 45°: 0.4 wider than the corners at z = 0
+    d = dim('HEX_FLAT_DEPTH') if d is None else d
+    rc = af / math.sqrt(3)
+    prism = extrude(RegularPolygon(af / 2, 6, major_radius=False), amount=d + rc + 2).moved(Pos(0, 0, -1))
+    shape = Pos(0, 0, (d - 1) / 2) * Cylinder(rc + 1, d + 1) + Pos(0, 0, d + (rc - 0.3) / 2) * Cone(rc, 0.3, rc - 0.3)
+    mouth = Pos(0, 0, -0.5) * Cone(rc + 0.9, rc - 0.1, 1.0)    # 45°: 0.4 wider than the corners at z = 0
     return (prism & shape) + mouth, d
 
 
