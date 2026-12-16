@@ -20,8 +20,8 @@ Units are metric and prices are in DKK. Be direct and decisive. Do not hedge eve
     Bambu Studio's camera view instead of walking to the printer; tell them so.
   - After that word, an agent may send and start the job by operating Bambu Studio's window
     (`workshop-print open`, then *Print plate*). Before clicking, read `workshop-print status` and
-    `materials` fresh: spools and plates change between jobs. Ask the person what any untagged spool is and
-    which plate is on. Never send from code; do not ask for Developer mode.
+    `materials` fresh: spools and plates change between jobs. Ask the person what any untagged spool is.
+    The plate is always Textured PEI (the only one owned). Never send from code; do not ask for Developer mode.
   - Reading status and loaded materials (`workshop-print status`, `materials`) is free.
   - Leave running prints alone. Slice with the stock presets. Never switch off the printer's own detection.
   - The access code stays in `~/.config/workshop/printers.toml`, never in git or chat. So do the printer's

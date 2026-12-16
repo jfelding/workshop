@@ -20,7 +20,8 @@ own files, Bambu's announcement and the printer's own status report, and each pa
   (`workshop-print open`, then *Print plate*). First run 2026-12-16: the agent set up the job and the send
   dialog, the person pressed send. `workshop-print send` and `start` refuse: with Developer mode off, only Bambu Studio can hand the printer a job.
 - **Assume the printer changed since the last job.** Read `status` and `materials` fresh, and ask a person
-  what any untagged spool is and which plate is on ([`printing.md`](printing.md), step 4).
+  what any untagged spool is. The plate is always Textured PEI, the only one owned
+  ([`printing.md`](printing.md), step 4).
 - **Reading is free.** `workshop-print status` and `materials` only ask the printer for a report.
 - **Leave a running print alone.** Do not pause, stop, change speed or send G-code to it.
 - **Never switch off the printer's own checks** to get a job running: plate detection, hotend detection,

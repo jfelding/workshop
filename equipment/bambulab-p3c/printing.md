@@ -58,7 +58,8 @@ number in a doc, a log or an earlier session is history, not the current state.
    - the spool holds more than the job's grams. An untagged spool shows `None % left`: ask;
    - **an untagged spool is whatever someone typed at the screen**, and a swap does not change it. Ask the
      person what is on that slot. Bambu's own spools carry a tag the feeder reads, so those are reliable.
-3. Ask which plate is on the bed. The printer does not report it, and the profile assumes Textured PEI.
+3. The plate is the Textured PEI one: it is the only plate the workshop has (the owner, 2026-12-16), so do
+   not ask. The printer does not report the plate; if another is ever bought, ask again from then on.
 4. A person says the plate is clear, for this job. **Check it in the camera**: Bambu Studio's Device tab
    shows the plate live, from anywhere through Bambu's cloud.
 5. `uv run workshop-print open` starts Bambu Studio with the job. If Studio is already running, it prints the
