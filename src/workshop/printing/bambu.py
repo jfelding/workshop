@@ -216,11 +216,49 @@ def status(report):
         "commands_locked": bool(int(report["fun"], 16) & 0x20000000) if report.get("fun") else None,
         "local_video": report.get("ipcam", {}).get("rtsp_url") not in (None, "disable"),
         "errors": [h.get("code") for h in report.get("hms", [])],
+        "stage": report.get("stg_cur"),               # 0 = printing, 255 = idle; others: start routine or a pause
+        "alerts": alerts(report),
     }
 
 
 def is_idle(report):
     return report.get("gcode_state") in ("IDLE", "FINISH", "FAILED")
+
+
+def _code(n):
+    """A printer code as Bambu Studio and the Bambu wiki write it: groups of four hex digits."""
+    h = f"{int(n):X}"
+    h = h.zfill(-(-len(h) // 8) * 8)
+    return "_".join(h[i:i + 4] for i in range(0, len(h), 4))
+
+
+def alerts(report):
+    """What the printer is complaining about: print_error and HMS entries, as codes to look up.
+
+    A failed plate check (a misaligned or missing plate), a clog or an open door shows here and in
+    Bambu Studio's Device tab; the job may still read RUNNING at layer 0 while it waits (2026-12-16).
+    """
+    out = []
+    if int(report.get("print_error") or 0):
+        out.append(f"print error {_code(report['print_error'])}")
+    for h in report.get("hms") or []:
+        out.append(f"HMS {_code((int(h.get('attr', 0)) << 32) | int(h.get('code', 0)))}")
+    return out
+
+
+def start_verdict(report):
+    """Whether a just-sent job got through the start routine: 'printing', 'fault' or None (not yet).
+
+    The P3C homes, checks the plate and heats for several minutes before layer 1; RUNNING at layer 0
+    means only that the routine began. 'printing' needs layer 1 or later with no alert.
+    """
+    if alerts(report) or report.get("gcode_state") in ("PAUSE", "FAILED"):
+        return "fault"
+    if report.get("gcode_state") == "RUNNING" and (report.get("layer_num") or 0) >= 1:
+        return "printing"
+    if report.get("gcode_state") in ("IDLE", "FINISH"):
+        return "fault"                                  # the job ended or never began
+    return None
 
 
 def materials(report):

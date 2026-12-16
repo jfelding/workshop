@@ -22,6 +22,8 @@ Units are metric and prices are in DKK. Be direct and decisive. Do not hedge eve
     (`workshop-print open`, then *Print plate*). Before clicking, read `workshop-print status` and
     `materials` fresh: spools and plates change between jobs. Ask the person what any untagged spool is.
     The plate is always Textured PEI (the only one owned). Never send from code; do not ask for Developer mode.
+  - After Send, follow the job with `workshop-print watch` until it exits; "printing" means exit 0 (layer 1, no
+    alert), not RUNNING at layer 0. Report an alert to the person and leave it to them (`printing.md`, section 4).
   - Reading status and loaded materials (`workshop-print status`, `materials`) is free.
   - Leave running prints alone. Slice with the stock presets. Never switch off the printer's own detection.
   - Bed levelling and flow calibration in the send dialog are the person's choice: leave them as the dialog

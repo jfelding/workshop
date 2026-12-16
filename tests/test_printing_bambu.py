@@ -115,3 +115,38 @@ def test_a_job_names_its_non_stock_settings_for_bambu_studio(tmp_path):
     (job / "process.json").write_text(json.dumps({"name": "other"}))
     with pytest.raises(bambu.PrinterError):
         bambu.mark_changed_settings(job, profiles)
+
+
+def test_alerts_are_codes_bambu_studio_shows():
+    assert bambu.alerts(REPORT) == []
+    r = dict(REPORT, print_error=0x0C008016, hms=[{"attr": 0x0C000100, "code": 0x00010004}])
+    assert bambu.alerts(r) == ["print error 0C00_8016", "HMS 0C00_0100_0001_0004"]
+
+
+@pytest.mark.parametrize("report, verdict", [
+    ({"gcode_state": "RUNNING", "layer_num": 0}, None),                      # start routine: not proof
+    ({"gcode_state": "PREPARE", "layer_num": 0}, None),
+    ({"gcode_state": "RUNNING", "layer_num": 1}, "printing"),
+    ({"gcode_state": "RUNNING", "layer_num": 0, "hms": [{"attr": 1, "code": 2}]}, "fault"),
+    ({"gcode_state": "RUNNING", "layer_num": 0, "print_error": 5}, "fault"),
+    ({"gcode_state": "PAUSE", "layer_num": 0}, "fault"),
+    ({"gcode_state": "FAILED"}, "fault"),
+])
+def test_start_verdict(report, verdict):
+    assert bambu.start_verdict(report) == verdict
+
+
+def test_watch_stops_on_an_alert_during_the_start_routine(capsys):
+    reports = iter([{"gcode_state": "RUNNING", "layer_num": 0, "stg_cur": 13},
+                    {"gcode_state": "RUNNING", "layer_num": 0, "stg_cur": 14},
+                    {"gcode_state": "PAUSE", "layer_num": 0, "print_error": 0x0C008016}])
+    assert cli.watch(fetch=lambda: next(reports), sleep=lambda s: None) == 1
+    out = capsys.readouterr().out
+    assert "0C00_8016" in out and "STOPPED" in out
+
+
+def test_watch_succeeds_at_layer_one_and_times_out_otherwise(capsys):
+    assert cli.watch(fetch=lambda: {"gcode_state": "RUNNING", "layer_num": 1}, sleep=lambda s: None) == 0
+    t = iter(range(0, 10_000, 600))
+    assert cli.watch(minutes=20, fetch=lambda: {"gcode_state": "RUNNING", "layer_num": 0},
+                     sleep=lambda s: None, clock=lambda: next(t)) == 2
