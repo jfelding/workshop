@@ -40,7 +40,8 @@ the box, and the shank must stay thinner than the lid hole.
 2. **Print the screw head down**, tip up, no supports. Use a 5 mm brim, because it is 56 mm tall on a
    12 mm foot.
 
-PETG with [`petg-pro-fast-0.4`](../../equipment/neptune-3-pro/profiles/petg-pro-fast-0.4/) (0.2 mm layers),
+Target printer: the **Neptune 3 Pro**, because it is the only one with measured PETG fits (the hex socket's
+allowance comes from them). PETG with [`petg-pro-fast-0.4`](../../equipment/neptune-3-pro/profiles/petg-pro-fast-0.4/) (0.2 mm layers),
 with **infill at 100 %**. The shank is only 7.5 mm across and twisting is what breaks a printed screw. PETG
 over PLA because it is tougher and creeps less in a box that gets warm. Avoid any metal- or carbon-filled
 filament: the enclosure is insulated, and the screw is part of that insulation.

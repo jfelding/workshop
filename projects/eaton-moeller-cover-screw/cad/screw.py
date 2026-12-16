@@ -27,6 +27,8 @@ from threaded_end import revolved, threaded_end              # noqa: E402
 dim = dims(m)
 OUT = Path(__file__).parents[1] / 'exports'
 BED = (220, 220, 270)   # Neptune 3 Pro, equipment/neptune-3-pro
+# The Neptune, because it has the only measured PETG fits; the P3C has none yet (workshop.fits).
+PROCESS = process('neptune-3-pro', 'petg', 0.4)
 
 R_HEAD = dim('HEAD_D') / 2
 Z_HEAD = dim('HEAD_L')
@@ -43,7 +45,7 @@ def head_and_shank(z_shoulder):
                      (R_SHANK, Z_COLLAR), (R_SHANK, z_shoulder)])
 
 
-HEX_AF = dim('HEX_KEY_AF') + process('neptune-3-pro', 'petg', 0.4).hole_shrink + dim('HEX_SLIP')
+HEX_AF = dim('HEX_KEY_AF') + PROCESS.hole_shrink + dim('HEX_SLIP')
 HEX_RC = HEX_AF / math.sqrt(3)          # centre to corner
 
 
