@@ -1,0 +1,179 @@
+{
+ "gcode_state": "RUNNING",
+ "mc_percent": 58,
+ "mc_remaining_time": 6,
+ "layer_num": 6,
+ "total_layer_num": 30,
+ "nozzle_temper": 255.0,
+ "bed_temper": 70.0,
+ "hms": [],
+ "nozzle_diameter": "0.4",
+ "nozzle_type": "HS01-0.4",
+ "subtask_name": "example_job",
+ "ams": {
+  "tray_now": "4",
+  "ams": [
+   {
+    "id": "33",
+    "tray": [
+     {
+      "id": "0",
+      "state": 27,
+      "tray_type": "PETG",
+      "tray_sub_brands": "",
+      "tray_color": "000000FF",
+      "tray_info_idx": "GFG99",
+      "remain": -1,
+      "nozzle_temp_min": "220",
+      "nozzle_temp_max": "270"
+     },
+     {
+      "id": "1",
+      "state": 27,
+      "tray_type": "PLA",
+      "tray_sub_brands": "PLA Matte",
+      "tray_color": "FFFFFFFF",
+      "tray_info_idx": "GFA01",
+      "remain": 100,
+      "nozzle_temp_min": "190",
+      "nozzle_temp_max": "230"
+     },
+     {
+      "id": "2",
+      "state": 27,
+      "tray_type": "PLA",
+      "tray_sub_brands": "PLA Basic",
+      "tray_color": "00AE42FF",
+      "tray_info_idx": "GFA00",
+      "remain": 100,
+      "nozzle_temp_min": "190",
+      "nozzle_temp_max": "230"
+     },
+     {
+      "id": "3",
+      "state": 27,
+      "tray_type": "PETG",
+      "tray_sub_brands": "PETG Basic",
+      "tray_color": "688197FF",
+      "tray_info_idx": "GFG00",
+      "remain": 100,
+      "nozzle_temp_min": "230",
+      "nozzle_temp_max": "260"
+     },
+     {
+      "id": "4",
+      "state": 27,
+      "tray_type": "PETG",
+      "tray_sub_brands": "PETG Basic",
+      "tray_color": "DBC8B6FF",
+      "tray_info_idx": "GFG00",
+      "remain": 99,
+      "nozzle_temp_min": "230",
+      "nozzle_temp_max": "260"
+     },
+     {
+      "id": "5",
+      "state": 27,
+      "tray_type": "",
+      "tray_sub_brands": "",
+      "tray_color": "00000000",
+      "tray_info_idx": "",
+      "remain": -1,
+      "nozzle_temp_min": "0",
+      "nozzle_temp_max": "0"
+     },
+     {
+      "id": "6",
+      "state": 27,
+      "tray_type": "",
+      "tray_sub_brands": "",
+      "tray_color": "00000000",
+      "tray_info_idx": "",
+      "remain": -1,
+      "nozzle_temp_min": "0",
+      "nozzle_temp_max": "0"
+     }
+    ]
+   }
+  ]
+ },
+ "device": {
+  "extruder": {
+   "info": [
+    {
+     "id": 0,
+     "snow": 8452
+    }
+   ]
+  },
+  "nozzle": {
+   "info": [
+    {
+     "addr_id": 0,
+     "diameter": 0.4,
+     "type": "HS01",
+     "fila_id": "GFG99",
+     "color_m": "000000FF",
+     "id": 16,
+     "snow": 8448,
+     "wear": 0.0,
+     "tm": 350
+    },
+    {
+     "addr_id": 1,
+     "diameter": 0.4,
+     "type": "HS01",
+     "fila_id": "GFA01",
+     "color_m": "FFFFFFFF",
+     "id": 17,
+     "snow": 8449,
+     "wear": 0.0,
+     "tm": 350
+    },
+    {
+     "addr_id": 2,
+     "diameter": 0.4,
+     "type": "HS01",
+     "fila_id": "GFA00",
+     "color_m": "00AE42FF",
+     "id": 18,
+     "snow": 8450,
+     "wear": 0.0,
+     "tm": 350
+    },
+    {
+     "addr_id": 3,
+     "diameter": 0.4,
+     "type": "HS01",
+     "fila_id": "GFG00",
+     "color_m": "688197FF",
+     "id": 19,
+     "snow": 8451,
+     "wear": 0.0,
+     "tm": 350
+    },
+    {
+     "addr_id": 4,
+     "diameter": 0.4,
+     "type": "HS01",
+     "fila_id": "GFG00",
+     "color_m": "DBC8B6FF",
+     "id": 0,
+     "snow": 8452,
+     "wear": 0.0,
+     "tm": 350
+    }
+   ]
+  },
+  "ctc": {
+   "info": {
+    "temp": 33
+   }
+  }
+ },
+ "fun": "10021FD1BB0F9CB7",
+ "ipcam": {
+  "rtsp_url": "disable",
+  "resolution": "1080p"
+ }
+}
