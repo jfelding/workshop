@@ -17,6 +17,7 @@ import json
 import os
 import ssl
 import subprocess
+import zipfile
 import tomllib
 from pathlib import Path
 
@@ -63,7 +64,45 @@ def slice_job(model, profile_dir, job_dir, extra_filaments=()):
     data = json.loads(result.read_text())
     if data.get("return_code") != 0:
         raise PrinterError(f"slice failed: {data.get('error_string')} ({job_dir / 'slice.log'})")
+    mark_changed_settings(job_dir, profile_dir.parent)
     return data
+
+
+def changed_from_stock(process, profiles):
+    """Keys where the process preset `process` (a dict) differs from the stock preset of the same name.
+
+    The stock copy is the `process.json` of a `*-stock` profile under `profiles` carrying that name.
+    """
+    for stock in sorted(Path(profiles).glob("*-stock/process.json")):
+        base = json.loads(stock.read_text())
+        if base.get("name") == process.get("name"):
+            return sorted(k for k in set(base) | set(process) if base.get(k) != process.get(k))
+    raise PrinterError(f"no *-stock profile under {profiles} holds the process preset {process.get('name')!r}; "
+                       "flatten one, or Bambu Studio cannot be told which settings this job changes")
+
+
+def mark_changed_settings(job_dir, profiles):
+    """Name the job's non-stock process settings in job.3mf, so Bambu Studio keeps them on Open Project.
+
+    The command line writes the full settings but leaves `different_settings_to_system` empty. Studio then
+    sees a stock preset name with no listed changes and shows the stock preset: 2 walls for a 4-wall job.
+    Returns the keys listed.
+    """
+    job_dir = Path(job_dir)
+    keys = changed_from_stock(json.loads((job_dir / "process.json").read_text()), profiles)
+    src, tmp, member = job_dir / "job.3mf", job_dir / "job.3mf.tmp", "Metadata/project_settings.config"
+    with zipfile.ZipFile(src) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            body = zin.read(item.filename)
+            if item.filename == member:
+                cfg = json.loads(body)
+                marks = list(cfg.get("different_settings_to_system") or [""])
+                marks[0] = ";".join(keys)
+                cfg["different_settings_to_system"] = marks
+                body = json.dumps(cfg, indent=4, ensure_ascii=False).encode()
+            zout.writestr(item, body)
+    tmp.replace(src)
+    return keys
 
 
 def summary(job_dir):
