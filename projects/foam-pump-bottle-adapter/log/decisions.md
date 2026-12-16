@@ -50,3 +50,7 @@ depth and start, all unmeasured. Gauge first, since no split-ring grip fit is ch
 
 ## 2026-12-16 PLA plug in the channel for the PETG print on the P3C
 PETG holder on the P3C gets a sacrificial PLA plug in the dovetail channel instead of slicer supports or a break-off fin: the plug is a CAD body, so what supports the hanging flank is checked (0 overlap) and the same every time; cost is 96 layers with a tool swap each way. A coupon of the spine top is printed first because nothing about it is tested
+
+## 2026-12-16 PETG alone before the PLA plug
+The plug costs 96 swap layers and a 60 mm prime tower to help one strand. A break-off tie at the open end of the
+channel turns that strand into a bridge for 12.7 mm³ of PETG and two cuts. Plug and coupon stay as the next step if the flank is still bad.

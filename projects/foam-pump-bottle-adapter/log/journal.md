@@ -208,3 +208,12 @@ gap under the roof flank and on the lower flank, a 4 × 5 × 2.5 screwdriver slo
 0.0 mm³, 96 two-material layers; and a 26 × 10 × 30 coupon of the spine's top end with the same plug. Holder STL
 unchanged. Nothing printed; no P3C or PETG fit exists for the key, so the coupon and ring are the measurement.
 Jacob also finds the foot reaches too far forward (model: 4.5 mm past the glass); not changed, waiting for his number.
+
+### 2026-12-16 PETG only first: holder with a break-off tie
+In Bambu Studio the PLA plug brought a 60 mm wide prime tower (stock P3C preset: width 60, side scrape on) for a
+0.7 cm³ plug. Jacob: try PETG alone first; he has printed ring v5 in PETG (fit not reported yet) and wants the
+holder next, with whatever raises the odds on the overhang. Added `amber_holder_tied` to `cad/amber_p3c.py`: the
+holder plus a 0.8 thick, 1.5 deep tie across the channel mouth at the open top end (12.7 mm³, one solid). The
+hanging flank's first strand runs along the mouth edge and was held only at the channel floor; with the tie it
+spans 16.2 mm between two supports. The rest of the flank is 60° from flat and rests on the strand before it.
+The tie is cut out before the ring goes in. Not printed. Foot reach still not changed.
