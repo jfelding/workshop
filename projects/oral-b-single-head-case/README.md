@@ -32,9 +32,13 @@ The source is a mesh, so there are no STEP files.
 
 ## Printing
 
-Print it open, flat as it comes, no supports, no brim: 0.4 mm nozzle, 0.2 mm layers (DrJones prints PLA on a
-Prusa Mini). Print the two hinge tests first, a few grams each, and snap them open: whichever frees up cleanly
-tells you which case to print.
+Print `single_case_widetol` open, flat as it comes, no supports, no brim: 0.4 mm nozzle, 0.2 mm layers, PLA or
+PETG. Snap the hinge free gently, one end at a time.
+
+Why the wide one: its tightest hinge gap is about 0.22 mm, the normal file's about 0.16 mm, under one 0.2 mm layer.
+DrJones's Printables comments (read 2026-11-27): the normal file works on Prusa MK3S/Mini, but fused for several
+people on Enders and with a 0.6 nozzle, which is why the widetol files exist. Widetol prints are reported fine on
+Bambu P1S/P1P; one Ender 3 still had a quarter of the knuckles stuck. If yours fuses anyway, print the hinge tests.
 
 ## Build
 

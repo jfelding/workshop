@@ -15,3 +15,20 @@ Built stepped: full width to a copied end wall at x 26–28, strips y −31.5…
 Result 100.0 × 69.0 × 16.0 mm open, 14.5 cm³ (original 18.7), each half one watertight solid; folded overlap
 2.53 mm³, unchanged. Widetol identical except the hinge. Mesh lesson: a cut placed exactly on an existing face
 (the clip's end at x 26.5) left a zero-volume sliver in the union; cuts now sit 0.5 mm off any face.
+
+## 2026-11-27 Hinge clearance from the original's comments
+
+Gap between the halves near the hinge, from surface samples: normal 0.14 min / ~0.16–0.18 typical, widetol 0.21 /
+~0.22–0.25 mm. Printables comments on model 272148: normal fine on Prusa MK3S (PLA+) and Mini (DrJones, 0.15 and
+0.2 mm layers; first move takes some force); fused on an Ender with ecoPLA+, in PLA at 0.2 mm, and with a 0.6
+nozzle. Widetol fine in PLA on Bambu P1S and P1P; Ender 3 PLA widetol had a quarter of the knuckles stuck but
+worked. PETG reported fine on Prusa MK3S/MK4 and Bambu X1; Ender 3 Pro PETG snapped a few knuckles freeing them.
+
+## 2026-11-27 Sliced single_case_widetol in PETG
+
+Job `scratch/single-case-widetol-petg-20261127/`, profile `petg-smooth-pei-0.4-adaptive-purge` (smooth PEI + glue
+haze, bed 85/80 °C, nozzle 240/235 °C, layer 1 at 0.95 flow, retract on every travel), OrcaSlicer 2.4.2, stock
+speeds, 4 walls, 20 % infill, no supports, no brim. 80 layers to Z 16, 1 h 25 min, 17.6 g. G-code checked:
+`M190 S85`, `G28`, `M420 S1`, `M109 S240`, then `M104 S235`/`M140 S80` at layer 2; purge X 65–165 at Y 69.4,
+10 mm in front of the part; all extrusion inside X 65–165, Y 69–150; heaters and fan off at the end. File for the
+SD card: `oralb_case_petg.gcode`. A test of the new PETG routine as well as of the hinge.
