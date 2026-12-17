@@ -41,18 +41,17 @@ TIP_D = round(310 / _PX, 2)         # flat tip face, 300-314 px
 TIP_CONE_HALF_ANGLE = 18.0          # degrees; the two reads gave 15 and 20
 
 # --- choices (not measurements; say why) -------------------------------------------------
-THREAD_CLEARANCE = 0.3      # diametral, taken off major and minor. Printed shafts come out large by
-                            #   ~0.1-0.2, and the moulded female thread is unknown. workshop.fits has no
-                            #   external-thread fit, so this is a choice; thread_gauges.stl tests it.
+THREAD_CLEARANCE = 0.3      # diametral, printed: the screw should come out this much under the estimate, because
+                            #   the moulded female thread is unknown. screw.py adds the printer's own
+                            #   undersize back on (workshop.fits.shaft_for), so the model is larger than this
 GAUGE_STEPS = (-0.4, 0.0, 0.4, 0.8)   # thread gauges: major diameter relative to the screw's. The modelled
-                            #   screw sits 0.3 under the estimate, so the gauges run 0.7 under to 0.5 over it
+                            #   screw sits 0.3 under the estimate, so the gauges should print 0.7 under to 0.5 over it
 HEX_KEY_AF = 6.0            # drive: a 6 mm hex key (Allen). Not the original's cross, which cams out and chews
                             #   printed plastic. 6 rather than 5 puts the flats further out (less pressure on
                             #   the plastic) and still leaves 2.3 mm of head wall at the corners
-HEX_SOCKET_AF = 6.2         # across flats as modelled. workshop.fits has no P3C PETG numbers (Uncharacterised), so
-                            #   this is the provisional middle of GAUGE_HEX_AF: the gauges carry the same socket and
-                            #   the one the key slides into sets it. 0.2 over the key: printed holes come out small
-GAUGE_HEX_AF = (6.1, 6.2, 6.3, 6.4)   # hex sockets in thread gauges 1-4; gauge 2 matches the screw
+HEX_KEY_CLEARANCE = 0.1     # printed socket over the key, across flats. screw.py adds the printer's slot shrink
+                            #   (workshop.fits.slot_for): 6.4 modelled on the P3C in PETG
+GAUGE_HEX_AF = (6.1, 6.2, 6.3, 6.4)   # hex sockets in thread gauges 1-4; gauge 4 matches the screw
 HEX_FLAT_DEPTH = 6.0        # depth of full hex flats; above them the socket closes in a 45° point (no bridge head-down)
 SHOULDER_CHAMFER = 45.0     # the thread's shank-side shoulder faces down when printed head-down; a 45°
                             #   cone under it prints without support (the original has a flat step)

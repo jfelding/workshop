@@ -4,6 +4,9 @@ Versions of the `workshop` library (`src/workshop`). Knowledge files and project
 
 ## Unreleased
 
+- `workshop.fits`: first P3C PETG numbers (`('bambulab-p3c', 'petg', 0.4)`: hole shrink 0.15, slot shrink 0.3,
+  outer shrink 0.3, one part measured 2026-12-17). New `slot_for()` and `shaft_for()` for straight-sided
+  openings and small round outside features.
 - `workshop-print watch`: follows a just-sent job through the P3C's start routine; exit 0 when layer 1 prints
   with no alert, 1 on an alert, pause or stop, 2 after 20 min. `status` now prints the printer's alerts
   (`print_error` and HMS, as Bambu Studio writes the codes) and the stage while it is not printing.

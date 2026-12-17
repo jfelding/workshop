@@ -1,10 +1,10 @@
 {
   "part": "thread_gauges",
   "thread_major_modelled": [
-    8.35,
-    8.75,
-    9.15,
-    9.55
+    8.65,
+    9.05,
+    9.45,
+    9.85
   ],
   "hex_socket_af_modelled": [
     6.1,
@@ -15,29 +15,29 @@
   "wall_neck_beside_hex_point_mm": 2.05,
   "overhangs": [
     {
-      "steeper_than_45_mm2": 25.81,
+      "steeper_than_45_mm2": 28.29,
       "flat_ceilings_mm2": 0.28
     },
     {
-      "steeper_than_45_mm2": 28.8,
+      "steeper_than_45_mm2": 32.2,
       "flat_ceilings_mm2": 0.28
     },
     {
-      "steeper_than_45_mm2": 32.23,
+      "steeper_than_45_mm2": 36.51,
       "flat_ceilings_mm2": 0.28
     },
     {
-      "steeper_than_45_mm2": 35.42,
+      "steeper_than_45_mm2": 37.28,
       "flat_ceilings_mm2": 0.28
     }
   ],
   "mesh": {
-    "triangles": 124094,
+    "triangles": 115084,
     "watertight": true,
     "nonmanifold_edges": 0,
     "degenerate_faces": 0,
     "connected_components": 4,
-    "signed_volume_mm3": 6078.358,
+    "signed_volume_mm3": 6177.016,
     "component_bottoms_mm": [
       0.0,
       0.0,

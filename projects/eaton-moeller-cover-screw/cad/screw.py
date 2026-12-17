@@ -15,6 +15,7 @@ from build123d import Cone, Cylinder, Pos, RegularPolygon, extrude
 
 from workshop.cad.checks import fits_bed, overhangs, probe
 from workshop.cad.export import export
+from workshop.fits import process, shaft_for, slot_for
 from workshop.cad.preview import preview
 from workshop.cad.printability import layers, mesh_check
 from workshop.measure import dims
@@ -26,15 +27,14 @@ from threaded_end import revolved, threaded_end              # noqa: E402
 dim = dims(m)
 OUT = Path(__file__).parents[1] / 'exports'
 BED = (256, 256, 260)   # Bambu Lab P3C, equipment/bambulab-p3c
-# Target printer: P3C, PETG, 0.4 mm. workshop.fits.process() raises Uncharacterised for it (nothing measured
-# on the P3C yet), so no allowance comes from it: the thread gauges test the thread and the hex socket instead.
-PRINTER = ('bambulab-p3c', 'petg', 0.4)
+# Target printer. Its numbers are first ones, from one part (workshop materials/fits.md, 2026-12-17).
+PROCESS = process('bambulab-p3c', 'petg', 0.4)
 
 R_HEAD = dim('HEAD_D') / 2
 Z_HEAD = dim('HEAD_L')
 Z_COLLAR = Z_HEAD + dim('COLLAR_L')
 R_SHANK = dim('SHANK_D') / 2
-MAJOR = dim('THREAD_MAJOR') - dim('THREAD_CLEARANCE')
+MAJOR = shaft_for(dim('THREAD_MAJOR') - dim('THREAD_CLEARANCE'), PROCESS)
 MINOR = round(MAJOR - 2 * dim('THREAD_DEPTH'), 3)
 EDGE = 0.6              # head chamfer on the bed: rounds the head as on the original, absorbs elephant foot
 
@@ -45,7 +45,7 @@ def head_and_shank(z_shoulder):
                      (R_SHANK, Z_COLLAR), (R_SHANK, z_shoulder)])
 
 
-HEX_AF = dim('HEX_SOCKET_AF')
+HEX_AF = slot_for(dim('HEX_KEY_AF'), dim('HEX_KEY_CLEARANCE'), PROCESS)
 HEX_RC = HEX_AF / math.sqrt(3)          # centre to corner
 
 

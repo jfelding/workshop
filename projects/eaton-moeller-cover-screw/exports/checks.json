@@ -1,23 +1,23 @@
 {
   "part": "screw",
   "overall_mm": 56.0,
-  "volume_mm3": 2914.0,
-  "thread_major_modelled": 8.75,
-  "thread_minor_modelled": 7.83,
-  "hex_socket_af_modelled": 6.2,
-  "wall_head_at_hex_corner_mm": 2.2,
-  "material_above_socket_point_mm": 2.11,
+  "volume_mm3": 2922.1,
+  "thread_major_modelled": 9.05,
+  "thread_minor_modelled": 8.13,
+  "hex_socket_af_modelled": 6.4,
+  "wall_head_at_hex_corner_mm": 2.08,
+  "material_above_socket_point_mm": 1.99,
   "overhangs": {
-    "steeper_than_45_mm2": 14.72,
+    "steeper_than_45_mm2": 18.63,
     "flat_ceilings_mm2": 0.28
   },
   "mesh": {
-    "triangles": 33954,
+    "triangles": 30830,
     "watertight": true,
     "nonmanifold_edges": 0,
     "degenerate_faces": 0,
     "connected_components": 1,
-    "signed_volume_mm3": 2912.606,
+    "signed_volume_mm3": 2920.732,
     "component_bottoms_mm": [
       0.0
     ]
@@ -28,14 +28,14 @@
     "first_layer_height_mm": 0.2,
     "reference_line_width_mm": 0.42,
     "layers_sampled": 280,
-    "first_layer_material_area_mm2": 54.078,
+    "first_layer_material_area_mm2": 51.895,
     "first_layer_connected_regions": 1,
     "new_islands_without_previous_layer_overlap": [],
     "max_downward_surface_angle_from_vertical_deg": 90.0,
-    "worst_layer_boundary_offset_mm": 0.204582,
-    "worst_offset_layer": 225,
+    "worst_layer_boundary_offset_mm": 0.204538,
+    "worst_offset_layer": 3,
     "approx_line_overlap_at_worst_offset_percent": 51.3,
-    "max_area_outside_45deg_layer_envelope_mm2": 0.245104,
+    "max_area_outside_45deg_layer_envelope_mm2": 0.119342,
     "limits": "Footprint geometry only; does not simulate beads, cooling, infill or adhesion."
   }
 }

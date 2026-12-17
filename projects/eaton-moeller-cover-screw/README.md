@@ -28,8 +28,8 @@ the box, and the shank must stay thinner than the lid hole.
 
 | Picture | Part | File | How many | Notes |
 |---|---|---|---|---|
-| <img src="exports/screw.png" width="200"> | Screw | `exports/screw.stl` / `.step` | as needed | 11.6 × 56 mm. Thread modelled at Ø8.75 (9.05 estimated, less 0.3 clearance). Round shank instead of the original's flutes, for torsional strength. 6 mm hex socket (Allen key) instead of the original cross, 6.2 across flats |
-| <img src="exports/thread_gauges.png" width="200"> | Thread gauges | `exports/thread_gauges.stl` / `.step` | 1 set | Four short copies of the threaded end. The notches count the size: 1 = Ø8.35, 2 = Ø8.75 (the screw), 3 = Ø9.15, 4 = Ø9.55. Hex sockets in the discs, 6.1 / 6.2 / 6.3 / 6.4 in the same order |
+| <img src="exports/screw.png" width="200"> | Screw | `exports/screw.stl` / `.step` | as needed | 11.6 × 56 mm. Thread modelled at Ø9.05 to print at about Ø8.75 (9.05 estimated, less 0.3 clearance; the P3C prints small round features 0.3 under in PETG). Round shank instead of the original's flutes, for torsional strength. 6 mm hex socket (Allen key) instead of the original cross, 6.4 across flats as modelled (prints about 6.1) |
+| <img src="exports/thread_gauges.png" width="200"> | Thread gauges | `exports/thread_gauges.stl` / `.step` | 1 set | Four short copies of the threaded end. The notches count the size: 1 = Ø8.65, 2 = Ø9.05 (the screw), 3 = Ø9.45, 4 = Ø9.85 as modelled. Hex sockets in the discs, 6.1 / 6.2 / 6.3 / 6.4 in the same order |
 
 ## Printing
 
@@ -37,12 +37,11 @@ On the **Bambu Lab P3C**, in PETG, with [`petg-generic-4wall-40-0.4`](../../equi
 (0.2 mm layers, 4 walls, 40 % infill, 5 mm brim, no supports). Either loaded PETG will do; pick the
 filament preset that matches the spool.
 
-1. **Print the gauges first.** Try each in the lid hole and in the box. The right one goes in by hand
-   without wobble and pulls snug. If it is not 2 notches, change `THREAD_CLEARANCE` in
-   `cad/measurements.py` by the difference (1 notch: +0.4; 3 notches: −0.4; 4 notches: −0.8). Then try the
-   6 mm key in each gauge's socket (6.1 / 6.2 / 6.3 / 6.4 across flats, in notch order) and set
-   `HEX_SOCKET_AF` to the smallest one it slides into. Run `./check.sh` and print the screw. Record both
-   results in `log/journal.md` and, as the P3C's first PETG fits, in `materials/fits.md`.
+1. **The gauges are optional.** The screw is sized from the P3C's measured PETG numbers, so print it
+   directly. If it binds or rattles in the box, the gauges bracket the thread in one print: the right one
+   goes in by hand without wobble and pulls snug. If it is not 2 notches, change `THREAD_CLEARANCE` in
+   `cad/measurements.py` by the difference (1 notch: +0.4; 3 notches: −0.4; 4 notches: −0.8). If the 6 mm
+   key is tight or sloppy in the socket, change `HEX_KEY_CLEARANCE`. Run `./check.sh` and reprint.
 2. **Print the screw head down**, tip up, with the brim: it is 56 mm tall on a 12 mm foot.
 
 **Why PETG.** It is tougher than PLA and creeps less in a box that gets warm, and it is loaded. PC or
@@ -70,8 +69,9 @@ when printed.
 
 A cross recess lets the driver cam out, and its thin arms chew up in printed plastic (the original's
 already has). A 6 mm hex key does not cam out, centres itself and spreads the load over six flats far from
-the centre. Opening onto the bed, its walls print as plain holes. The socket is modelled at 6.2 across flats.
-Nothing has been measured on the P3C yet, so the gauges carry four socket sizes to pick from.
+the centre. Opening onto the bed, its walls print as plain holes. The socket is modelled at 6.4 across flats: the 6 mm key, 0.1 clearance, and the 0.3 the P3C prints straight-sided
+openings under in PETG (`workshop.fits.slot_for`; first numbers, one part, 2026-12-17). The gauges are optional now:
+print them only if the first screw does not fit.
 
 Head down gives the cleanest thread and needs no supports, so the P3C's second material has nothing to
 do. Lying down, the layers would run along the screw and it would be much stronger in twisting. With a PLA

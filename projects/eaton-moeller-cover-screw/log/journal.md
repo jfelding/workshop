@@ -46,3 +46,23 @@ socket's point). The gauge print is also the P3C's first PETG fit measurement. P
 `petg-generic-4wall-40-0.4` instead of 100 % infill: 4 walls carry over 90 % of a solid shank's torsion.
 Reconsidered a lying print with a PLA support interface; stayed head-down. Bambu Studio is not installed on
 this Mac, so nothing was sliced.
+
+## 2026-12-17 — Sized from the P3C's first PETG numbers; gauges become a fallback
+
+The owner calipered a PETG part just printed on the P3C (enrolment-rig LED board carrier): Ø14.00 bore 13.85,
+10.00 × 16.00 window 9.7 × 15.7, Ø6.00 boss 5.7. Now in `workshop.fits` (`bambulab-p3c`, `petg`, 0.4). `screw.py`
+takes its allowances from there: socket 6.4 modelled (6.0 key + 0.1 + 0.3), thread Ø9.05 modelled to print about
+Ø8.75. Head wall at the hex corners 2.08 mm. The boss reading is one small boss; the screw's own thread crest
+is the check. Gauges re-exported (they follow the screw's thread) but need not be printed first.
+
+## 2026-12-17 — First screw sent to the P3C
+
+Owner asked for the print and said the plate was clear; live camera agreed. Sent `scratch/screw-20261217-093315/job.3mf`
+through Bambu Studio (Open Project; 4 walls / 40 % flagged as changed; re-slice 33 min 8 s model + 7 min 14 s
+prepare, 3.51 g, 280 layers) to slot 0, untagged black PETG, Textured PEI. Auto Bed Leveling and Flow Dynamics
+Calibration left Off as the dialog showed. Layer 1 printing with no alert at 09:47; finish estimated 10:25.
+Why 40 min for 3.5 g: the thin shaft's layers hit Generic PETG's layer-cooling slowdown (12 s target, 20 mm/s
+floor), about 7 s a layer. Several copies on one plate would cost little extra time.
+`workshop-print watch` misfired twice on the way: it returned 0 on the first report after Send, which still carried
+the previous job's layer (40) at stage -1, and it returned 1 on an SSL handshake timeout. Neither was the printer.
+Next: owner calipers the thread crest (target about Ø8.75), tries the 6 mm key and the enclosure.
