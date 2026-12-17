@@ -105,3 +105,62 @@ Owner: go with the most likely values and print four. Sliced `scratch/screw-x4-2
 copies of `screw.stl` on a 30 mm grid, `petg-generic-4wall-40-0.4`): 1 h 05 min, 13.39 g, 281 layers. Not sent:
 the owner sends it through the Claude app by computer use, from the `HANDOVER.md` in the job directory. Printer
 read FINISH; slot 0 still the untagged black PETG.
+
+## 2026-12-17 — Four screws sent to the P3C
+
+- Job `scratch/screw-x4-20261217-113431/job.3mf`: four screws in a 2 × 2 group, pitch 1.75, crests modelled 9.40
+  (target about 9.25 printed), 5 mm brim. The owner said the plate was clear and seated, and that slot 0 was still
+  the black PETG with at least 15 g left.
+- Opened with Open Project. Strength read 4 walls / 40 % (flagged) and the process name started with `*`.
+  The re-slice matched: 1 h 6 min printing, 1 h 13 min total, 13.39 g, 281 layers. Sent to Studio slot 1
+  (printer slot 0) on Textured PEI. ABL and Flow Dynamics were Off in the dialog and were left that way.
+- `workshop-print watch` (started 60 s after Send) went through stages 39 → 51 → 0 and exited 0 at 11:46:08,
+  at layer 1/281 with no alert: nozzle 255 °C, bed 70 °C. Studio estimates the finish at 12:51.
+  From its angle the live camera could not show all four screws' first layer.
+- Next: once cool, caliper one screw's thread crests (target about 9.25) and head (11.95), then try it in the box.
+
+## 2026-12-17: print 2 (four screws, black PETG) beside the original, from two photos
+
+- Proportions now match the original: length, head, collar position, thread zone position, short tip cone, about four ridges at the right spacing.
+- The thread itself is unusable as printed: ridges are ragged, with blobs and loose loops of filament all the way round on all three screws shown. Shank, cone and collar are clean.
+- Two heads have a rough vertical seam band, the third is clean. Blobs at the seam as well as on the thread point at oozing (four parts per layer means a travel move to each; spool was the untagged black PETG), made worse where the wall steps outward 45° on a 0.6 mm tooth.
+- Not measured yet: crests, head, shank of print 2; not yet tried in the box.
+- Next: one screw alone from a tagged PETG spool. If still ragged, the tooth gets a rounder, shallower-flanked profile.
+- Toolpath check of the two sliced jobs explains the ragged thread. Alone, a screw's layers are so short that the minimum layer time (12 s) holds every wall at about 20 mm/s. With four on the plate each layer is long enough, so the thread walls ran at 47 mm/s and dropped to 10 mm/s on each overhanging stretch: fast, with a speed change on every tooth. Print 1 (alone) was clean. So: one screw per job. Sliced `scratch/screw-20261217-132931` (current model, same profile).
+- No box to try it in (it is at the owner's father-in-law's), and the owner reports print 2's measurements as very close. The model stays as it is.
+
+## 2026-12-17 — Single screw (1 of 4) sent to the P3C
+
+- Job `scratch/screw-20261217-132931/job.3mf`, one screw per job so the 12 s layer-time floor holds the thread
+  at about 20 mm/s. The owner said the plate was clear, and that slot 0 was the same black PETG with plenty left.
+- Opened with Open Project. The process name started with `*`, and walls 4 / infill 40 % were flagged. The re-slice
+  matched: 32 min 58 s printing, 40 min 12 s total, 3.53 g, 281 layers. Sent to Studio slot 1 (printer slot 0) on
+  Textured PEI. ABL and Flow Dynamics were Off in the dialog and were left that way.
+- `workshop-print watch` exited 0 at 13:40:24, at layer 1/281 with no alert: nozzle 255 °C, bed 70 °C.
+  Studio estimates the finish at 14:14.
+
+## 2026-12-17: the thread of print 2 was a broken model, not a print problem
+
+- A single screw printed alone had the same regular blobs, so the speed explanation above was wrong.
+- Drew the outer wall of one thread layer from the G-code: a snail with two thin fins instead of a smooth loop. A cut through `exports/screw.stl` showed the same: the crest radius over most of the turn, abrupt steps, doubled surfaces.
+- Cause: in `threaded_end.py` the tooth was intersected with an envelope whose Ø-major cylinder lay exactly on the tooth's flat crest. OCCT (build123d's geometry kernel) returned a solid that passed `is_valid` but had inner faces and no 45° flanks. Print 1's pointed tooth had no crest face, so it escaped.
+- Fix: fuse the whole tooth to the core, then subtract a revolved solid of everything outside the envelope. Radius along the thread now reads 4.10 → 4.70 → 4.10 in 0.1 mm steps per 0.1 mm (45°), pitch 1.75, two surface hits per ray.
+- New check in `screw.py` and `thread_gauges.py`: `thread_section_area_error`, the area of level cuts through the exported mesh against the drawn thread. Fixed screw 0.0003, each gauge under 0.001; the committed broken screw reads 0.019; the check fails at 0.01.
+- `max_area_outside_45deg_layer_envelope_mm2` fell from 1.13 to 0.12: the unexplained 1.13 from this morning was this fault showing.
+- The Ø9.0 gauge now reports 8.97 mm² of flat ceilings in the coarse overhang check (0.28 before). Its exported mesh matches the drawn thread to 0.1 %, and the solid has no flat downward face except the socket roof; not tracked further.
+- Sliced the fixed screw alone: `scratch/screw-20261217-142033`, 40 min, 3.56 g. Its thread layers are one closed loop at 20 mm/s.
+
+## 2026-12-17 — Single screw sent to the P3C (blue-grey PETG)
+
+- Job `scratch/screw-20261217-142033/job.3mf`, opened with Open Project. A different `*job` (infill 15 %) was open and
+  was discarded unsaved. Settings matched the brief: Generic PETG @BBL P3C, 0.2 mm layers, 4 walls, 40 % infill,
+  Auto brim 5 mm, no support. Nothing was changed.
+- Slice: 32 min 58 s printing, 40 min 13 s total, 3.56 g, 281 layers. At 48.00 mm (layer 240) the layer is closed,
+  smooth wall loops with no spikes.
+- The owner named no spool, so per the brief it went to printer slot 3 (PETG Basic #688197, 100 %), Studio slot 4.
+  Textured PEI. ABL, Flow Dynamics and timelapse were Off and left Off.
+- `workshop-print watch` exited 0 at layer 1/281 with no alert, feeding from slot 3. Studio estimates the finish at 15:29.
+- The process is saved as a Bambu Studio user preset "0.20mm Strong 4 walls 40% infill @BBL P3C" (stock
+  0.20mm Standard @BBL P3C with wall loops 4 and sparse infill 40 %), for later screw jobs.
+- Print 3 (fixed thread, one screw) sent from the Studio window by the Claude app at the owner's word: PETG Basic blue-grey from feeder slot 3, 32 min 58 s / 3.56 g / 281 layers, no settings changed, levelling, flow calibration and timelapse Off as shown. Layer 1 started without an alert. The process settings are now also a Studio user preset, `0.20mm Strong 4 walls 40% infill @BBL P3C` (noted in the profile's README).
+- Print 3 back (four photos beside the original, not copied into the repo). The thread printed as drawn: clean ridges, no blobs, pitch, ridge count and crest diameter match the original by eye, cone and thread start line up. The printed crest is sharper than the original's fat round ridge (known: 54 % ridge against about 60 %, to keep 45° flanks), which errs loose; left as is with no box to try it in. Visible seam line up the shank and thread, cosmetic. Owner: the 6.4 socket is slightly loose on the 6 mm key. `HEX_KEY_CLEARANCE` 0.1 -> 0.0, socket modelled 6.3; head wall at the hex corner 2.34 mm. Re-exported, `./check.sh` passes, sliced again.

@@ -21,7 +21,7 @@ from workshop.measure import dims
 sys.path.insert(0, str(Path(__file__).parent))
 import measurements as m                                      # noqa: E402
 from threaded_end import revolved              # noqa: E402
-from screw import MAJOR, MINOR, R_SHANK, end, hex_socket                             # noqa: E402
+from screw import MAJOR, MINOR, R_SHANK, end, hex_socket, thread_area_error                             # noqa: E402
 
 dim = dims(m)
 OUT = Path(__file__).parents[1] / 'exports'
@@ -50,5 +50,10 @@ if __name__ == '__main__':
                                                            (60 + R_SHANK + 1, 0, GRIP_H + 0.01)), 2),
               'overhangs': [{k: round(v, 2) for k, v in overhangs(s).items()} for s in solids],
               'mesh': mesh_check(stl, expected_parts=len(solids)), 'layers': layers(stl)[0]}
+    z_sh = GRIP_H + NECK
+    report['thread_section_area_error'] = round(thread_area_error(
+        stl, z_sh, z_sh + THREADED, [MAJOR + s for s in dim('GAUGE_STEPS')],
+        [MINOR + s for s in dim('GAUGE_STEPS')]), 4)
+    assert report['thread_section_area_error'] < 0.01, report['thread_section_area_error']
     (OUT / 'checks-thread_gauges.json').write_text(json.dumps(report, indent=2) + '\n')
     print(report['thread_major_modelled'], report['overhangs'])

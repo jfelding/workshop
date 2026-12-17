@@ -59,9 +59,10 @@ GAUGE_STEPS = (-0.4, 0.0, 0.4, 0.8)   # thread gauges: thread diameters relative
 HEX_KEY_AF = 6.0            # drive: a 6 mm hex key (Allen). Not the original's cross, which cams out and chews
                             #   printed plastic. 6 rather than 5 puts the flats further out (less pressure on
                             #   the plastic) and still leaves over 2 mm of head wall at the corners
-HEX_KEY_CLEARANCE = 0.1     # printed socket over the key, across flats. screw.py adds the printer's slot shrink
-                            #   (workshop.fits.slot_for): 6.4 modelled on the P3C in PETG
-GAUGE_HEX_AF = (6.1, 6.2, 6.3, 6.4)   # hex sockets in thread gauges 1-4; gauge 4 matches the screw
+HEX_KEY_CLEARANCE = 0.0     # printed socket over the key, across flats. screw.py adds the printer's slot shrink
+                            #   (workshop.fits.slot_for): 6.3 modelled on the P3C in PETG. Was 0.1 (6.4), which
+                            #   the owner found slightly loose on the key in print 3 (2026-12-17, by feel)
+GAUGE_HEX_AF = (6.1, 6.2, 6.3, 6.4)   # hex sockets in thread gauges 1-4; gauge 3 matches the screw
 HEX_FLAT_DEPTH = 6.0        # depth of full hex flats; above them the socket closes in a 45° point (no bridge head-down)
 SHOULDER_CHAMFER = 45.0     # the thread's shank-side shoulder faces down when printed head-down; a 45°
                             #   cone under it prints without support (the original has a flat step)

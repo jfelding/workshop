@@ -17,12 +17,12 @@ from workshop.cad.checks import fits_bed, overhangs, probe
 from workshop.cad.export import export
 from workshop.fits import process, slot_for
 from workshop.cad.preview import preview
-from workshop.cad.printability import layers, mesh_check
+from workshop.cad.printability import footprint, layers, load, mesh_check
 from workshop.measure import dims
 
 sys.path.insert(0, str(Path(__file__).parent))
 import measurements as m                                      # noqa: E402
-from threaded_end import flank_angle, revolved, threaded_end              # noqa: E402
+from threaded_end import flank_angle, revolved, section_area, threaded_end              # noqa: E402
 
 dim = dims(m)
 OUT = Path(__file__).parents[1] / 'exports'
@@ -69,6 +69,17 @@ def end(z_shoulder, z_tip, major=MAJOR, minor=MINOR):
         dim('THREAD_RUN_IN'), dim('TIP_EDGE'), dim('SHOULDER_CHAMFER'))
 
 
+def thread_area_error(stl, z_shoulder, z_tip, majors=(MAJOR,), minors=(MINOR,)):
+    """Largest relative difference between level cuts of the exported mesh and the drawn thread, over the
+    heights where the thread is full. The broken thread of print 2 would have read about 0.1 here."""
+    want = sum(section_area(a, b, dim('THREAD_PITCH'), dim('THREAD_CREST_FLAT'), dim('THREAD_ROOT_FLAT'))
+               for a, b in zip(majors, minors, strict=True))
+    z0 = z_shoulder + max(majors) / 2 - R_SHANK + 0.3
+    z1 = z_tip - dim('TIP_CONE_L') - dim('THREAD_RUN_IN') - 0.3
+    tris = load(stl)
+    return max(abs(footprint(tris, z0 + (z1 - z0) * i / 12).area / want - 1) for i in range(13))
+
+
 def build():
     z_shoulder = dim('THREAD_END_Z')
     body = head_and_shank(z_shoulder) + end(z_shoulder, dim('OVERALL_L'))
@@ -95,6 +106,8 @@ if __name__ == '__main__':
     }
     stl = export('screw', part, OUT, tolerance=0.01, angular_tolerance=0.1)
     report['mesh'] = mesh_check(stl)
+    report['thread_section_area_error'] = round(thread_area_error(stl, dim('THREAD_END_Z'), dim('OVERALL_L')), 4)
+    assert report['thread_section_area_error'] < 0.01, report['thread_section_area_error']
     report['layers'] = layers(stl)[0]
     (OUT / 'checks.json').write_text(json.dumps(report, indent=2) + '\n')
     preview(stl, OUT / 'preview.png')

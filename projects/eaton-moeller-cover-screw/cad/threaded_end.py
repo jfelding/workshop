@@ -29,6 +29,15 @@ def flank_angle(major, minor, pitch, crest_flat, root_flat):
     return math.degrees(math.atan((major - minor) / (pitch - root_flat - crest_flat)))
 
 
+def section_area(major, minor, pitch, crest_flat, root_flat):
+    """Area of a level cut through the full thread, mm2. It is the same at every height, so a slice of the
+    exported mesh that differs from it means the thread did not come out of the booleans as drawn."""
+    big, small, flanks = major / 2, minor / 2, pitch - crest_flat - root_flat
+    mean_r2 = (crest_flat * big ** 2 + root_flat * small ** 2
+               + flanks * (big ** 2 + big * small + small ** 2) / 3) / pitch
+    return math.pi * mean_r2
+
+
 def threaded_end(z_shoulder, z_tip, r_shank, major, minor, pitch, crest_flat, root_flat,
                  tip_d, tip_half_angle, tip_cone_l, run_in, tip_edge, shoulder_angle=45.0):
     """Solid from the shoulder (z_shoulder, radius r_shank) to the flat tip face at z_tip.
@@ -51,14 +60,18 @@ def threaded_end(z_shoulder, z_tip, r_shank, major, minor, pitch, crest_flat, ro
               z_base - (r_cap - r_base) / k if r_cap > r_base else z_tip - (r_cap - tip_d / 2) / t}
         return revolved([(min(r_cap, limit(z)), z) for z in sorted(zs)])
 
-    envelope, core = outline(r_maj), outline(r_min)
-    # Start the helix off a whole pitch: at exactly one pitch below the shoulder a profile vertex met the
-    # envelope's edge and OCCT returned an empty intersection without an error (Ø9.4 gauge, 2026-12-12).
+    # The tooth is fused to the core whole and the part outside the envelope is then cut away. Intersecting
+    # the swept tooth with the envelope is not safe: OCCT returned a solid that passed is_valid but had inner
+    # faces and no flanks, which printed as blobs (print 2, 2026-12-17), and in other cases nothing at all.
+    core = outline(r_min)
+    r_out = r_maj + 1.0
+    z_lo, z_hi = z_shoulder - 3 * pitch, z_tip + 3 * pitch
+    outside = revolved([(r_out, z_lo), (r_out, z_hi)]) - (
+        outline(r_out - 0.3) + revolved([(r_shank, z_lo), (r_shank, z_shoulder)]))
     for lead in (1.37, 1.13, 1.61):
-        teeth = tooth(r_min, r_maj - r_min, pitch, z_shoulder - lead * pitch, z_tip + pitch,
-                      crest_flat, root_flat) & envelope
-        if teeth.solids() and teeth.is_valid and teeth.volume > 0:
-            body = core + teeth
-            if len(body.solids()) == 1 and body.is_valid:
-                return body
+        whole = core + tooth(r_min, r_maj - r_min, pitch, z_shoulder - lead * pitch, z_tip + pitch,
+                             crest_flat, root_flat)
+        body = whole - outside
+        if len(body.solids()) == 1 and body.is_valid and body.volume > core.volume:
+            return body
     raise RuntimeError(f'thread boolean failed for major {major}')

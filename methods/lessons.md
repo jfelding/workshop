@@ -48,3 +48,10 @@ somewhere, not seen here).
   volume, and look at the picture: the volume of a whole multi-part job hid the missing thread.
 - [O] 2026-12-12, same. `workshop.cad.printability.layers` fails with "unclosed section" when a slice height
   lands exactly on an edge (a 0.5 mm chamfer with 0.2 mm layers sampled at 0.5). Put such edges off the layer midpoints.
+- [O] 2026-12-17, eaton-moeller-cover-screw. The same swept tooth, now with a flat crest, was intersected with an
+  envelope whose cylinder lay exactly on that crest. OCCT returned one solid that passed `is_valid`, had volume and
+  rendered with visible ridges, but had inner faces and no flanks; the slicer made thin fins of it and they printed
+  as regular blobs on every screw. Intersecting the tooth with a clear cylinder returned nothing at all. What works:
+  fuse the whole tooth to the core, then subtract a revolved "outside" solid. Check the exported mesh against the
+  drawing (here: the area of level cuts through the thread, which is the same at every height), and when a print has
+  regular defects, draw one layer of the G-code's outer wall before blaming speed or filament.

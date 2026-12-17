@@ -33,7 +33,7 @@ the box, and the shank must stay thinner than the lid hole.
 
 | Picture | Part | File | How many | Notes |
 |---|---|---|---|---|
-| <img src="exports/screw.png" width="200"> | Screw | `exports/screw.stl` / `.step` | as needed | 12 × 56 mm. Thread modelled at Ø9.40 to print at about Ø9.25 (the original's 9.45 less 0.2 clearance; the first print's crests came out 0.15 under the model). Round shank instead of the original's flutes, for torsional strength. 6 mm hex socket (Allen key) instead of the original cross, 6.4 across flats as modelled (prints about 6.1) |
+| <img src="exports/screw.png" width="200"> | Screw | `exports/screw.stl` / `.step` | as needed | 12 × 56 mm. Thread modelled at Ø9.40 to print at about Ø9.25 (the original's 9.45 less 0.2 clearance; the first print's crests came out 0.15 under the model). Round shank instead of the original's flutes, for torsional strength. 6 mm hex socket (Allen key) instead of the original cross, 6.3 across flats as modelled (6.4 printed slightly loose on the key) |
 | <img src="exports/thread_gauges.png" width="200"> | Thread gauges | `exports/thread_gauges.stl` / `.step` | 1 set | Four short copies of the threaded end. The notches count the size: 1 = Ø9.0, 2 = Ø9.4 (the screw), 3 = Ø9.8, 4 = Ø10.2 as modelled. Hex sockets in the discs, 6.1 / 6.2 / 6.3 / 6.4 in the same order |
 
 ## Printing
@@ -74,7 +74,7 @@ when printed.
 
 A cross recess lets the driver cam out, and its thin arms chew up in printed plastic (the original's
 already has). A 6 mm hex key does not cam out, centres itself and spreads the load over six flats far from
-the centre. Opening onto the bed, its walls print as plain holes. The socket is modelled at 6.4 across flats: the 6 mm key, 0.1 clearance, and the 0.3 the P3C prints straight-sided
+the centre. Opening onto the bed, its walls print as plain holes. The socket is modelled at 6.3 across flats: the 6 mm key, no added clearance (0.1 printed slightly loose), and the 0.3 the P3C prints straight-sided
 openings under in PETG (`workshop.fits.slot_for`; first numbers, one part, 2026-12-17). The gauges are optional now:
 print them only if the first screw does not fit.
 
