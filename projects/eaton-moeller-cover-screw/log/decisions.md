@@ -4,6 +4,10 @@
 
 | Date | Decision |
 |---|---|
+| 2026-12-17 | Dimensions now come from the owner's calipers on the original (length, head, thread crests) and from the photo of print 1 beside it (pitch, thread shape, tip cone, shank, collar). Supersedes the single 56 mm scale on `side.jpg`, whose diameters were 3-4 % small |
+| 2026-12-17 | Groove bottom modelled from the silhouette's Ø8.4, not the calipers' 8.60: the jaws cannot reach the bottom of a 0.3 mm groove, and a groove too deep only adds clearance |
+| 2026-12-17 | Thread sized from what print 1 lost (crests 0.15, grooves 0), not from `workshop.fits`' 0.3 for outside features, which print 1's head (0.05) and crests contradict. `THREAD_CLEARANCE` down from 0.3 to 0.2 now that the original is measured |
+| 2026-12-17 | Thread tooth is a trapezoid with 45° flanks (0.35 crest flat, 0.2 groove flat), fatter than the cosine tooth and closer to the original's ridge; the tip cone stops at Ø8.0 and the ridge fades in over half a turn. The 45° cone under the shoulder stays |
 | 2026-12-12 | Scale is now overall 56 mm, from the owner's rough reading ("closer to 9 mm and 56 mm"). It matches the photo's ratio (56 / 9 = 6.2) and the corrected tape. Supersedes 55 mm, below. `measurements.py` now holds pixel counts and one scale length |
 | 2026-12-12 | Estimate every dimension from photos instead of leaving it `None`. The owner asked for a first print without measuring. Scale: overall length 55 mm (58.7 px/mm on the side photo), because it also puts the minor diameter at 8.0 and so matches both halves of the seller's "8 × 55". The eBay tape gives 55–57 after correcting for the axis sitting 6 mm above the tape. An earlier read of Ø12 for the head off the tape, uncorrected, was 5 % large |
 | 2026-12-12 | Thread modelled 0.3 mm under the estimate on the diameter (`THREAD_CLEARANCE`). There is no measured external-thread fit, so four gauges (now Ø8.35–9.55) test it before the screw is printed |

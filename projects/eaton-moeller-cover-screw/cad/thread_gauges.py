@@ -20,8 +20,8 @@ from workshop.measure import dims
 
 sys.path.insert(0, str(Path(__file__).parent))
 import measurements as m                                      # noqa: E402
-from threaded_end import revolved, threaded_end              # noqa: E402
-from screw import MAJOR, R_SHANK, hex_socket                             # noqa: E402
+from threaded_end import revolved              # noqa: E402
+from screw import MAJOR, MINOR, R_SHANK, end, hex_socket                             # noqa: E402
 
 dim = dims(m)
 OUT = Path(__file__).parents[1] / 'exports'
@@ -33,9 +33,7 @@ THREADED = dim('OVERALL_L') - dim('THREAD_END_Z')     # the screw's own shoulder
 def gauge(step, notches, hex_af):
     z_sh = GRIP_H + NECK
     body = revolved([(GRIP_R - 0.6, 0), (GRIP_R, 0.6), (GRIP_R, GRIP_H), (R_SHANK, GRIP_H), (R_SHANK, z_sh)])
-    major = MAJOR + step
-    body += threaded_end(z_sh, z_sh + THREADED, R_SHANK, major, major - 2 * dim('THREAD_DEPTH'),
-                         dim('THREAD_PITCH'), dim('TIP_D'), dim('TIP_CONE_HALF_ANGLE'), dim('SHOULDER_CHAMFER'))
+    body += end(z_sh, z_sh + THREADED, MAJOR + step, MINOR + step)
     for i in range(notches):
         body -= Rot(0, 0, 36 * i) * Pos(GRIP_R, 0, GRIP_H / 2) * Box(2.4, 1.6, GRIP_H + 2)
     return body - hex_socket(hex_af, HEX_TEST_DEPTH)[0]

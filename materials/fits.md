@@ -95,6 +95,16 @@ Treat as first numbers until a second part agrees.
 | Straight-sided window, opening on the bed | 10.00 × 16.00 | 9.7 × 15.7 | `slot_shrink` 0.3 (`slot_for`) |
 | Round boss, 3 mm tall | Ø6.00 | 5.7 | `outer_shrink` 0.3 (`shaft_for`) |
 
+Second part, 2026-12-17: the Eaton cover screw, standing head-down, calipers, one reading each. It contradicts
+the boss, so `outer_shrink` is unsettled; the cover screw uses its own readings instead of `shaft_for`.
+
+| Feature | Modelled | Printed | |
+|---|---|---|---|
+| Round head, 10.7 mm tall | Ø11.55 | 11.50 | 0.05 under |
+| Thread crests (rounded ridge, 0.46 deep) | Ø9.05 | 8.90 | 0.15 under |
+| Thread groove bottom | Ø8.13 | 8.15 | at size |
+| Height, 280 layers | 56.00 | 55.95 | at size |
+
 The boss printing 0.3 **under** is unexpected (outside features usually print at size or over) and rests on one
 small boss; check it on the next part with a larger pin. No `press`, `slip` or `running` fit, nut pocket or
 pilot is measured.

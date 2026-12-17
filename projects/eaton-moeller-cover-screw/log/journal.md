@@ -66,3 +66,42 @@ floor), about 7 s a layer. Several copies on one plate would cost little extra t
 `workshop-print watch` misfired twice on the way: it returned 0 on the first report after Send, which still carried
 the previous job's layer (40) at stage -1, and it returned 1 on an SSL handshake timeout. Neither was the printer.
 Next: owner calipers the thread crest (target about Ø8.75), tries the 6 mm key and the enclosure.
+
+## 2026-12-17 — Print 1 against the original
+
+The owner calipered both and photographed them side by side (`images/print-1-beside-original.jpg`).
+
+| | Modelled | Print 1 | Original |
+|---|---|---|---|
+| Overall length | 56.00 | 55.95 | 56.15 |
+| Head Ø | 11.55 | 11.50 | 11.95 |
+| Head height | 10.68 | 10.60 | 10.00 |
+| Thread crests Ø | 9.05 | 8.90 | 9.45 |
+| Groove bottom Ø (jaws tilted along the helix) | 8.13 | 8.15 | 8.60 |
+
+The side-photo scale had every diameter 3-4 % small and the head 0.7 too tall. The P3C lost 0.05 on the head,
+0.15 on the crests and nothing in the grooves or in height: not the 0.3 that `workshop.fits` carries for outside
+features from one small boss.
+
+A subagent traced both silhouettes in the photo (GrabCut, edge column per row, each screw scaled from its own
+caliper values, the axial scale calibrated on the print's layer lines). Original: pitch 1.80 ± 0.06, single start,
+right-hand, about 4.4 turns over 8.4 mm; groove bottom Ø8.4 (silhouette depth 0.53); ridge about 60 % of the pitch
+at half depth with a round top; plain tip cone 3.95 long, 14.3° half-angle, Ø6.0 at the face and Ø8.0 at its base,
+below the grooves; flat shoulder 12.2 from the tip; shank Ø7.25 over the lands, fluted (probably four flutes);
+collar 3.7 tall, a cone from Ø7.7 to Ø8.5; three recessed ejector marks. Print 1 had three full turns because its
+18° cone ran out to the crest diameter, 5.7 mm from the tip.
+
+Model changed to match (`measurements.py`, `threaded_end.py`): trapezoid tooth with 45° flanks, short cone with a
+half-turn run-in, tapered collar, tip edge chamfer. Modelled thread Ø9.40 / 8.20, shank Ø7.35. Checks: head wall at
+the hex corners 2.28 mm, no layer starting in mid-air, 0.12 mm² outside the 45° layer envelope. The socket's point
+now ends 1.3 mm under the shorter head's top face (was 2.0); the collar above it is solid. Not reprinted yet.
+
+Later the same day the owner calipered the threaded zone on the original: 8.00 mm (the photo said 8.4 ± 0.25).
+The crests' share of that zone gives a pitch of 1.73, against 1.80 from the photo's scale; set to 1.75 ± 0.05.
+The shoulder moves to z = 44.2 (tip cone 3.95 + zone 8.00). Also rechecked the helix against the photo: left
+and right crests are offset by half a pitch on both screws, so single start and the same slope on both.
+
+Owner: go with the most likely values and print four. Sliced `scratch/screw-x4-20261217-113431/job.3mf` (four
+copies of `screw.stl` on a 30 mm grid, `petg-generic-4wall-40-0.4`): 1 h 05 min, 13.39 g, 281 layers. Not sent:
+the owner sends it through the Claude app by computer use, from the `HANDOVER.md` in the job directory. Printer
+read FINISH; slot 0 still the untagged black PETG.

@@ -15,33 +15,34 @@ from build123d import Cone, Cylinder, Pos, RegularPolygon, extrude
 
 from workshop.cad.checks import fits_bed, overhangs, probe
 from workshop.cad.export import export
-from workshop.fits import process, shaft_for, slot_for
+from workshop.fits import process, slot_for
 from workshop.cad.preview import preview
 from workshop.cad.printability import layers, mesh_check
 from workshop.measure import dims
 
 sys.path.insert(0, str(Path(__file__).parent))
 import measurements as m                                      # noqa: E402
-from threaded_end import revolved, threaded_end              # noqa: E402
+from threaded_end import flank_angle, revolved, threaded_end              # noqa: E402
 
 dim = dims(m)
 OUT = Path(__file__).parents[1] / 'exports'
 BED = (256, 256, 260)   # Bambu Lab P3C, equipment/bambulab-p3c
-# Target printer. Its numbers are first ones, from one part (workshop materials/fits.md, 2026-12-17).
+# Target printer; only the hex socket takes its allowance from workshop.fits. The thread and shank use what
+# the first printed screw itself lost (measurements.py, "print 1"), which is a third to a half of the table's 0.3.
 PROCESS = process('bambulab-p3c', 'petg', 0.4)
 
 R_HEAD = dim('HEAD_D') / 2
 Z_HEAD = dim('HEAD_L')
 Z_COLLAR = Z_HEAD + dim('COLLAR_L')
-R_SHANK = dim('SHANK_D') / 2
-MAJOR = shaft_for(dim('THREAD_MAJOR') - dim('THREAD_CLEARANCE'), PROCESS)
-MINOR = round(MAJOR - 2 * dim('THREAD_DEPTH'), 3)
+R_SHANK = (dim('SHANK_D') + dim('SHANK_PRINT_LOSS')) / 2
+MAJOR = round(dim('THREAD_MAJOR') - dim('THREAD_CLEARANCE') + dim('THREAD_CREST_PRINT_LOSS'), 3)
+MINOR = round(dim('THREAD_MINOR') - dim('THREAD_CLEARANCE'), 3)
 EDGE = 0.6              # head chamfer on the bed: rounds the head as on the original, absorbs elephant foot
 
 
 def head_and_shank(z_shoulder):
     return revolved([(R_HEAD - EDGE, 0), (R_HEAD, EDGE), (R_HEAD, Z_HEAD - 0.3), (R_HEAD - 0.3, Z_HEAD),
-                     (dim('COLLAR_D') / 2, Z_HEAD), (dim('COLLAR_D') / 2, Z_COLLAR),
+                     (dim('COLLAR_D_HEAD') / 2, Z_HEAD), (dim('COLLAR_D_TOP') / 2, Z_COLLAR),
                      (R_SHANK, Z_COLLAR), (R_SHANK, z_shoulder)])
 
 
@@ -60,11 +61,17 @@ def hex_socket(af=HEX_AF, d=None):
     return (prism & shape) + mouth, d
 
 
+def end(z_shoulder, z_tip, major=MAJOR, minor=MINOR):
+    """The screw's threaded end between two heights; the gauges use it with other diameters."""
+    return threaded_end(
+        z_shoulder, z_tip, R_SHANK, major, minor, dim('THREAD_PITCH'), dim('THREAD_CREST_FLAT'),
+        dim('THREAD_ROOT_FLAT'), dim('TIP_D'), dim('TIP_CONE_HALF_ANGLE'), dim('TIP_CONE_L'),
+        dim('THREAD_RUN_IN'), dim('TIP_EDGE'), dim('SHOULDER_CHAMFER'))
+
+
 def build():
     z_shoulder = dim('THREAD_END_Z')
-    body = head_and_shank(z_shoulder) + threaded_end(
-        z_shoulder, dim('OVERALL_L'), R_SHANK, MAJOR, MINOR, dim('THREAD_PITCH'),
-        dim('TIP_D'), dim('TIP_CONE_HALF_ANGLE'), dim('SHOULDER_CHAMFER'))
+    body = head_and_shank(z_shoulder) + end(z_shoulder, dim('OVERALL_L'))
     recess, d = hex_socket()
     return body - recess, d
 
@@ -75,6 +82,9 @@ if __name__ == '__main__':
     report = {
         'part': 'screw', 'overall_mm': round(part.bounding_box().size.Z, 2), 'volume_mm3': round(part.volume, 1),
         'thread_major_modelled': MAJOR, 'thread_minor_modelled': MINOR,
+        'thread_flank_deg_from_axis': round(flank_angle(MAJOR, MINOR, dim('THREAD_PITCH'), dim('THREAD_CREST_FLAT'),
+                                                        dim('THREAD_ROOT_FLAT')), 1),
+        'shank_d_modelled': round(2 * R_SHANK, 2),
         'hex_socket_af_modelled': round(HEX_AF, 2),
         'wall_head_at_hex_corner_mm': round(min(
             probe(part, (0.99 * HEX_RC * math.cos(a), 0.99 * HEX_RC * math.sin(a), 2),
