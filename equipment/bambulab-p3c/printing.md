@@ -1,5 +1,39 @@
 # Printing on the P3C: from CAD to a measured part
 
+There are two ways to print. **Most people want the first.**
+
+- **Bambu Studio alone** (the next section): the ordinary way, in Bambu's own program, on any computer.
+- **`workshop-print`** (sections 1 to 5): the command-line route for parts designed in this repo, where the
+  sliced job is kept as a record and an agent can prepare it. Written and tried on a Mac only.
+
+## The simple way: Bambu Studio alone
+
+Bambu Studio is Bambu Lab's own slicer (the program that turns a model into printer instructions) and it
+also sends the job and shows the camera. Bambu publishes it for Windows, macOS and Linux. Here it has been
+used on a Mac only (2026-12-16); on Windows and Linux the steps below are untried, so write down what differs.
+
+1. Install **Bambu Studio 02.09.02 or newer**. Older versions do not know the P3C.
+2. Connect to the printer with its access code; no Bambu account is needed, because the printer is in LAN-only mode
+   ([`setup.md`](setup.md), "Connecting to the printer"). The code is on the printer's screen, on the LAN-only mode
+   page: read it, do not touch the switch or regenerate the code.
+   - **On the printer's network:** the printer appears in Studio's printer list by itself; click it and enter
+     the code. On a Mac, allow Bambu Studio's request to find devices on the local network.
+   - **Elsewhere:** connect the VPN that reaches the printer's network, then add the printer in Studio by IP
+     address and access code (untested).
+3. Pick the presets: printer `Bambu Lab P3C 0.4 nozzle`, process `0.20mm Standard @BBL P3C`, and the filament
+   that is loaded, e.g. `Bambu PLA Basic @BBL P3C`. The plate is `Textured PEI Plate`, the only one owned; the
+   default is the Cool Plate, which is wrong (pitfall 1).
+4. Add the model (STL, STEP or 3MF) and slice the plate. Check time, grams and the first layer in the preview.
+   Stock is 2 walls and 15 % infill, which suits covers; a part that carries load needs more (section 3).
+5. On the *Device* tab, look at the camera: the plate is clear, flat and pushed against the rear pins. Check
+   that the filament you sliced for is loaded.
+6. *Print plate*, choose the printer, map each filament to the feeder slot it is in, send.
+7. Watch the first layer in the camera. For several minutes after sending, the printer homes, checks the
+   plate and heats; it has not started until the first layer goes down (pitfall 8).
+
+The rules in the [README](README.md) apply to this route too: leave a running print alone, and never switch
+off the printer's own checks.
+
 ## 1. Export from CAD
 
 As for any part (`methods/cad-in-code.md`): `workshop.cad.export` writes the STL, STEP and picture. Name the
@@ -61,7 +95,7 @@ number in a doc, a log or an earlier session is history, not the current state.
 3. The plate is the Textured PEI one: it is the only plate the workshop has (the owner, 2026-12-16), so do
    not ask. The printer does not report the plate; if another is ever bought, ask again from then on.
 4. A person says the plate is clear, for this job. **Check it in the camera**: Bambu Studio's Device tab
-   shows the plate live, from anywhere through Bambu's cloud. "Clear" includes
+   shows the plate live, on the printer's network or over the VPN, now that the local video stream is on. "Clear" includes
    **seated**: after a part is taken off, the plate goes back flat and pushed against the rear pins. A
    crooked plate stops the job minutes later (pitfall 8), and neither the camera nor a command shows it
    before then.

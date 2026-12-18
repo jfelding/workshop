@@ -65,4 +65,28 @@ somewhere, not seen here).
   temperature where PLA softens (about 45 °C). Keep the door open for such a plate, or split it by material.
 - [O] 2026-12-17, same. A 3MF downloaded for another printer crashes the slicer's command line in
   multi-colour jobs. Start from STLs or a plain 3MF (`equipment/bambulab-p3c/automation.md`).
+- [O] 2026-12-18. `result.json`'s `filament_change_times` is 0 on P3C tool-changer jobs (it counts changes on one
+  nozzle). Count the `T<n>` selections in the G-code: `workshop-print preview` does.
 
+## Bambu Lab P3C and Bambu Studio's command line
+
+- [O] 2026-12-16. Bambu Studio 02.09.02.65's command line slices a P3C job only from **flattened** presets
+  (`equipment/bambulab-p3c/flatten.py`): the stock ones inherit from parents and include G-code templates by
+  name, which it does not resolve. Without `curr_bed_type` it assumes the Cool Plate; set `Textured PEI Plate`.
+- [O] 2026-12-16. Every run of the binary, even `--help`, writes `result.json` into the current directory.
+  Give `--outputdir` and run it from the job directory.
+- [O] 2026-12-18. On this Mac the command line sometimes stalls after writing the G-code, before the 3MF and
+  `result.json`, while other Bambu Studio windows are open; the same files sliced fine minutes earlier. Run it
+  under a time limit that kills the slicer itself, not only its parent.
+- [O] 2026-12-16. The P3C (firmware 01.01.00.00) broadcasts a full status report about once a second on local
+  MQTT, so a reader only subscribes. Bit `0x20000000` of the report's `fun` field shows whether it takes unsigned
+  commands: set while Developer mode was off, clear since it went on (2026-12-18).
+- [O] 2026-12-16. Third-party Bambu libraries lag a new printer by months. Reading status needs only an MQTT
+  client and about 100 lines; verify on the real firmware before adopting a library.
+- [C] 2026-12-18. The two PETG filament presets differ for small parts: Bambu PETG Basic lets walls slow to
+  10 mm/s and fans at 20–60 %, Generic PETG stops at 20 mm/s and fans at 40–90 %. The Eaton screw slices to
+  54 min against 33.
+- [O] 2026-12-17, eaton-moeller-cover-screw. **One small part per job.** The lone screw's short layers hit the
+  minimum layer time, which held every wall near 20 mm/s; it printed clean. Four on one plate made each layer
+  long enough for 47 mm/s walls that dropped to 10 mm/s on every overhanging stretch, and the thread came out
+  ragged.

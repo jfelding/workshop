@@ -4,14 +4,20 @@ What is verified is marked **[done 2026-12-16]**. The rest is the procedure to f
 
 ## Connecting to the printer (start here)
 
-The printer is bound to the owner's Bambu account, is not in LAN-only mode and has Developer mode off
-(decision 2026-12-16).
+The printer runs in **LAN-only mode** (since 2026-12-18): it talks only to its own network, and everyone
+connects the same way, with the access code. Bambu's cloud and the Handy phone app no longer reach it.
+**Developer mode is on** (switched on with LAN-only, 2026-12-18): the printer accepts unsigned local commands,
+so nothing but the rules in `AGENTS.md` stops a program from sending one. The rule stands: never send or start
+from code. The local video stream is on as well.
 
 | You want to | On the printer's network | Anywhere else |
 |---|---|---|
-| Send, start, watch the camera | Bambu Studio, signed in to the Bambu account | the same: it goes through Bambu's cloud |
-| Read status and loaded materials from a terminal or an agent | `uv run workshop-print status` | the same command, over a VPN (private network link) that reaches the printer's network |
-| Use Bambu Studio without the Bambu account | Device tab: the printer appears by itself; enter the access code | Device tab: add the printer by IP address and access code (untested) |
+| Send, start, watch the camera | Bambu Studio, Device tab: the printer appears by itself; enter the access code. No Bambu account needed | over a VPN (private network link) that reaches the printer's network: add the printer by IP address and access code (untested) |
+| Read status and loaded materials from a terminal or an agent | `uv run workshop-print status` | the same command, over the VPN |
+
+Before 2026-12-18 the printer was bound to a Bambu account: someone with the access code but without that
+account could not connect from Studio, because local commands are locked while cloud-bound, and Bambu cannot
+share one printer with a second account (BambuStudio issue #11001, June 2026). That is why it went LAN-only.
 
 **The camera is the reason to connect with Bambu Studio.** On the Device tab you see the plate live: whether
 it is clear before a print, and how the first layer goes. That is how "the plate is clear" is checked
@@ -20,10 +26,7 @@ without standing at the printer.
 ### What you need
 
 1. **Bambu Studio 02.09.02 or newer** (older versions do not know the P3C).
-2. **For the cloud route:** the Bambu account the printer is bound to, or an invitation to share the printer
-   from its owner.
-3. **For the local route:** the printer's IP address, serial number and access code. They are deliberately
-   not in this repo. They are shown on the printer's screen in the network settings, and Bambu Studio keeps
+2. **The printer's IP address, serial number and access code.** They are deliberately not in this repo. They are shown on the printer's screen in the network settings, and Bambu Studio keeps
    them in `~/Library/Application Support/BambuStudio/BambuStudio.conf` (under `access_code`). Put them in
    `printers.toml` as shown under "Credentials" below.
 
@@ -44,7 +47,7 @@ answers on TCP 8883, 990, 6000, 3000 and 3002. How that network is set up is not
 | `cannot reach <address>:8883 (timed out)` | wrong address in `printers.toml` (the printer may have got a new one from the router), the printer is off, or you are on another network without the VPN |
 | `printer refused the connection` | wrong access code (it can be regenerated on the printer's screen) |
 | `no status report ... (serial number wrong?)` | wrong serial number in `printers.toml` |
-| Studio does not list the printer from another network | expected: its automatic discovery does not cross networks. Use the cloud, or add it by IP address |
+| Studio does not list the printer from another network | expected: its automatic discovery does not cross networks. Add it by IP address |
 
 ## Software on the Mac
 
@@ -72,7 +75,8 @@ Recorded 2026-12-16: the printer is bound to a Bambu account (jobs arrive as `cl
 LAN-only mode, and local reading works anyway with the access code. Bambu Studio keeps the serial and access
 code in `~/Library/Application Support/BambuStudio/BambuStudio.conf` (`access_code`), and the address shows in
 its Device tab; `printers.toml` was filled from there. The address and serial are deliberately not in this
-repo. Developer mode is off (read from the status report). Not recorded: a DHCP reservation.
+repo. Developer mode was off then (read from the status report); since 2026-12-18 the printer is LAN-only with
+Developer mode and the local video on. Not recorded: a DHCP reservation.
 Developer mode matters because on Bambu's other printers, since the 2025 "authorization control" firmware,
 third-party programs can read status without it but cannot start prints or change settings without it.
 

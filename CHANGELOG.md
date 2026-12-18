@@ -4,9 +4,20 @@ Versions of the `workshop` library (`src/workshop`). Knowledge files and project
 
 ## Unreleased
 
-- `workshop.fits`: first P3C PETG numbers (`('bambulab-p3c', 'petg', 0.4)`: hole shrink 0.15, slot shrink 0.3,
-  outer shrink 0.3, one part measured 2026-12-17). New `slot_for()` and `shaft_for()` for straight-sided
-  openings and small round outside features.
+- `workshop-print preview` counts P3C tool changes from the G-code (`T<n>` lines that switch tool) and the
+  prime tower's grams; `result.json`'s `filament_change_times` reads 0 on a tool changer. Checked against two
+  real multi-tool slices (219 and 166 changes, 12.7 and 10.4 g of tower). Pre-heat and pre-cool ramps of
+  parked tools no longer fill the heater targets. `summary()` tolerates a `result.json` without `objects`.
+- `workshop-print watch` no longer misfires on the first report after Send: "printing" now needs stage 0
+  (a stale report carried the previous job's layer 40 at stage -1), a missed report is retried instead of
+  ending the watch, and an idle or finished state in the first 2 min is read as the previous job's.
+- `workshop-print send` and `start` still refuse, now saying why: a rule, not a printer lock (Developer mode
+  has been on since 2026-12-18).
+- `workshop.fits`: first P3C PETG numbers (`('bambulab-p3c', 'petg', 0.4)`: hole shrink 0.15 and slot shrink
+  0.3, one part measured 2026-12-17), and side-entry M4 nut slots `slot_loose` (+0.3 AF, +1.0 height) and `slot`
+  (+0.2, +0.5), both in use on a monitor-mount spacer (2026-12-16). New `slot_for()` for straight-sided
+  openings and `shaft_for()` for small round outside features; P3C PETG's `outer_shrink` is unset because
+  three readings disagree (0.3, 0.15 and 0.05 under), so `shaft_for()` raises `Uncharacterised` there.
 - `workshop-print watch`: follows a just-sent job through the P3C's start routine; exit 0 when layer 1 prints
   with no alert, 1 on an alert, pause or stop, 2 after 20 min. `status` now prints the printer's alerts
   (`print_error` and HMS, as Bambu Studio writes the codes) and the stage while it is not printing.

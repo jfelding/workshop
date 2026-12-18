@@ -50,6 +50,42 @@ def test_summary_reads_a_sliced_job(tmp_path):
     assert p["nozzle_targets"] == [140, 220] and p["bed_targets"] == [55]
 
 
+def test_summary_counts_tool_changes_from_the_gcode(tmp_path):
+    """A real two-PLA P3C job (Bambu Studio 02.09.02.65, 2026-12-17) for which result.json says 0 changes.
+
+    The fixture is that job's G-code cut down to its header, filament lines, every T command and the prime
+    tower's extrusion summed per block; Bambu Studio's own counts for it were 166 changes and about 10 g of tower.
+    """
+    from pathlib import Path
+    (tmp_path / "result.json").write_text(json.dumps({"sliced_plates": [{
+        "id": 1, "main_predication": 14972, "total_predication": 15402, "filament_change_times": 0,
+        "filaments": [{"total_used_g": 37.06}, {"total_used_g": 67.39}], "warning_message": ""}]}))
+    (tmp_path / "plate_1.gcode").write_text((Path(__file__).parent / "data_p3c_two_tools_gcode.txt").read_text())
+    (p,) = bambu.summary(tmp_path)
+    assert (p["tool_changes"], p["tower_g"], p["layers"], p["objects"]) == (166, 10.4, 561, [])
+
+
+def test_preheat_and_precool_of_parked_tools_are_not_heater_targets(tmp_path):
+    (tmp_path / "result.json").write_text(json.dumps({"sliced_plates": [{
+        "id": 1, "main_predication": 1, "total_predication": 1, "filament_change_times": 0, "filaments": []}]}))
+    (tmp_path / "plate_1.gcode").write_text("M104 I4 S197 N0 W ;Multi extruder pre heating\n"
+                                            "M104 I3 S151 N0 C ;Multi extruder pre cooling\nM109 S255\n")
+    assert bambu.summary(tmp_path)[0]["nozzle_targets"] == [255]
+
+
+@pytest.mark.parametrize("body, changes", [
+    ("T0\nT0\nG1 E1\nT65535\n", 0),                 # start routine selects twice; T65535 unloads at the end
+    ("T2\nT2\nT4\nT2\nT4\nT65535\n", 3),
+    ("G1 X1 ; T3 in a comment\nM104 S220 T1\n", 0),   # not tool selects
+])
+def test_tool_changes_ignore_reselects_unloads_and_arguments(tmp_path, body, changes):
+    (tmp_path / "result.json").write_text(json.dumps({"sliced_plates": [{
+        "id": 1, "main_predication": 1, "total_predication": 1, "filament_change_times": 0, "filaments": []}]}))
+    (tmp_path / "plate_1.gcode").write_text(body)
+    (p,) = bambu.summary(tmp_path)
+    assert p["tool_changes"] == changes and p["tower_g"] == 0.0
+
+
 def test_credentials_must_exist_and_be_private(tmp_path):
     cfg = tmp_path / "printers.toml"
     with pytest.raises(bambu.PrinterError, match="no printer credentials"):
@@ -65,7 +101,8 @@ def test_credentials_must_exist_and_be_private(tmp_path):
 @pytest.mark.parametrize("argv", [["send", "--no-start"], ["start"]])
 def test_send_and_start_refuse(argv, capsys):
     assert cli.main(argv) == 1
-    assert "not been verified" in capsys.readouterr().err
+    err = capsys.readouterr().err
+    assert "refused by rule" in err and "Developer mode" not in err
 
 
 def test_open_hands_the_job_to_bambu_studio_and_sends_nothing(tmp_path, monkeypatch, capsys):
@@ -127,6 +164,8 @@ def test_alerts_are_codes_bambu_studio_shows():
     ({"gcode_state": "RUNNING", "layer_num": 0}, None),                      # start routine: not proof
     ({"gcode_state": "PREPARE", "layer_num": 0}, None),
     ({"gcode_state": "RUNNING", "layer_num": 1}, "printing"),
+    ({"gcode_state": "RUNNING", "layer_num": 1, "stg_cur": 0}, "printing"),
+    ({"gcode_state": "RUNNING", "layer_num": 40, "stg_cur": -1}, None),     # stale: the previous job's layer
     ({"gcode_state": "RUNNING", "layer_num": 0, "hms": [{"attr": 1, "code": 2}]}, "fault"),
     ({"gcode_state": "RUNNING", "layer_num": 0, "print_error": 5}, "fault"),
     ({"gcode_state": "PAUSE", "layer_num": 0}, "fault"),
@@ -150,3 +189,25 @@ def test_watch_succeeds_at_layer_one_and_times_out_otherwise(capsys):
     t = iter(range(0, 10_000, 600))
     assert cli.watch(minutes=20, fetch=lambda: {"gcode_state": "RUNNING", "layer_num": 0},
                      sleep=lambda s: None, clock=lambda: next(t)) == 2
+
+
+def test_watch_survives_a_missed_report_and_a_stale_first_one(capsys):
+    def reports():
+        yield {"gcode_state": "FINISH", "layer_num": 40, "stg_cur": -1}       # the previous job, just after Send
+        yield {"gcode_state": "RUNNING", "layer_num": 40, "stg_cur": -1}
+        raise bambu.PrinterError("no status report in 10 s")
+    gen, t = reports(), iter(range(0, 10_000, 15))
+
+    def fetch():
+        try:
+            return next(gen)
+        except StopIteration:
+            return {"gcode_state": "RUNNING", "layer_num": 1, "stg_cur": 0}
+    assert cli.watch(fetch=fetch, sleep=lambda s: None, clock=lambda: next(t)) == 0
+    assert "trying again" in capsys.readouterr().out
+
+
+def test_watch_still_stops_when_the_job_ends_after_the_grace_period():
+    t = iter(range(0, 10_000, 60))
+    assert cli.watch(fetch=lambda: {"gcode_state": "FINISH", "stg_cur": 255}, sleep=lambda s: None,
+                     clock=lambda: next(t)) == 1

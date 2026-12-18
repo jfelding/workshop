@@ -8,9 +8,10 @@ complete print head: its own hotend, heater and filament path), so a material ch
 purge. Sliced with **Bambu Studio 02.09.02.65** on the Mac. OrcaSlicer has no P3C support in any release
 (checked 2026-12-16), so the Neptune's Orca workflow does not carry over.
 
-The [Neptune 3 Pro](../neptune-3-pro/) stays a separate, supported machine. Every fit measured so far belongs
-to it. **No fit has been measured on the P3C yet**: the facts below come from Bambu Studio's
-own files, Bambu's announcement and the printer's own status report, and each page says what is unverified.
+The [Neptune 3 Pro](../neptune-3-pro/) stays a separate, supported machine. Most measured fits belong to it.
+**On the P3C only PETG has first numbers** (hole and slot shrink, side-entry nut slots; `materials/fits.md`);
+PLA is unmeasured. The rest below comes from Bambu Studio's own files, Bambu's announcement and the
+printer's own status report, and each page says what is unverified.
 
 ## Rules (agents and people)
 
@@ -18,7 +19,9 @@ own files, Bambu's announcement and the printer's own status report, and each pa
   Bambu Studio's camera view (Device tab) instead of walking to the printer.
 - **After that word, an agent may send and start the job through Bambu Studio's window**
   (`workshop-print open`, then *Print plate*). First run 2026-12-16: the agent set up the job and the send
-  dialog, the person pressed send. `workshop-print send` and `start` refuse: with Developer mode off, only Bambu Studio can hand the printer a job.
+  dialog, the person pressed send. `workshop-print send`
+  and `start` refuse. Developer mode is on (2026-12-18), so the printer would take a job from code; the rule
+  against sending from code is what holds, not a lock.
 - **Assume the printer changed since the last job.** Read `status` and `materials` fresh, and ask a person
   what any untagged spool is. The plate is always Textured PEI, the only one owned
   ([`printing.md`](printing.md), step 4).
@@ -76,11 +79,12 @@ after the person's word, checks the plate preview and presses *Print plate*.
 
 | Page | What |
 |---|---|
-| [`setup.md`](setup.md) | **How to connect** (local network, cloud), software, credentials, firmware, recovery |
+| [`setup.md`](setup.md) | **How to connect** (local network, VPN), software, credentials, firmware, recovery |
 | [`printing.md`](printing.md) | CAD → slice → preview → send → inspect |
-| [`toolchanger.md`](toolchanger.md) | Installed tools, nozzles, filament routing, calibration |
+| [`toolchanger.md`](toolchanger.md) | Installed tools, nozzles, prime tower, filament routing, calibration |
 | [`maintenance.md`](maintenance.md) | Cleaning, intervals, spares, known faults |
-| [`automation.md`](automation.md) | What works from code, with the evidence |
+| [`automation.md`](automation.md) | What works from code, with the evidence; multi-colour slicing from the command line |
+| [`flatten.py`](flatten.py), [`colours.py`](colours.py) | Flatten stock presets for the command line; assign filaments for a multi-colour slice |
 | [`profiles/`](profiles/) | Saved preset sets |
 | [`reference/`](reference/) | Links and source documents |
 | [`tests/`](tests/) | The characterisation prints and their results |

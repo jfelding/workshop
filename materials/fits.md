@@ -85,33 +85,55 @@ stays 0.
 
 ## Bambu Lab P3C, PETG, 0.4 mm nozzle
 
-First numbers, 2026-12-17: the enrolment rig's LED board carrier (165 × 165 × 8 mm, flat on the textured PEI
-plate), calipers, one reading each, away from the bed-side face. Spool and slicing profile were not recorded.
-Treat as first numbers until a second part agrees.
+Textured PEI throughout. Nut slots: Bambu PETG Basic, stock 0.20 mm preset with 4 walls and 20 % infill, from the
+first monitor-mount spacer and its tighter-slot reprint, 2026-12-16, judged by hand, not with calipers.
 
-| Feature | Modelled | Printed | In `fits.py` |
-|---|---|---|---|
-| Round vertical bore | Ø14.00 | 13.85 | `hole_shrink` 0.15 |
-| Straight-sided window, opening on the bed | 10.00 × 16.00 | 9.7 × 15.7 | `slot_shrink` 0.3 (`slot_for`) |
-| Round boss, 3 mm tall | Ø6.00 | 5.7 | `outer_shrink` 0.3 (`shaft_for`) |
+| What | Allowance | Evidence |
+|---|---|---|
+| Side-entry nut slot, loose (`slot_loose`) | +0.3 AF, +1.0 height. An M4 nut (7.0 × 3.2) in a 7.3 × 4.2 slot | in use: went in freely, visibly loose in height, did not spin when the screw was tightened |
+| Side-entry nut slot (`slot`) | +0.2 AF, +0.5 height. The same nut in a 7.2 × 3.7 slot | in use: better than `slot_loose`, still not completely tight; whether the bridged overhang causes the play is open |
 
-Second part, 2026-12-17: the Eaton cover screw, standing head-down, calipers, one reading each. It contradicts
-the boss, so `outer_shrink` is unsettled; the cover screw uses its own readings instead of `shaft_for`.
+**The P3C's bridged slot ceilings do not sag like the Neptune's.** The Neptune needed the extra 1.0 mm of
+height; on the P3C it is left over as play.
 
-| Feature | Modelled | Printed | |
-|---|---|---|---|
-| Round head, 10.7 mm tall | Ø11.55 | 11.50 | 0.05 under |
-| Thread crests (rounded ridge, 0.46 deep) | Ø9.05 | 8.90 | 0.15 under |
-| Thread groove bottom | Ø8.13 | 8.15 | at size |
-| Height, 280 layers | 56.00 | 55.95 | at size |
+### Measured sizes (calipers, 2026-12-17)
 
-The boss printing 0.3 **under** is unexpected (outside features usually print at size or over) and rests on one
-small boss; check it on the next part with a larger pin. No `press`, `slip` or `running` fit, nut pocket or
-pilot is measured.
+Black PETG from an untagged spool (the owner's Elegoo PETG Pro), sliced as Generic PETG with the stock 0.20 mm
+preset and 4 walls. One reading each, so first numbers until a second part agrees. Each part is one observation,
+however many notes describe it.
+
+| Feature | Modelled | Printed | Difference | In `fits.py` |
+|---|---|---|---|---|
+| Round vertical bore | Ø14.00 | 13.85 | 0.15 under | `hole_shrink` 0.15 |
+| Straight-sided window, opening on the bed | 10.00 × 16.00 | 9.7 × 15.7 | 0.3 under | `slot_shrink` 0.3 (`slot_for`) |
+| Round boss, 3 mm tall, on a flat plate | Ø6.00 | 5.7 | 0.3 under | none |
+| Round cylinder, 10.7 mm tall, printed standing | Ø11.55 | 11.50 | 0.05 under | none |
+| Crest of a rounded ridge 0.46 mm high, around a Ø9 cylinder | Ø9.05 | 8.90 | 0.15 under | none |
+| Groove bottom between those ridges | Ø8.13 | 8.15 | at size | none |
+| Height, 280 layers | 56.00 | 55.95 | at size | none |
+
+The first three rows are one flat part (an LED board carrier, 165 × 165 × 8 mm, 20 % infill,
+`petg-generic-4wall-20-0.4`), the last four one small upright part (the Eaton cover screw,
+print 1, 40 % infill, `petg-generic-4wall-40-0.4`; `projects/eaton-moeller-cover-screw/`).
+
+**Outside diameters do not agree**: 0.3 under on a small low boss, 0.15 under on a narrow crest, 0.05 under on a
+taller Ø11.5 cylinder. `outer_shrink` stays unset, so `shaft_for()` raises `Uncharacterised` for P3C PETG. Model
+an outside diameter at size and expect it up to 0.3 small; where it carries a fit, print that feature alone
+first. Fine rounded detail loses its tip: the crest came out 0.15 under while the groove beside it printed at
+size. Height is at size.
+
+**A 6 mm hex socket wants no added clearance.** Modelled 6.4 across flats (`slot_for(6.0, 0.1)`), opening on
+the bed, it was slightly loose on a 6 mm Allen key (judged by hand; Eaton cover screw print 3, Bambu PETG
+Basic, 2026-12-17). So for a hex key use `slot_for(6.0, 0.0)` = 6.3, not yet printed. A small hex may shrink less than
+the 10 × 16 window that set `slot_shrink`.
+
+`hole_shrink` is known, but no fit class is (`hole_for(..., 'slip')` still raises `Uncharacterised`): how much
+clearance makes a slip or running fit on this printer is not measured.
 
 ## Not yet characterised
 
-- **Bambu Lab P3C**: PLA, everything; PETG, everything but the three numbers above.
+- **Bambu Lab P3C**: everything in PLA; in PETG everything except side-entry nut slots, hole shrink and slot
+  shrink (fit classes, outside diameters, pilots and nut pockets from below are open).
 - **PETG** press and clearance fits, bottom-opening nut pockets, other nozzles.
 - **Horizontal holes.** These print differently from vertical holes; use `workshop.cad.geometry.teardrop` and
   ream.

@@ -74,16 +74,24 @@ One part, several **bodies**, one file per body, all in the same coordinates.
 - **Every tool change costs time and a little purge** on the prime tower (the sacrificial block where each
   nozzle primes after a swap). Keep the second material within as few layers as the feature allows.
 - **Fits belong to a process.** A hole whose wall is PETG is a PETG hole. Tool-to-tool offset adds to the
-  error of any fit that spans two bodies; it is unmeasured (test 6 in `equipment/bambulab-p3c/tests/`).
+  error of any fit that spans two bodies; it is unmeasured (test 5 in `equipment/bambulab-p3c/tests/`).
 
 ## Slicing
 
-Slicing several filaments from the command line works in two passes since 2026-12-17: slice with all
-filaments loaded and everything on filament 1, then edit the assignment into that job.3mf with
-`equipment/bambulab-p3c/colours.py` and slice it again (`equipment/bambulab-p3c/automation.md`,
-"Multi-colour slicing from the command line"). `workshop-print slice` itself still handles one material.
+**Keeping the assignment through slicing from the command line is only half solved** (Bambu Studio
+02.09.02.65):
 
-In the Bambu Studio window, which is still the simpler route for one part:
+- A one-pass job where two objects use two filaments crashes or fails to slice. An STL carries no material,
+  so the assignment has to live in a 3MF (the project file format that holds several bodies, their
+  filaments and settings together).
+- A two-pass route sliced five filaments on 2026-12-17: slice with all filaments loaded and everything on
+  filament 1, then edit the assignment into that job.3mf with `equipment/bambulab-p3c/colours.py` and slice
+  it again. A fresh run on 2026-12-18 crashed in pass 2, so it is not reliable yet
+  (`equipment/bambulab-p3c/automation.md`, "Multi-colour slicing from the command line").
+  `workshop-print slice` itself handles one material; `workshop-print preview` counts tool changes and prime
+  tower grams from the G-code of any job.
+
+So a multi-material job is assembled in the Bambu Studio window:
 
 1. Drag all of the part's body STLs in together and answer **yes** to "load as a single object with
    multiple parts". They keep their shared coordinates.
@@ -93,7 +101,8 @@ In the Bambu Studio window, which is still the simpler route for one part:
    material boundaries and at the prime tower.
 5. In the send dialog, map each filament to the tool that holds it.
 
-Next to try: writing the multi-body 3MF from CAD directly, as the input to pass 1.
+Next to try: slicing that saved 3MF from the command line (the assignment is already in the file), and
+writing the multi-body 3MF from CAD directly as the input to pass 1.
 
 ## Checklist before sending
 
