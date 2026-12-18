@@ -8,14 +8,14 @@ printer works. Nothing has ever been sent to it from this repo.
 | Command-line slicing, one material | **works** | three single-body STLs sliced; `result.json` return code 0 |
 | Time and material estimate | **works** (slicer's figure) | `result.json`: print time, time with start routine, grams per filament. Not compared with a real print |
 | Flatten stock presets for the command line | **works** | `flatten.py`; slicer accepts the result |
-| Command-line slicing, two materials | **fails** | see below |
-| Status over local MQTT | **works**, listen-only | `workshop-print status` during a running cloud job: state, job, percent, layer, minutes left, temperatures. Printer bound to a Bambu account, not LAN-only; the access code alone was enough |
+| Command-line slicing, several materials | **fails** in one pass; a two-pass route worked once, not reproduced | "Multi-colour slicing" below |
+| Status over local MQTT | **works**, listen-only | `workshop-print status` during a running cloud job: state, job, percent, layer, minutes left, temperatures. First read 2026-12-16 while the printer was bound to a Bambu account; the access code alone was enough. Unchanged in LAN-only mode since 2026-12-18 |
 | Loaded materials and installed tools | **works**, listen-only | `workshop-print materials`: 7 feeder slots (type, name, colour, percent left) and 5 tools (nozzle, hotend, filament, which is on the carriage) |
-| Developer mode | **off**, read from the report | Bit `0x20000000` of the report's `fun` field is set: the printer takes only commands signed by Bambu's own software. `workshop-print status` prints it as "local commands: locked" |
-| File server (FTPS, port 990) | **login works**, nothing uploaded | User `bblp` and the access code log in with Developer mode off; the top folder lists empty (no storage card: `sdcard: false`). Upload itself is untested |
-| Start a job from our code | **not possible as configured** | Starting is an MQTT command, and those are locked. It would need Developer mode, which on Bambu's other printers requires LAN-only mode and so ends cloud and phone-app use. Untested on purpose; a person starts prints anyway |
-| Open ports | checked | 8883 (MQTT), 990 (FTPS), 6000, 3000, 3002 answer; 322 (local video) refuses; no web or SSH |
-| Camera | off locally | The report says `rtsp_url: disable` and port 322 refuses: the local video stream ("LAN Only Liveview" on Bambu's other printers) is switched off. Turning it on is a setting on the printer's screen; it cannot be done from here because commands are locked. Port 6000 is open but on this family it serves job files, not pictures (per ha-bambulab) |
+| Developer mode | **on since 2026-12-18**, read from the report | Bit `0x20000000` of the report's `fun` field is now clear: the printer takes unsigned local commands. `workshop-print status` prints "local commands: open" (it printed "locked" while the bit was set, 2026-12-16 to 2026-12-18) |
+| File server (FTPS, port 990) | **login works**, nothing uploaded | User `bblp` and the access code logged in (2026-12-16, Developer mode still off); the top folder lists empty (no storage card: `sdcard: false`). Upload itself is untested |
+| Start a job from our code | **technically open, forbidden by rule** | With Developer mode on, the MQTT start command is no longer locked. `AGENTS.md` still says never send from code: a person, or an agent operating Bambu Studio's window on a person's word, starts prints. Untested on purpose |
+| Open ports | checked 2026-12-18 | 8883 (MQTT), 990 (FTPS), 322 (local video), 6000, 3000, 3002 answer; no web or SSH. 322 refused before the local video was switched on |
+| Camera | **on locally since 2026-12-18** | The report's `rtsp_url` is no longer `disable` and port 322 answers. Not yet viewed from Studio or an agent. Port 6000 is open but on this family it serves job files, not pictures (per ha-bambulab) |
 | Tool and filament assignment from code | untested | in the window, the send dialog maps filaments to slots |
 
 MQTT is the small publish/subscribe protocol the printer uses to report its state; FTPS is file transfer
@@ -27,12 +27,13 @@ over an encrypted connection; RTSP is a video stream protocol.
 
 ```sh
 uv run workshop-print slice part.stl --profile pla-basic-standard-0.4-stock   # new job under scratch/
-uv run workshop-print preview [job]      # time, grams, layers, heater targets
+uv run workshop-print preview [job]      # time, grams, layers, tool changes, heater targets
 uv run workshop-print status [--json]    # asks the printer for one report
 uv run workshop-print materials [--json] # filament per feeder slot
 uv run workshop-print open [job]         # the sliced job in Bambu Studio's window; sends nothing
-uv run workshop-print send --no-start    # refuses: only Bambu Studio can hand the printer a job
-uv run workshop-print start              # refuses: same
+uv run workshop-print send --no-start    # refuses by rule: jobs go through Bambu Studio's window
+uv run workshop-print start              # refuses by rule: same
+uv run workshop-print watch              # follows a job a person sent until it prints, fails or ends
 ```
 
 `status` and `materials` connect to port 8883 with TLS, user `bblp` and the access code, subscribe to the
@@ -53,45 +54,58 @@ is tested against it. Where things are: feeder slots in `ams.ams[].tray[]`; tool
 on the carriage is the one whose `snow` equals `device.extruder.info[0].snow`; `ams.tray_now` is the slot
 being fed. Empty slots report a blank `tray_type`.
 
-Next, with the printer idle and a person present: the same read with a slot physically emptied, then
-upload (FTPS) of a file that is not started, then decide about starting.
+Next, with the printer idle and a person present: the same read with a slot physically emptied. Upload and
+start from code stay out by rule (`AGENTS.md`), although Developer mode no longer blocks them.
 
 ## Reaching the printer from another network
 
+Since 2026-12-18 the printer runs in LAN-only mode with Developer mode and the local video on, so there is one
+way in for everyone: its own network, or that network reached through a VPN route to the printer's single
+address. The cloud and the Handy phone app no longer reach it.
+
 | Route | Good for | Limits |
 |---|---|---|
-| A VPN that routes to the printer's address | Agents and scripts: status, materials, and (once switched on) the local video, with the same `workshop-print` and `printers.toml` | Cannot start a job while Developer mode is off (checked 2026-12-16: it is off) |
-| Bambu cloud (Studio, the Handy phone app) | A person sending a job and watching the camera from anywhere; works today | No supported interface for programs: third-party cloud libraries are unofficial, need the account login, and do not list the P3C. The cloud video uses Bambu's own streaming, which only their apps open |
+| A VPN route to the printer's address | People in Bambu Studio and agents with `workshop-print`: status, materials, local video; credentials stay on our machines | Studio over the route untested; the printer needs a fixed address in the router, or the route goes stale |
+| Bambu cloud (Studio, the Handy phone app) | Nothing since 2026-12-18 (LAN-only) | No supported interface for programs: third-party cloud libraries are unofficial, need the account login, and do not list the P3C. The cloud video uses Bambu's own streaming, which only their apps open |
 
-Tested 2026-12-16 over a Tailscale subnet route: `status` and `materials` answered from another network.
-Studio's automatic discovery does not cross networks (it listens for a local broadcast), so there the
-printer is added by IP address and access code; untested.
-
-For an agent to supervise by camera, the local video stream has to be switched on at the printer's screen
-(the report shows `rtsp_url: disable`). So the two routes do different jobs and both stay: a person sends,
-starts and watches through Bambu's apps, and an agent follows with `workshop-print status`. Leave Developer
-mode off: it would trade the cloud and phone app for something the rules do not want an agent doing alone
-anyway.
+Tested 2026-12-16 over a Tailscale subnet route (Tailscale is a private network between one's own machines):
+`status` and `materials` answered from another network. An approved route also needs an access rule for the
+printer's ports (8883, 990, 322, 6000, 3000, 3002); without one, packets are dropped silently and the read
+times out. Studio's automatic discovery does not cross networks (it listens for a local broadcast), so there
+the printer is added by IP address and access code; untested. Developer mode being on does not change what an
+agent may do (`AGENTS.md`): read freely, operate Studio's window on a person's word, never send from code.
 
 ## Multi-colour slicing from the command line
 
 Loading STLs with several filaments assigned (`--load-filaments "a.json;b.json" --load-filament-ids "1,2"`)
-still fails: a segmentation fault (exit 139) in `FilamentGroup::calc_one_change_budget`, or "Failed slicing
-the model" with `--filament-map-mode "Manual"` (Bambu Studio 02.09.02.65; tracker issue 13360). What works,
-found on 2026-12-17 slicing three toys in five filaments onto one plate:
+fails in one pass: a segmentation fault (exit 139) in `FilamentGroup::calc_one_change_budget` with the default
+grouping, or "Failed slicing the model" with `--filament-map-mode "Manual"` or `"Nozzle Manual"`;
+`--enable-prime-tower=0` and `--no-check` do not help (Bambu Studio 02.09.02.65; tracker issue 13360). Two
+objects on one filament slice fine, and so does loading several filaments while using one. What worked on
+2026-12-17, slicing three toys in five filaments onto one plate:
 
-1. **Pass 1.** Slice the plate with every filament loaded but every object on filament 1:
-   `--load-settings "machine.json;process.json" --load-filaments "f1.json;...;f5.json" --arrange 0
-   --slice 0 --export-3mf job.3mf <plate>`. The job.3mf it writes is a complete P3C project.
+1. **Pass 1.** Write a plain 3MF from the meshes (no settings of its own), placed by hand around the plate's
+   centre. Slice it with every filament loaded but every object on filament 1, flattened filament presets
+   with distinct colours: `--load-settings "machine.json;process.json" --load-filaments "f1.json;...;f5.json"
+   --arrange 0 --orient 0 --slice 0 --export-3mf job.3mf --outputdir pass1 plate.3mf`. The job.3mf it writes
+   is a complete P3C project. Without `--outputdir` the outputs land somewhere else.
 2. **Pass 2.** Edit the filaments into that job.3mf with [`colours.py`](colours.py) (objects, parts, colour
    bands by height, per-object supports, project overrides), then slice the result with no other settings:
-   `--slice 0 --export-3mf job.3mf pass2_in.3mf`.
+   `--slice 0 --export-3mf job.3mf --outputdir pass2 pass2_in.3mf`.
+
+**Not reliably reproduced.** On 2026-12-18 pass 2 sliced the 2026-12-17 pass-1 job again (exit 0, 166 tool
+changes), but a fresh pass 1, built from STLs or from a plain 3MF with the profiles' filament presets, gave a
+job whose pass 2 crashed (exit 139) whenever more than one filament was used; its project settings listed one
+filament colour although three were loaded. A pass 1 from flattened coloured filaments hung in thumbnail
+generation. Until a fresh run succeeds end to end, prepare multi-material jobs in the window (`printing.md`),
+where the assignment is saved in the 3MF, and treat this route as an experiment.
 
 Traps on the way:
 
 - **A 3MF made for another printer crashes pass 2**, even unedited (exit 139). Leftover settings from its own
-  project (the stickman came from an A1 mini file with `filament_map ['1','1']`) are the likely cause. Export
-  such models to STL, or write a plain 3MF from the meshes, and start pass 1 from that.
+  project (one came from an A1 mini file with `filament_map ['1','1']`) are the likely cause. Export such
+  models to STL, or write a plain 3MF from the meshes, and start pass 1 from that.
+- Objects at the origin give "plate is empty" (-50): place them on the plate.
 - Parts that interlock (rings through a figure's hands) must be parts of **one object**, or the slicer stops
   with "G-code conflicts detected". A plain 3MF with one object of several components does that.
 - Only one 3MF may be loaded, and it must come before any STL ("3mf must be first").
@@ -99,9 +113,9 @@ Traps on the way:
   `model_settings.config`. Written into `model_settings.config` they are silently ignored.
 - `--arrange 1` separated a support strut from the pipe it held up. Merge such meshes first, or place parts
   by hand and use `--arrange 0`.
-- `workshop-print preview` reports **0 tool changes** for P3C jobs: it reads `filament_change_times`, which
-  counts changes on one nozzle. Count `T<n>` commands in the G-code, and tower grams from the extrusion
-  under `; FEATURE: Prime tower`.
+- `result.json`'s `filament_change_times` is 0 on P3C jobs (it counts changes on one nozzle). `workshop-print
+  preview` counts the `T<n>` tool selections in the G-code instead, and the prime tower's grams from the
+  extrusion under `; FEATURE: Prime tower` (`toolchanger.md`, "Prime tower").
 - The thumbnails in the pass-2 3MF keep pass 1's colours (all one colour). Open it in the window to see the
   colours.
 
