@@ -31,6 +31,32 @@ Still to record by eye: build plates on hand, a dryer module, spare nozzles, acc
 - Filament is loaded to each tool by hand from the feeder. There is no automatic loading.
 - Nozzle sizes can be mixed in one print. Bambu's guide is linked in `reference/`.
 
+## Prime tower
+
+The stock process keeps the tower on (60 mm wide). Each tool change primes 30 mm³ (Bambu PLA and PETG Basic)
+or 45 mm³ (Generic PETG) into it, and the tower is printed on every layer up to the tallest object, in
+whatever tool is active, so it stays level with the print. Sliced on 2026-12-17 (three toys, one plate,
+0.20 mm Standard, 561 layers, Bambu Studio 02.09.02.65) **[C]**:
+
+| Plan | Tool changes | Tower, stock | Tower, Filament-Saving mode | Time, stock |
+|---|---|---|---|---|
+| 5 filaments, PLA and PETG | 382 | 31 g of 147 (21 %) | 21 g, 8 min faster | 6 h 33 m |
+| 3 PETG | 219 | 20 g (15 %) | 13 g | 6 h 13 m |
+| 2 PLA | 166 | 10 g (8 %) | 6.5 g | 4 h 17 m |
+
+- **Filament-Saving mode** (`prime_volume_mode = Saving`, "Filament-Saving Mode" in the process) cuts the
+  tower by about a third. It is a change to the stock process: the person decides.
+- **"No sparse layers"** (`wipe_tower_no_sparse_layers`) does not work on a full plate. The tower then grows
+  only on layers with a tool change and falls behind the print. Bambu Studio (`Print.cpp`,
+  `validate_compacted_wipe_tower_clearance`) then requires any object that rises more than
+  `nozzle_height` (4 mm) above the tower to stand `extruder_clearance_max_radius` (92 mm) clear of it, and
+  objects in the tower's Y band (±28 mm, the rod) to rise less than 26 mm above it. The slicer stops with
+  "The relative position of the model and the prime tower does not meet the requirements". Five tower
+  positions on a 256 mm plate all failed. It suits a few parts spread out, not a full plate.
+- **The count of tools per layer drives the tower, not the count of colours.** Colour bands at the same
+  heights on every part change once per layer for all of them. Giving the same parts one colour each
+  instead raised the changes from 382 to 538 and the tower from 21 to 28 g.
+
 ## Tool assignments
 
 As loaded on 2026-12-16 the machine already has what the first multi-material tests need: PLA in tools 1

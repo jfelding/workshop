@@ -38,3 +38,14 @@ somewhere, not seen here).
 - [U] 2026-11-27, same. **Random PETG blobs with dry filament and 0.95 flow point at travels, not flow.** Orca's
   `reduce_infill_retraction` let ~1,500 travels per part cross the infill without retracting or lifting. Now off
   in the PETG profile; not yet confirmed by a print.
+
+## Multi-colour on the P3C
+
+- [C] 2026-12-17, three toys on one plate. **Line colour bands up across parts.** Bands at the same heights on
+  every part of a toy cost one tool change per band edge for the whole plate. One colour per part costs a
+  change on every layer where two of them print: 538 changes against 382, 28 g of tower against 21.
+- [U] 2026-12-17, same. **Mixing PLA and PETG on one plate heats the bed to 70 °C** (seen in the slice), well above the
+  temperature where PLA softens (about 45 °C). Keep the door open for such a plate, or split it by material.
+- [O] 2026-12-17, same. A 3MF downloaded for another printer crashes the slicer's command line in
+  multi-colour jobs. Start from STLs or a plain 3MF (`equipment/bambulab-p3c/automation.md`).
+
