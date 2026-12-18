@@ -78,16 +78,12 @@ One part, several **bodies**, one file per body, all in the same coordinates.
 
 ## Slicing
 
-**Keeping the assignment through slicing is the unsolved part.** What was tried on 2026-12-16 with Bambu
-Studio 02.09.02.65:
+Slicing several filaments from the command line works in two passes since 2026-12-17: slice with all
+filaments loaded and everything on filament 1, then edit the assignment into that job.3mf with
+`equipment/bambulab-p3c/colours.py` and slice it again (`equipment/bambulab-p3c/automation.md`,
+"Multi-colour slicing from the command line"). `workshop-print slice` itself still handles one material.
 
-- The command line can load several STLs and several filaments (`--load-filaments`, `--load-filament-ids`),
-  but a job where two objects use two filaments crashes or fails to slice
-  (`equipment/bambulab-p3c/automation.md`). So `workshop-print slice` handles one material only.
-- An STL carries no material. The assignment has to live in a 3MF (the project file format that holds
-  several bodies, their filaments and settings together).
-
-Until that is fixed, a multi-material job is assembled by a person in the Bambu Studio window:
+In the Bambu Studio window, which is still the simpler route for one part:
 
 1. Drag all of the part's body STLs in together and answer **yes** to "load as a single object with
    multiple parts". They keep their shared coordinates.
@@ -97,8 +93,7 @@ Until that is fixed, a multi-material job is assembled by a person in the Bambu 
    material boundaries and at the prime tower.
 5. In the send dialog, map each filament to the tool that holds it.
 
-Two things to try next, in order: slicing that saved 3MF from the command line (the assignment is already
-in the file, so the failing grouping step may be skipped), and writing the multi-body 3MF from CAD directly.
+Next to try: writing the multi-body 3MF from CAD directly, as the input to pass 1.
 
 ## Checklist before sending
 
