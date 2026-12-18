@@ -41,7 +41,7 @@ class Process:
     nozzle: float
     #: Small vertical holes print this much under their modelled diameter.
     hole_shrink: float
-    #: Straight-sided openings (slots, hex sockets) print this much under their modelled width.
+    #: Straight-sided openings (slots, windows, hex sockets) print this much under their modelled width.
     slot_shrink: float | None = None
     #: Small round outside features (bosses, pins, threads) print this much under their modelled diameter.
     outer_shrink: float | None = None
@@ -100,12 +100,22 @@ PROCESSES = {
         machine='bambulab-p3c', material='pla', nozzle=0.4,
         hole_shrink=None,
     ),
-    # One part, one reading each (enrolment-rig LED board carrier, calipers, 2026-12-17; materials/fits.md).
+    # P3C PETG. Side-entry nut slots (their bridged ceilings do not sag the way the Neptune's do), and first
+    # caliper numbers for a vertical bore and a straight-sided opening: one part, one reading each, untagged
+    # black PETG sliced as Generic PETG, 2026-12-17 (materials/fits.md). Outside diameters disagree between
+    # parts (0.3, 0.15 and 0.05 under), so `outer_shrink` stays unset. No slip, running or press fit is measured.
     ('bambulab-p3c', 'petg', 0.4): Process(
         machine='bambulab-p3c', material='petg', nozzle=0.4,
-        hole_shrink=0.15,       # Ø14.0 bore printed 13.85
-        slot_shrink=0.3,        # 10.0 × 16.0 window printed 9.7 × 15.7
-        outer_shrink=0.3,       # Ø6.0 × 3 boss printed 5.7
+        hole_shrink=0.15,       # Ø14.00 bore printed 13.85
+        slot_shrink=0.3,        # 10.00 × 16.00 window printed 9.7 × 15.7. A 6 mm hex socket modelled 6.4
+                                # (clearance 0.1) was slightly loose on the key: use clearance 0 for a hex key.
+        outer_shrink=None,      # Ø6.0 boss printed 5.7, Ø11.55 head 11.50, Ø9.05 thread crest 8.90
+        nut_pocket={
+            'slot_loose': (0.3, 1.0, 'in use', 'monitor-mount spacer, Bambu PETG Basic, 2026-12-16: M4 nut 7.0 AF × 3.2 '
+                           'in a 7.3 × 4.2 slot went in freely, visibly loose in height, did not spin when tightened'),
+            'slot': (0.2, 0.5, 'in use', 'monitor-mount spacer, second slot, 2026-12-16: the same nut in a '
+                     '7.2 × 3.7 slot fitted better than slot_loose but still not completely tight; the bridged overhang may cause the play'),
+        },
     ),
 }
 
@@ -152,7 +162,7 @@ def hole_for(shaft, fit='slip', p=None):
 
 
 def slot_for(width, clearance=0.1, p=None):
-    """Width to model a straight-sided opening (slot, hex socket across flats) for a part `width` wide."""
+    """Width to model a straight-sided opening (slot, window, hex socket across flats) for a part `width` wide."""
     p = p or process()
     return round(width + clearance + _need(p.slot_shrink, 'slot shrink', p), 3)
 
