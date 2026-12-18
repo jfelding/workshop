@@ -41,6 +41,10 @@ class Process:
     nozzle: float
     #: Small vertical holes print this much under their modelled diameter.
     hole_shrink: float
+    #: Straight-sided openings (slots, hex sockets) print this much under their modelled width.
+    slot_shrink: float | None = None
+    #: Small round outside features (bosses, pins, threads) print this much under their modelled diameter.
+    outer_shrink: float | None = None
     fits: dict = field(default_factory=dict)
     #: Hex pockets: added across flats and to depth, by kind of fit.
     nut_pocket: dict = field(default_factory=dict)
@@ -96,6 +100,13 @@ PROCESSES = {
         machine='bambulab-p3c', material='pla', nozzle=0.4,
         hole_shrink=None,
     ),
+    # One part, one reading each (enrolment-rig LED board carrier, calipers, 2026-12-17; materials/fits.md).
+    ('bambulab-p3c', 'petg', 0.4): Process(
+        machine='bambulab-p3c', material='petg', nozzle=0.4,
+        hole_shrink=0.15,       # Ø14.0 bore printed 13.85
+        slot_shrink=0.3,        # 10.0 × 16.0 window printed 9.7 × 15.7
+        outer_shrink=0.3,       # Ø6.0 × 3 boss printed 5.7
+    ),
 }
 
 #: The machines this module knows. A name outside it is a typo, not an unmeasured printer.
@@ -138,6 +149,18 @@ def hole_for(shaft, fit='slip', p=None):
     if fit not in p.fits:
         raise Uncharacterised(f"no '{fit}' fit for {p.material} on {p.machine}; known: {', '.join(p.fits)}")
     return round(shaft + p.fits[fit].clearance + shrink, 3)
+
+
+def slot_for(width, clearance=0.1, p=None):
+    """Width to model a straight-sided opening (slot, hex socket across flats) for a part `width` wide."""
+    p = p or process()
+    return round(width + clearance + _need(p.slot_shrink, 'slot shrink', p), 3)
+
+
+def shaft_for(diameter, p=None):
+    """Diameter to model a small round outside feature so it prints at `diameter`."""
+    p = p or process()
+    return round(diameter + _need(p.outer_shrink, 'outer shrink', p), 3)
 
 
 def nut_pocket(across_flats, thickness, fit='clearance', p=None):
