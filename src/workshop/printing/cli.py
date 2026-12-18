@@ -6,8 +6,8 @@
     workshop-print materials            what filament is loaded in each feeder slot
     workshop-print watch                after Send: wait until layer 1 prints, or stop on the printer's alert
     workshop-print open [JOB]           the sliced job as a project in Bambu Studio, ready for "Print plate"
-    workshop-print send --no-start      refuses: the printer takes jobs only from Bambu Studio
-    workshop-print start                refuses: same; send and start go through Bambu Studio's window
+    workshop-print send --no-start      refuses: jobs go to the printer only through Bambu Studio's window
+    workshop-print start                refuses: same
 """
 import argparse
 import datetime
@@ -19,9 +19,9 @@ from pathlib import Path
 
 from workshop.printing import bambu
 
-UNVERIFIED = ("is not implemented: with Developer mode off the P3C takes jobs only from Bambu Studio, and this "
-              "has not been verified on its firmware. Run 'workshop-print open' and send from Bambu Studio's "
-              "window (equipment/bambulab-p3c/automation.md).")
+REFUSED = ("is refused by rule, not by the printer: this code never sends or starts a print. A person asks for "
+           "the job and confirms the plate is clear, then it goes from Bambu Studio's window: run "
+           "'workshop-print open' and use Print plate (equipment/bambulab-p3c/printing.md).")
 
 
 def _hm(seconds):
@@ -55,19 +55,33 @@ def _preview(job):
     for p in bambu.summary(job):
         print(f"  plate {p['plate']}: {', '.join(p['objects'])}")
         print(f"    print {_hm(p['print_s'])}, with start routine {_hm(p['total_s'])}")
-        print(f"    filament {' + '.join(f'{g} g' for g in p['grams'])}, {p['tool_changes']} tool changes")
+        tower = "" if not p["tool_changes"] else f", prime tower {p['tower_g']} g of that"
+        print(f"    filament {' + '.join(f'{g} g' for g in p['grams'])}, {p['tool_changes']} tool changes{tower}")
         print(f"    {p['layers']} layers, top at {p['max_z']} mm")
         print(f"    nozzle targets {p['nozzle_targets']} °C, bed targets {p['bed_targets']} °C")
         if p["warning"]:
             print(f"    WARNING: {p['warning']}")
 
 
-def watch(minutes=20.0, every=15.0, fetch=None, sleep=time.sleep, clock=time.monotonic):
-    """Follow a just-sent job through the start routine. 0: layer 1 is printing; 1: an alert or stop; 2: timed out."""
+def watch(minutes=20.0, every=15.0, fetch=None, sleep=time.sleep, clock=time.monotonic, grace=120.0):
+    """Follow a just-sent job through the start routine. 0: layer 1 is printing; 1: an alert or stop; 2: timed out.
+
+    A report that does not arrive (a TLS handshake timeout, 2026-12-17) is retried, not taken as a fault. For
+    `grace` seconds after the start an idle or finished state is the previous job's, not the new one ending.
+    """
     fetch = fetch or bambu.fetch_report
-    end, last = clock() + minutes * 60, None
+    start = clock()
+    end, last = start + minutes * 60, None
     while True:
-        report = fetch()
+        try:
+            report = fetch()
+        except bambu.PrinterError as exc:
+            print(f"{datetime.datetime.now():%H:%M:%S} no report ({exc}); trying again", flush=True)
+            if clock() >= end:
+                print(f"no report for {minutes:g} min: look at Bambu Studio's Device tab")
+                return 2
+            sleep(every)
+            continue
         st = bambu.status(report)
         line = (f"{st['state']}, stage {st['stage']}, layer {st['layer'][0]}/{st['layer'][1]}, "
                 f"{st['remaining_min']} min left" + "".join(f"; {a}" for a in st["alerts"]))
@@ -75,6 +89,8 @@ def watch(minutes=20.0, every=15.0, fetch=None, sleep=time.sleep, clock=time.mon
             print(f"{datetime.datetime.now():%H:%M:%S} {line}", flush=True)
             last = line
         verdict = bambu.start_verdict(report)
+        if verdict == "fault" and st["state"] in ("IDLE", "FINISH") and not st["alerts"] and clock() - start < grace:
+            verdict = None
         if verdict == "printing":
             print("layer 1 is printing with no alert")
             return 0
@@ -162,7 +178,7 @@ def main(argv=None):
                             if m["type"] else "empty")
                     print(f"feeder {m['feeder']} slot {m['slot']}: {what}")
         else:
-            raise bambu.PrinterError(f"'{a.cmd}' {UNVERIFIED}")
+            raise bambu.PrinterError(f"'{a.cmd}' {REFUSED}")
     except bambu.PrinterError as exc:
         print(f"workshop-print: {exc}", file=sys.stderr)
         return 1
