@@ -81,9 +81,10 @@ after the person's word, checks the plate preview and presses *Print plate*.
 |---|---|
 | [`setup.md`](setup.md) | **How to connect** (local network, VPN), software, credentials, firmware, recovery |
 | [`printing.md`](printing.md) | CAD → slice → preview → send → inspect |
-| [`toolchanger.md`](toolchanger.md) | Installed tools, nozzles, filament routing, calibration |
+| [`toolchanger.md`](toolchanger.md) | Installed tools, nozzles, prime tower, filament routing, calibration |
 | [`maintenance.md`](maintenance.md) | Cleaning, intervals, spares, known faults |
-| [`automation.md`](automation.md) | What works from code, with the evidence |
+| [`automation.md`](automation.md) | What works from code, with the evidence; multi-colour slicing from the command line |
+| [`flatten.py`](flatten.py), [`colours.py`](colours.py) | Flatten stock presets for the command line; assign filaments for a multi-colour slice |
 | [`profiles/`](profiles/) | Saved preset sets |
 | [`reference/`](reference/) | Links and source documents |
 | [`tests/`](tests/) | The characterisation prints and their results |
