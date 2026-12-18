@@ -21,16 +21,23 @@ Speeds, temperatures, cooling and compensation are stock: 255 °C nozzle, 70 °C
 Saved in Bambu Studio on 2026-12-17 as the user process preset **`0.20mm Strong 4 walls 40% infill @BBL P3C`**:
 the stock `0.20mm Standard @BBL P3C` with 4 walls and 40 % infill, so the process half of this profile. Pick it
 in the process dropdown for a job prepared in the Studio window, instead of editing the Strength tab. It lives
-in that Mac's Bambu Studio user presets (and in the Bambu cloud account if Studio is signed in), not in this
-repo; these files stay the source for `workshop-print slice`.
+in that Mac's Bambu Studio user presets, not in this repo; these files stay the source for `workshop-print slice`.
 
 ## Printed with it
 
-- 2026-12-17, `projects/eaton-moeller-cover-screw`: one small upright screw (40 min, 3.6 g), sliced from these
-  files and sent from the Studio window, in Bambu PETG Basic (feeder slot 3). The brim shows as "Auto" in
-  Studio and the preview has one. Earlier screw jobs the same day used the same files.
-- It was first sliced for a clamped monitor-mount spacer (1 h 12 min, 40.2 g), but that spacer was printed in
-  Bambu PETG Basic from the Studio window instead.
+All on Textured PEI, sliced from these files (filament preset Generic PETG) and sent from the Studio window,
+2026-12-17, `projects/eaton-moeller-cover-screw`:
 
-The black spool it was made for is Elegoo PETG Pro, which Elegoo rates at 8–12 mm³/s; the stock 12 here is at
-the top of that.
+| Print | Spool | Job | Result |
+|---|---|---|---|
+| 1, one screw | untagged black PETG (Elegoo PETG Pro), slot 0 | 3.51 g, 280 layers, about 40 min | clean; calipered (`materials/fits.md`) |
+| 2, four screws on one plate | the same black spool | 13.39 g, 281 layers, 1 h 13 min | thread walls ragged: with four screws the layers were long enough to run at 47 mm/s, dropping to 10 mm/s on every overhang. One screw per job (`methods/lessons.md`) |
+| 3, one screw | Bambu PETG Basic, blue-grey, slot 3 | 3.56 g, 281 layers, 40 min | clean ridges; the 6.4 hex socket slightly loose on a 6 mm key |
+
+Print 3 ran Generic PETG settings on a PETG Basic spool and printed well. The PETG Basic preset would slow
+this screw to about 54 min (walls down to 10 mm/s, less fan; `petg-basic-4wall-20-0.4`); it was not printed
+that way, so there is no comparison.
+
+It was first sliced for a clamped monitor-mount spacer (1 h 12 min, 40.2 g), but that spacer was printed
+in Bambu PETG Basic from the Studio window instead. The black spool it was made for is Elegoo PETG Pro,
+which Elegoo rates at 8–12 mm³/s; the stock 12 here is at the top of that.
