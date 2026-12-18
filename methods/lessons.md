@@ -55,3 +55,14 @@ somewhere, not seen here).
   fuse the whole tooth to the core, then subtract a revolved "outside" solid. Check the exported mesh against the
   drawing (here: the area of level cuts through the thread, which is the same at every height), and when a print has
   regular defects, draw one layer of the G-code's outer wall before blaming speed or filament.
+
+## Multi-colour on the P3C
+
+- [C] 2026-12-17, three toys on one plate. **Line colour bands up across parts.** Bands at the same heights on
+  every part of a toy cost one tool change per band edge for the whole plate. One colour per part costs a
+  change on every layer where two of them print: 538 changes against 382, 28 g of tower against 21.
+- [U] 2026-12-17, same. **Mixing PLA and PETG on one plate heats the bed to 70 °C** (seen in the slice), well above the
+  temperature where PLA softens (about 45 °C). Keep the door open for such a plate, or split it by material.
+- [O] 2026-12-17, same. A 3MF downloaded for another printer crashes the slicer's command line in
+  multi-colour jobs. Start from STLs or a plain 3MF (`equipment/bambulab-p3c/automation.md`).
+

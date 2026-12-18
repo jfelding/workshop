@@ -73,21 +73,37 @@ starts and watches through Bambu's apps, and an agent follows with `workshop-pri
 mode off: it would trade the cloud and phone app for something the rules do not want an agent doing alone
 anyway.
 
-## Two-material slicing from the command line fails
+## Multi-colour slicing from the command line
 
-A job where two objects use two different filaments
-(`--load-filaments "a.json;b.json" --load-filament-ids "1,2"`):
+Loading STLs with several filaments assigned (`--load-filaments "a.json;b.json" --load-filament-ids "1,2"`)
+still fails: a segmentation fault (exit 139) in `FilamentGroup::calc_one_change_budget`, or "Failed slicing
+the model" with `--filament-map-mode "Manual"` (Bambu Studio 02.09.02.65; tracker issue 13360). What works,
+found on 2026-12-17 slicing three toys in five filaments onto one plate:
 
-- with the default filament grouping the slicer **crashes** (segmentation fault, exit 139) in
-  `FilamentGroup::calc_one_change_budget`, the code that decides which nozzle gets which filament;
-- with `--filament-map-mode "Manual"` or `"Nozzle Manual"` it exits with "Failed slicing the model" and
-  no reason in the log;
-- `--enable-prime-tower=0` and `--no-check` do not help.
+1. **Pass 1.** Slice the plate with every filament loaded but every object on filament 1:
+   `--load-settings "machine.json;process.json" --load-filaments "f1.json;...;f5.json" --arrange 0
+   --slice 0 --export-3mf job.3mf <plate>`. The job.3mf it writes is a complete P3C project.
+2. **Pass 2.** Edit the filaments into that job.3mf with [`colours.py`](colours.py) (objects, parts, colour
+   bands by height, per-object supports, project overrides), then slice the result with no other settings:
+   `--slice 0 --export-3mf job.3mf pass2_in.3mf`.
 
-Two objects with one filament slice fine, and so does loading two filaments while using one. Bambu Studio's
-tracker has a related open crash for tool-changer projects (issue 13360). Until a release fixes it,
-multi-material jobs are prepared in the window, where the assignment is saved in the 3MF. Slicing such a
-saved 3MF from the command line is the next thing to try.
+Traps on the way:
+
+- **A 3MF made for another printer crashes pass 2**, even unedited (exit 139). Leftover settings from its own
+  project (the stickman came from an A1 mini file with `filament_map ['1','1']`) are the likely cause. Export
+  such models to STL, or write a plain 3MF from the meshes, and start pass 1 from that.
+- Parts that interlock (rings through a figure's hands) must be parts of **one object**, or the slicer stops
+  with "G-code conflicts detected". A plain 3MF with one object of several components does that.
+- Only one 3MF may be loaded, and it must come before any STL ("3mf must be first").
+- Colour bands by height go in `Metadata/layer_config_ranges.xml`, objects numbered from 1 in the order of
+  `model_settings.config`. Written into `model_settings.config` they are silently ignored.
+- `--arrange 1` separated a support strut from the pipe it held up. Merge such meshes first, or place parts
+  by hand and use `--arrange 0`.
+- `workshop-print preview` reports **0 tool changes** for P3C jobs: it reads `filament_change_times`, which
+  counts changes on one nozzle. Count `T<n>` commands in the G-code, and tower grams from the extrusion
+  under `; FEATURE: Prime tower`.
+- The thumbnails in the pass-2 3MF keep pass 1's colours (all one colour). Open it in the window to see the
+  colours.
 
 ## Credentials
 
