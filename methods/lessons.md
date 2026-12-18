@@ -39,6 +39,23 @@ somewhere, not seen here).
   `reduce_infill_retraction` let ~1,500 travels per part cross the infill without retracting or lifting. Now off
   in the PETG profile; not yet confirmed by a print.
 
+## CAD kernel
+
+- [O] 2026-12-12, Eaton cover screw. **OCCT can return an empty boolean without an error.** A swept helical
+  thread tooth intersected with a revolved envelope came back with zero volume for one diameter. The helix
+  had started exactly one pitch below the envelope's shoulder, so a profile vertex landed on an envelope edge.
+  Starting at 1.37 pitches fixed it. After a boolean that should add material, assert the result has
+  volume, and look at the picture: the volume of a whole multi-part job hid the missing thread.
+- [O] 2026-12-12, same. `workshop.cad.printability.layers` fails with "unclosed section" when a slice height
+  lands exactly on an edge (a 0.5 mm chamfer with 0.2 mm layers sampled at 0.5). Put such edges off the layer midpoints.
+- [O] 2026-12-17, eaton-moeller-cover-screw. The same swept tooth, now with a flat crest, was intersected with an
+  envelope whose cylinder lay exactly on that crest. OCCT returned one solid that passed `is_valid`, had volume and
+  rendered with visible ridges, but had inner faces and no flanks; the slicer made thin fins of it and they printed
+  as regular blobs on every screw. Intersecting the tooth with a clear cylinder returned nothing at all. What works:
+  fuse the whole tooth to the core, then subtract a revolved "outside" solid. Check the exported mesh against the
+  drawing (here: the area of level cuts through the thread, which is the same at every height), and when a print has
+  regular defects, draw one layer of the G-code's outer wall before blaming speed or filament.
+
 ## Multi-colour on the P3C
 
 - [C] 2026-12-17, three toys on one plate. **Line colour bands up across parts.** Bands at the same heights on

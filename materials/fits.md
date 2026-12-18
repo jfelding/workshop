@@ -83,9 +83,35 @@ a different motion system, with input shaping and a different slicer, at about f
 Plan and results: `equipment/bambulab-p3c/tests/README.md`. The stock profile's XY hole compensation is 0 and
 stays 0.
 
+## Bambu Lab P3C, PETG, 0.4 mm nozzle
+
+First numbers, 2026-12-17: the enrolment rig's LED board carrier (165 × 165 × 8 mm, flat on the textured PEI
+plate), calipers, one reading each, away from the bed-side face. Spool and slicing profile were not recorded.
+Treat as first numbers until a second part agrees.
+
+| Feature | Modelled | Printed | In `fits.py` |
+|---|---|---|---|
+| Round vertical bore | Ø14.00 | 13.85 | `hole_shrink` 0.15 |
+| Straight-sided window, opening on the bed | 10.00 × 16.00 | 9.7 × 15.7 | `slot_shrink` 0.3 (`slot_for`) |
+| Round boss, 3 mm tall | Ø6.00 | 5.7 | `outer_shrink` 0.3 (`shaft_for`) |
+
+Second part, 2026-12-17: the Eaton cover screw, standing head-down, calipers, one reading each. It contradicts
+the boss, so `outer_shrink` is unsettled; the cover screw uses its own readings instead of `shaft_for`.
+
+| Feature | Modelled | Printed | |
+|---|---|---|---|
+| Round head, 10.7 mm tall | Ø11.55 | 11.50 | 0.05 under |
+| Thread crests (rounded ridge, 0.46 deep) | Ø9.05 | 8.90 | 0.15 under |
+| Thread groove bottom | Ø8.13 | 8.15 | at size |
+| Height, 280 layers | 56.00 | 55.95 | at size |
+
+The boss printing 0.3 **under** is unexpected (outside features usually print at size or over) and rests on one
+small boss; check it on the next part with a larger pin. No `press`, `slip` or `running` fit, nut pocket or
+pilot is measured.
+
 ## Not yet characterised
 
-- **Bambu Lab P3C**: everything, see above.
+- **Bambu Lab P3C**: PLA, everything; PETG, everything but the three numbers above.
 - **PETG** press and clearance fits, bottom-opening nut pockets, other nozzles.
 - **Horizontal holes.** These print differently from vertical holes; use `workshop.cad.geometry.teardrop` and
   ream.

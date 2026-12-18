@@ -16,6 +16,21 @@ two part settings changed:
 Speeds, temperatures, cooling and compensation are stock: 255 °C nozzle, 70 °C textured plate, at most
 12 mm³/s, XY hole and contour compensation 0.
 
-**Nothing has been printed with it yet.** It was sliced for a clamped monitor-mount spacer (1 h 12 min, 40.2 g), but
-that spacer was printed in Bambu PETG Basic from the Studio window instead. The black spool it was made
-for is Elegoo PETG Pro, which Elegoo rates at 8–12 mm³/s; the stock 12 here is at the top of that.
+## The same settings as a preset in Bambu Studio
+
+Saved in Bambu Studio on 2026-12-17 as the user process preset **`0.20mm Strong 4 walls 40% infill @BBL P3C`**:
+the stock `0.20mm Standard @BBL P3C` with 4 walls and 40 % infill, so the process half of this profile. Pick it
+in the process dropdown for a job prepared in the Studio window, instead of editing the Strength tab. It lives
+in that Mac's Bambu Studio user presets (and in the Bambu cloud account if Studio is signed in), not in this
+repo; these files stay the source for `workshop-print slice`.
+
+## Printed with it
+
+- 2026-12-17, `projects/eaton-moeller-cover-screw`: one small upright screw (40 min, 3.6 g), sliced from these
+  files and sent from the Studio window, in Bambu PETG Basic (feeder slot 3). The brim shows as "Auto" in
+  Studio and the preview has one. Earlier screw jobs the same day used the same files.
+- It was first sliced for a clamped monitor-mount spacer (1 h 12 min, 40.2 g), but that spacer was printed in
+  Bambu PETG Basic from the Studio window instead.
+
+The black spool it was made for is Elegoo PETG Pro, which Elegoo rates at 8–12 mm³/s; the stock 12 here is at
+the top of that.
