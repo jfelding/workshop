@@ -12,6 +12,10 @@ Length, head and thread diameters are caliper readings off the original (2026-12
 and shape, the tip cone, the shank and the collar are read off a photo of the original beside the first
 print, at about ±3 % (`cad/measurements.py` says which is which).
 
+**Status (2026-12-18): publish-ready.** Print 3 (blue-grey PETG, the fixed thread) came out very good: clean ridges,
+and pitch, ridge count and crest diameter match the original by eye. It has not yet been tried in a real box or
+lid, but we trust it. The only change since is the hex socket, 6.4 to 6.3 across flats.
+
 <img src="images/print-1-beside-original.jpg" width="300">
 
 The first print (black) beside the original. Its thread came out 0.55 mm thin with three turns where the

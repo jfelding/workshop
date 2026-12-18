@@ -164,3 +164,8 @@ read FINISH; slot 0 still the untagged black PETG.
   0.20mm Standard @BBL P3C with wall loops 4 and sparse infill 40 %), for later screw jobs.
 - Print 3 (fixed thread, one screw) sent from the Studio window by the Claude app at the owner's word: PETG Basic blue-grey from feeder slot 3, 32 min 58 s / 3.56 g / 281 layers, no settings changed, levelling, flow calibration and timelapse Off as shown. Layer 1 started without an alert. The process settings are now also a Studio user preset, `0.20mm Strong 4 walls 40% infill @BBL P3C` (noted in the profile's README).
 - Print 3 back (four photos beside the original, not copied into the repo). The thread printed as drawn: clean ridges, no blobs, pitch, ridge count and crest diameter match the original by eye, cone and thread start line up. The printed crest is sharper than the original's fat round ridge (known: 54 % ridge against about 60 %, to keep 45° flanks), which errs loose; left as is with no box to try it in. Visible seam line up the shank and thread, cosmetic. Owner: the 6.4 socket is slightly loose on the 6 mm key. `HEX_KEY_CLEARANCE` 0.1 -> 0.0, socket modelled 6.3; head wall at the hex corner 2.34 mm. Re-exported, `./check.sh` passes, sliced again.
+
+## 2026-12-18 — Publish-ready
+
+- Owner: print 3 seems very good. It is untested in a real box or lid, but we trust it and call the screw publish-ready.
+- Branch merged with main (lessons.md conflict: kept both the CAD-kernel and the multi-colour sections) and PR #8 merged.

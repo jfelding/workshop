@@ -4,6 +4,7 @@
 
 | Date | Decision |
 |---|---|
+| 2026-12-18 | Publish-ready on the strength of print 3 (owner: the print seems very good). Untested in a real box or lid; we trust it and publish anyway |
 | 2026-12-17 | Dimensions now come from the owner's calipers on the original (length, head, thread crests) and from the photo of print 1 beside it (pitch, thread shape, tip cone, shank, collar). Supersedes the single 56 mm scale on `side.jpg`, whose diameters were 3-4 % small |
 | 2026-12-17 | Groove bottom modelled from the silhouette's Ø8.4, not the calipers' 8.60: the jaws cannot reach the bottom of a 0.3 mm groove, and a groove too deep only adds clearance |
 | 2026-12-17 | Thread sized from what print 1 lost (crests 0.15, grooves 0), not from `workshop.fits`' 0.3 for outside features, which print 1's head (0.05) and crests contradict. `THREAD_CLEARANCE` down from 0.3 to 0.2 now that the original is measured |
