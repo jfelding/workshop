@@ -16,6 +16,11 @@ print, at about ±3 % (`cad/measurements.py` says which is which).
 and pitch, ridge count and crest diameter match the original by eye. It has not yet been tried in a real box or
 lid, but we trust it. The only change since is the hex socket, 6.4 to 6.3 across flats.
 
+| | |
+|---|---|
+| <img src="images/print-3-beside-original.jpg" width="200"> | <img src="images/print-3-thread.jpg" width="200"> |
+| Print 3 (blue-grey PETG) beside the original | Thread and tip, close up |
+
 <img src="images/print-1-beside-original.jpg" width="300">
 
 The first print (black) beside the original. Its thread came out 0.55 mm thin with three turns where the

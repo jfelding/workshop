@@ -173,3 +173,4 @@ read FINISH; slot 0 still the untagged black PETG.
 ## 2026-12-18 — Listing drafted
 
 - `listing.md` written for Printables, MakerWorld and Thingiverse. Not published: the cover photo (print 3 beside the original) is not in the repo yet.
+- Added three of the owner's print 3 photos to `images/` (2000 px, JPEG, all metadata stripped: the originals carried GPS). The whole-length one beside the original is the listing's cover. Skipped one soft macro shot and one with a doubled shadow.

@@ -26,11 +26,11 @@ Model files, from `exports/` after `./check.sh`:
 
 Pictures, the first is the cover. Only the real photos; the PNG renders stay in the README:
 
-1. A photo of print 3 beside the original. **Still to add:** the four photos of print 3 were not copied into
-   the repo. Put the best one in `images/` as JPEG (`tools/images.sh`) before publishing.
-2. `images/side.jpg`
-3. `images/head.jpg`
-4. `images/drive-end.jpg`
+1. `images/print-3-beside-original.jpg` (print 3 beside the original, whole length)
+2. `images/print-3-thread.jpg` (thread and tip, close up)
+3. `images/print-3-thread-flat-light.jpg` (the same in flat light, ridge count easy to compare)
+4. `images/drive-end.jpg` (the original's worn cross recess: why the hex socket)
+5. `images/side.jpg`
 
 Leave `images/print-1-beside-original.jpg` out: it shows the first print, whose thread was wrong.
 
