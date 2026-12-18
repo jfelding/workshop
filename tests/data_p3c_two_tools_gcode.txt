@@ -1,0 +1,878 @@
+; HEADER_BLOCK_START
+; BambuStudio 02.09.02.65
+; model printing time: 4h 9m 32s; total estimated time: 4h 16m 42s
+; total layer number: 561
+; total filament length [mm] : 11672.34,22235.06
+; total filament volume [cm^3] : 28075.27,53481.58
+; total filament weight [g] : 37.06,67.39
+; model label id: 8,12,16,20,24,28,32,36,40
+; object max height: 14.40,18.60,30.00,24.00,33.00,8.80,35.60,23.00,112.20
+; filament_density: 1.27,1.32,1.26,1.25,1.25
+; filament_diameter: 1.75,1.75,1.75,1.75,1.75
+; max_z_height: 112.20
+; filament: 2,3
+; support_material_on_wipe_tower: 0
+; HEADER_BLOCK_END
+; filament_density = 1.27,1.32,1.26,1.25,1.25
+; filament_diameter = 1.75,1.75,1.75,1.75,1.75
+T1
+T1
+; FEATURE: Prime tower
+G1 E0.60000
+; FEATURE: Prime tower
+T2
+G1 E20.49360
+; FEATURE: Prime tower
+G1 E34.06740
+; FEATURE: Prime tower
+G1 E13.88850
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E9.08440
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E3.38380
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+; FEATURE: Prime tower
+T2
+G1 E15.52170
+; FEATURE: Prime tower
+G1 E3.98250
+; FEATURE: Prime tower
+G1 E7.24310
+; FEATURE: Prime tower
+G1 E7.24310
+; FEATURE: Prime tower
+G1 E7.24310
+; FEATURE: Prime tower
+G1 E7.24310
+; FEATURE: Prime tower
+G1 E7.24310
+; FEATURE: Prime tower
+G1 E7.24310
+; FEATURE: Prime tower
+G1 E7.24310
+; FEATURE: Prime tower
+G1 E7.24310
+; FEATURE: Prime tower
+G1 E7.24310
+; FEATURE: Prime tower
+G1 E7.24310
+; FEATURE: Prime tower
+G1 E7.24310
+; FEATURE: Prime tower
+G1 E7.24310
+; FEATURE: Prime tower
+G1 E7.24310
+; FEATURE: Prime tower
+G1 E3.38250
+; FEATURE: Prime tower
+T1
+G1 E16.12170
+T65535

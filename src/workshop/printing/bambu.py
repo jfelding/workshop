@@ -2,9 +2,9 @@
 
 Slicing is verified (Bambu Studio 02.09.02.65, 2026-12-16). The printer side speaks the local MQTT
 protocol Bambu's other printers use (TLS on port 8883, user `bblp`, the access code from the printer's
-screen as password); it is written from that protocol and has NOT yet been run against our P3C. This
-module only asks for a status report. It has no code that uploads a job or starts a print:
-see equipment/bambulab-p3c/automation.md for what is verified.
+screen as password); status and loaded materials have been read from our P3C since 2026-12-16. This
+module only listens for status reports. It has no code that uploads a job or starts a print, by rule:
+see equipment/bambulab-p3c/automation.md.
 
 Credentials live outside git, in ~/.config/workshop/printers.toml (mode 600):
 
@@ -14,6 +14,7 @@ Credentials live outside git, in ~/.config/workshop/printers.toml (mode 600):
     access_code = "........"
 """
 import json
+import math
 import os
 import ssl
 import subprocess
@@ -113,28 +114,61 @@ def summary(job_dir):
     for plate in data["sliced_plates"]:
         gcode = job_dir / f"plate_{plate['id']}.gcode"
         header, nozzle, bed = {}, set(), set()
+        tool, changes, feature, tower_mm, mm_to_g = None, 0, "", {}, {}
         for line in gcode.read_text(errors="replace").splitlines():
-            if line.startswith("; ") and ":" in line and len(header) < 12:
+            if line.startswith("; FEATURE:"):
+                feature = line[10:].strip()
+            elif line.startswith(("; filament_diameter =", "; filament_density =")):
+                key, _, value = line[2:].partition(" =")
+                mm_to_g[key] = [float(v) for v in value.split(",")]
+            elif line.startswith("; ") and ":" in line and len(header) < 12:
                 key, _, value = line[2:].partition(":")
                 header[key.strip()] = value.strip()
             word = line.split(";")[0].split()
-            if word and word[0] in ("M104", "M109", "M140", "M190"):
+            if not word:
+                continue
+            if word[0] in ("M104", "M109", "M140", "M190") and not {"W", "C"} & set(word):
+                # W and C mark a tool changer's pre-heat and pre-cool ramps for a parked tool, not a target
                 target = next((w[1:] for w in word[1:] if w[0] == "S" and w[1:].isdigit()), None)
                 if target and target != "0":
                     (nozzle if word[0] in ("M104", "M109") else bed).add(int(target))
+            elif len(word) == 1 and word[0][0] == "T" and word[0][1:].isdigit():
+                # T<n> selects the tool for filament n+1. The first select is not a change, nor is the start
+                # routine selecting the same tool again; T65535 at the end pulls filament back to the feeder.
+                n = int(word[0][1:])
+                if n < 255:
+                    changes += tool is not None and n != tool
+                    tool = n
+            elif feature == "Prime tower" and word[0] in ("G1", "G2", "G3"):
+                e = next((float(w[1:]) for w in word[1:] if w[0] == "E"), 0.0)   # relative E (M83)
+                if e > 0:
+                    tower_mm[tool] = tower_mm.get(tool, 0.0) + e
         plates.append({
             "plate": plate["id"],
             "print_s": round(plate["main_predication"]),
             "total_s": round(plate["total_predication"]),   # with the start routine (homing, levelling, heating)
             "grams": [round(f["total_used_g"], 2) for f in plate["filaments"]],
-            "tool_changes": plate["filament_change_times"],
+            # Counted from the G-code: on the P3C `filament_change_times` counts changes on one nozzle,
+            # so it reads 0 for a tool-changer job (2026-12-17).
+            "tool_changes": changes,
+            "tower_g": _tower_grams(tower_mm, mm_to_g),
             "layers": int(header.get("total layer number", 0)),
             "max_z": float(header.get("max_z_height", 0)),
             "nozzle_targets": sorted(nozzle), "bed_targets": sorted(bed),
-            "objects": [o["name"] for o in plate["objects"]],
+            "objects": [o["name"] for o in plate.get("objects", [])],   # missing from some results (seen 2026-12-18)
             "warning": plate.get("warning_message", ""),
         })
     return plates
+
+
+def _tower_grams(tower_mm, mm_to_g):
+    """Grams of filament the prime tower takes, from its extrusion and the job's filament diameter and density."""
+    dia, rho = mm_to_g.get("filament_diameter"), mm_to_g.get("filament_density")
+    if not tower_mm:
+        return 0.0
+    if not dia or not rho:
+        return None
+    return round(sum(mm * math.pi * (dia[t or 0] / 2) ** 2 * rho[t or 0] / 1000 for t, mm in tower_mm.items()), 1)
 
 
 def load_config(path=CONFIG):
@@ -254,7 +288,10 @@ def start_verdict(report):
     """
     if alerts(report) or report.get("gcode_state") in ("PAUSE", "FAILED"):
         return "fault"
-    if report.get("gcode_state") == "RUNNING" and (report.get("layer_num") or 0) >= 1:
+    # Stage 0 is printing. The first report after Send can still carry the previous job's layer at stage -1
+    # (2026-12-17), so a layer number alone is not proof.
+    if (report.get("gcode_state") == "RUNNING" and (report.get("layer_num") or 0) >= 1
+            and report.get("stg_cur", 0) == 0):
         return "printing"
     if report.get("gcode_state") in ("IDLE", "FINISH"):
         return "fault"                                  # the job ended or never began

@@ -4,6 +4,15 @@ Versions of the `workshop` library (`src/workshop`). Knowledge files and project
 
 ## Unreleased
 
+- `workshop-print preview` counts P3C tool changes from the G-code (`T<n>` lines that switch tool) and the
+  prime tower's grams; `result.json`'s `filament_change_times` reads 0 on a tool changer. Checked against two
+  real multi-tool slices (219 and 166 changes, 12.7 and 10.4 g of tower). Pre-heat and pre-cool ramps of
+  parked tools no longer fill the heater targets. `summary()` tolerates a `result.json` without `objects`.
+- `workshop-print watch` no longer misfires on the first report after Send: "printing" now needs stage 0
+  (a stale report carried the previous job's layer 40 at stage -1), a missed report is retried instead of
+  ending the watch, and an idle or finished state in the first 2 min is read as the previous job's.
+- `workshop-print send` and `start` still refuse, now saying why: a rule, not a printer lock (Developer mode
+  has been on since 2026-12-18).
 - `workshop.fits`: first P3C PETG numbers (`('bambulab-p3c', 'petg', 0.4)`: hole shrink 0.15, slot shrink 0.3,
   outer shrink 0.3, one part measured 2026-12-17). New `slot_for()` and `shaft_for()` for straight-sided
   openings and small round outside features.
