@@ -90,3 +90,11 @@ somewhere, not seen here).
   minimum layer time, which held every wall near 20 mm/s; it printed clean. Four on one plate made each layer
   long enough for 47 mm/s walls that dropped to 10 mm/s on every overhanging stretch, and the thread came out
   ragged.
+- [O] 2026-12-19, windup-butterflies (a MakerWorld model, not in the repo). **Feed Bambu Studio the author's
+  triangles verbatim.** Meshes re-exported through trimesh (`process=True`, which merges vertices) made the
+  P3C command line fail with "empty layer between 3.6 and 4.24" whenever a 0.08 mm membrane part shared an
+  object with the black body. The same parts copied straight out of the source 3MF slice cleanly.
+- [O] 2026-12-19. The `colours.py` pass-2 plan's `"project"` block also places the prime tower
+  (`wipe_tower_x`/`wipe_tower_y`, the tower's lower-left corner). Otherwise it stays at the preset's (15, 220)
+  and can collide with the parts (`return_code -101`, "G-code conflicts"). The real tower for four PETGs and
+  six tool changes over two layers measured 57.2 × 55.7 mm with its brim, 3 layers tall.
