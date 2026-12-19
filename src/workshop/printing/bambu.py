@@ -17,8 +17,8 @@ import math
 import os
 import ssl
 import subprocess
-import zipfile
 import tomllib
+import zipfile
 from pathlib import Path
 
 MACHINE = "bambulab-p3c"

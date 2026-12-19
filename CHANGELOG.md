@@ -4,6 +4,18 @@ Versions of the `workshop` library (`src/workshop`). Knowledge files and project
 
 ## Unreleased
 
+- New `workshop-print pause`, `resume` and `stop --yes` (`printing/control.py`): the standard Bambu LAN MQTT
+  `print` commands, sent only from the state they make sense in, then confirmed from the report (exit 0), refused
+  (1) or unconfirmed after 60 s (2). `stop` without `--yes` sends nothing. Not yet tried on the P3C.
+- `workshop-print watch` reports a pause as `PAUSED at layer N/M, stage ...` with every print error and HMS entry,
+  and on a job already past layer 1 (after a resume) says so instead of announcing layer 1; exit codes unchanged.
+- `workshop-print preview` names the first layer with 100 mm² or more printed over air (Bambu Studio's
+  `Overhang wall` and `Bridge` lines, length × width), its Z and about when it prints (`printing/overhang.py`).
+- `workshop-print send` shows "colour not set in preset" for a filament with no colour of its own (a one-filament
+  job sliced from a preset without `filament_colour`, where Studio writes its #00AE42 placeholder), maps such a
+  filament by type alone when one spool of that type is loaded, and never warns about its colour.
+  `send.publish` names the command it failed to deliver.
+
 - New `ws-photo-metadata [--strip] PATH ...`: lists JPEGs that carry EXIF or XMP (a phone's GPS position lives
   there) and with `--strip` removes them in place, pixels untouched; `vendor/` is left as downloaded.
   `ws-check-pictures` runs it on every project, so `check.sh` and CI fail on such a photo. `tools/images.sh`

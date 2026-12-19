@@ -36,12 +36,39 @@ def job_info(f, plate=1):
     for p in root.iter("plate"):
         meta = {m.get("key"): m.get("value") for m in p.iter("metadata")}
         if meta.get("index") == str(plate):
-            filaments = [{"id": int(x.get("id")), "type": x.get("type"), "colour": x.get("color", "").lstrip("#").upper(),
+            filaments = [{"id": int(x.get("id")), "type": x.get("type"),
+                          "colour": (x.get("color") or "").lstrip("#").upper() or None,
                           "preset": x.get("tray_info_idx"), "grams": float(x.get("used_g") or 0)}
                          for x in p.iter("filament")]
             return {"plate": plate, "filaments": filaments, "grams": float(meta.get("weight") or 0),
                     "seconds": int(meta.get("prediction") or 0)}
     raise bambu.PrinterError(f"{f.name} has no plate {plate} in slice_info.config")
+
+
+NO_COLOUR = "colour not set in preset"
+
+
+def colour(c, missing=NO_COLOUR):
+    """'#DBC8B6', or a plain stand-in when there is no colour."""
+    return f"#{c}" if c else f"({missing})"
+
+
+def unset_colours(path, filaments):
+    """Drop the colour of a one-filament job sliced from a preset that has none. Returns the filaments.
+
+    Bambu Studio writes its placeholder (#00AE42, Bambu green) into the slice when the flattened filament preset
+    has no `filament_colour`, as the profiles' presets do (2026-12-19); shown as the job's colour it is misleading.
+    `workshop-print slice` keeps the preset as `filament.json` in the job directory, so the check reads that;
+    a bare .3mf, or a job of several filaments (whose presets carry colours to slice at all), is left as it is.
+    """
+    preset = Path(path) / "filament.json"
+    if len(filaments) != 1 or not preset.is_file():
+        return filaments
+    try:
+        colours = [c for c in json.loads(preset.read_text()).get("filament_colour") or [] if c]
+    except ValueError:
+        return filaments
+    return filaments if colours else [{**filaments[0], "colour": None}]
 
 
 def loaded_spools(report):
@@ -54,12 +81,19 @@ def slot_code(feeder, slot):
 
 
 def auto_map(filaments, loaded):
-    """{filament id: (feeder, slot)} where exactly one loaded spool has the filament's type and colour."""
+    """{filament id: (feeder, slot)} where exactly one loaded spool has the filament's type and colour.
+
+    A filament with no colour (`colour` None) matches on type alone, so only when one spool of that type is loaded.
+    """
     out, problems = {}, []
     for f in filaments:
-        hits = [m for m in loaded if m["type"] == f["type"] and (m["colour"] or "").upper() == f["colour"]]
+        hits = [m for m in loaded if m["type"] == f["type"]
+                and (f["colour"] is None or (m["colour"] or "").upper() == f["colour"])]
         if len(hits) == 1:
             out[f["id"]] = (hits[0]["feeder"], hits[0]["slot"])
+        elif f["colour"] is None:
+            problems.append(f"filament {f['id']} ({f['type']}, {NO_COLOUR}): {'no' if not hits else len(hits)} "
+                            f"{f['type']} spool(s) loaded, and type alone picks only a single one")
         else:
             problems.append(f"filament {f['id']} ({f['type']} #{f['colour']}): "
                             f"{'no' if not hits else len(hits)} loaded spool(s) match")
@@ -89,7 +123,8 @@ def check_map(mapping, filaments, loaded):
     """Refuse a slot that is empty or holds another material. Returns warnings for colour differences.
 
     Colour is only how a multi-filament job tells its filaments apart; a one-filament job gets no colour warning,
-    since slicing keeps the preset's placeholder colour and the person picked the spool."""
+    since slicing keeps the preset's placeholder colour and the person picked the spool. A filament with no colour
+    gets none either: there is nothing to compare."""
     by_slot = {(m["feeder"], m["slot"]): m for m in loaded}
     warnings = []
     for f in filaments:
@@ -98,7 +133,7 @@ def check_map(mapping, filaments, loaded):
             raise bambu.PrinterError(f"filament {f['id']} is mapped to feeder slot {mapping[f['id']]}, which is empty")
         if m["type"] != f["type"]:
             raise bambu.PrinterError(f"filament {f['id']} is {f['type']} but slot {mapping[f['id']]} holds {m['type']}")
-        if len(filaments) > 1 and (m["colour"] or "").upper() != f["colour"]:
+        if len(filaments) > 1 and f["colour"] and (m["colour"] or "").upper() != f["colour"]:
             warnings.append(f"filament {f['id']} is #{f['colour']}, slot {mapping[f['id']]} holds #{m['colour']}")
     return warnings
 
@@ -117,7 +152,7 @@ def tool_note(mapping, filaments, report):
     note = f"tool change: tool {mounted} is on the carriage, the job starts with tool {first}: about 1 min more"
     same = [m for m in loaded_spools(report) if m["slot"] == mounted and m["type"] == filaments[0]["type"]]
     if same and len(filaments) == 1:
-        note += f" (slot {mounted} holds {same[0]['type']} #{same[0]['colour']}: --map {mounted} would skip it)"
+        note += f" (slot {mounted} holds {same[0]['type']} {colour(same[0]['colour'], 'colour unknown')}: --map {mounted} would skip it)"
     return note
 
 
@@ -169,7 +204,7 @@ def publish(cfg, payload, timeout=10.0):
         info = client.publish(f"device/{cfg['serial']}/request", json.dumps(payload), qos=1)
         info.wait_for_publish(timeout)
         if not info.is_published():
-            raise bambu.PrinterError("the start command was not delivered")
+            raise bambu.PrinterError(f"the {payload['print'].get('command', '')} command was not delivered")
     finally:
         client.loop_stop()
         client.disconnect()
@@ -182,6 +217,7 @@ def send(path, plate=1, map_text=None, start=True, bed_leveling=False, flow_cali
     fetch = fetch or (lambda: bambu.fetch_report(cfg))
     f = job_file(path)
     info = job_info(f, plate)
+    info["filaments"] = unset_colours(path, info["filaments"])
     report = fetch()
     if not bambu.is_idle(report):
         raise bambu.PrinterError(f"the printer is {report.get('gcode_state')} with "
@@ -194,8 +230,11 @@ def send(path, plate=1, map_text=None, start=True, bed_leveling=False, flow_cali
     if swap:
         out(f"note: {swap}")
     for fil in info["filaments"]:
-        out(f"filament {fil['id']} {fil['type']} #{fil['colour']} {fil['grams']} g → feeder {mapping[fil['id']][0]} "
-            f"slot {mapping[fil['id']][1]}")
+        out(f"filament {fil['id']} {fil['type']} {colour(fil['colour'])} {fil['grams']} g → feeder "
+            f"{mapping[fil['id']][0]} slot {mapping[fil['id']][1]}")
+        if fil["colour"] is None and not map_text:
+            out(f"note: filament {fil['id']} has no colour of its own, so it went to the only {fil['type']} spool "
+                "loaded; check that is the one the person wants")
     name = remote_name(f)
     data = f.read_bytes()
     out(f"uploading {f} as {name} ({len(data) / 1e6:.1f} MB) over port 6000")

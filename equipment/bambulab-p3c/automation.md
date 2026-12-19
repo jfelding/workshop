@@ -16,6 +16,7 @@ printer works. Nothing has ever been sent to it from this repo.
 | Start a job from our code | **works** (2026-12-19) | `workshop-print send`: upload through the port-6000 tunnel, then MQTT `project_file` (section below). First real send 2026-12-19: 0.4 MB uploaded and started in 6 s, `ams_mapping` slot codes accepted, layer 1 after 7 min 17 s |
 | Open ports | checked 2026-12-18 | 8883 (MQTT), 990 (FTPS), 322 (local video), 6000, 3000, 3002 answer; no web or SSH. 322 refused before the local video was switched on |
 | Camera | **on locally since 2026-12-18** | The report's `rtsp_url` is no longer `disable` and port 322 answers. Not yet viewed from Studio or an agent. Port 6000 is open but on this family it serves job files, not pictures (per ha-bambulab) |
+| Pause, resume, stop from code | **built 2026-12-19, not yet tried on the P3C** | `workshop-print pause`, `resume`, `stop --yes`: the standard Bambu LAN MQTT `print` commands (below). Only when a person asks |
 | Tool and filament assignment from code | read; `send` writes it, works for one filament (2026-12-19) | The report's `mapping` lists each job filament's source as feeder id × 256 + slot (feeder 33 slot 0 = 8448), 65535 for none. Confirmed 2026-12-19: a job mapped beige to slot 4 and black to slot 0 read `[8452, 8448]`. Otherwise untested | in the window, the send dialog maps filaments to slots |
 
 MQTT is the small publish/subscribe protocol the printer uses to report its state; FTPS is file transfer
@@ -34,7 +35,13 @@ uv run workshop-print open [job]         # the sliced job in Bambu Studio's wind
 uv run workshop-print send [job] --map 4,0   # upload over port 6000 and start; printer must be idle
 uv run workshop-print send [job] --no-start  # upload only
 uv run workshop-print watch              # follows a sent job until it prints, fails or ends
+uv run workshop-print pause              # only when a person asks; resume carries on
+uv run workshop-print resume
+uv run workshop-print stop --yes         # cancels the job for good; without --yes it only says what it would stop
 ```
+
+`preview` also names the first layer with 100 mm² or more printed over air, with its Z height and about when it
+prints ("Overhang in preview" below).
 
 `status` and `materials` connect to port 8883 with TLS, user `bblp` and the access code, subscribe to the
 printer's report topic and read the next report. They publish nothing: the P3C broadcasts a complete report
@@ -91,11 +98,33 @@ write our own code from the description, copy none), [bambuddy issue 2762](https
 
 `workshop-print send` (`src/workshop/printing/tunnel.py`, `send.py`) does this. It refuses unless the printer is idle.
 It maps each filament to the one loaded spool of the same type and colour, or takes `--map` (feeder slots in
-filament order, `4,0`). It refuses an empty slot or another material, and notes a colour that differs. Levelling and
+filament order, `4,0`). It refuses an empty slot or another material, and notes a colour that differs. A one-filament job sliced from a preset without `filament_colour` (the profiles' presets have none) carries Studio's placeholder #00AE42; `send` shows it as "colour not set in preset" and maps it by type alone when one spool of that type is loaded. Levelling and
 flow calibration are Off unless `--level` or `--flow-cali` is given; nozzle offset calibration is auto, as in
 Studio. After it, run `workshop-print watch`. Worked as written on 2026-12-19 (one filament, slot 4). That the
 three-way fields switch levelling and flow calibration off is read from Studio's source, not yet seen on the
 printer: the next send will tell (stage 1 is levelling, stage 8 extrusion calibration).
+
+## Pause, resume and stop (built 2026-12-19, not yet tried on the P3C)
+
+`src/workshop/printing/control.py`. Each is one MQTT message on `device/<serial>/request`,
+`{"print": {"command": "pause" | "resume" | "stop", "sequence_id": "<n>", "param": ""}}`, the standard Bambu LAN
+command as Bambu Studio and ha-bambulab send it; it needs Developer mode on (it is). The command reads the printer
+first and refuses what makes no sense: `pause` only a RUNNING job, `resume` only a PAUSE, `stop` a RUNNING,
+PREPARE or PAUSE one, and `stop` only with `--yes`, since a stopped job cannot be resumed. Then it reads the
+report every 3 s until the new state shows (PAUSE; RUNNING; IDLE, FINISH or FAILED). Exit codes: 0 the printer
+reports the new state; 1 refused (wrong state, no `--yes`, no connection), nothing sent; 2 sent, but the state had
+not changed after 60 s: look at the Device tab. Agents use these only when a person asks (`printing.md`, step 9).
+
+## Overhang in preview
+
+`preview` (`src/workshop/printing/overhang.py`) reads the plate's G-code. Bambu Studio labels each stretch of
+extrusion `; FEATURE: <name>` with its `; LINE_WIDTH:`; `Overhang wall` (a perimeter past the layer below) and
+`Bridge` (lines across a gap) are the two with nothing under them. Their path length times line width, summed per
+layer (`; CHANGE_LAYER`, `; Z_HEIGHT:`), is the area laid over air. The first layer with **100 mm² or more** is
+flagged: about a 10 × 10 mm patch, or 220 mm of 0.45 mm overhang wall. That is a judgement, not a measured limit;
+it says when to look at the camera. The time is from the slicer's `M73 R` (minutes left): minutes left at layer 1
+minus those at that layer, to the minute, plus the start routine as `send` runs it for "after Send". Checked on
+the XA bumper (2026-12-19): layer 49, 926 mm² of overhang wall where its lip steps out, about 12 min in.
 
 ## Reaching the printer from another network
 

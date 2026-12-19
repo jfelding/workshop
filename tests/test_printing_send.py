@@ -79,15 +79,14 @@ def test_upload_sends_every_fragment_before_reading_the_final_reply():
 
 def test_upload_overwrites_an_existing_name_and_reports_a_failure():
     sock = session(reply(5, 2, 19, reply={"chunk_size": 255}), reply(5, 2, -9203))
-    with pytest.raises(tunnel.TunnelError, match="-9203"):
-        with tunnel.Tunnel("h", "c", sock=sock) as t:
-            t.upload("a.gcode.3mf", b"abc")
+    with pytest.raises(tunnel.TunnelError, match="-9203"), tunnel.Tunnel("h", "c", sock=sock) as t:
+        t.upload("a.gcode.3mf", b"abc")
 
 
 def test_a_refused_login_names_the_access_code():
-    with pytest.raises(tunnel.TunnelError, match="access code"):
-        with tunnel.Tunnel("h", "c", sock=FakeSocket(tunnel.frame(tunnel.CTRL_REPLY, 0, b"{}"))):
-            pass
+    reply_refused = FakeSocket(tunnel.frame(tunnel.CTRL_REPLY, 0, b"{}"))
+    with pytest.raises(tunnel.TunnelError, match="access code"), tunnel.Tunnel("h", "c", sock=reply_refused):
+        pass
 
 
 def test_a_stale_reply_is_skipped():
@@ -204,3 +203,54 @@ def test_tool_note_names_a_swap_and_the_spool_already_mounted(job):
     assert "tool 4 is on the carriage" in note and "--map 4 would skip it" in note
     assert send.tool_note({1: (33, 4)}, one, _with_tools(4)) is None
     assert send.tool_note({1: (33, 3)}, one, IDLE) is None          # no tool data: say nothing
+
+
+# ---- a filament preset with no colour ---------------------------------------------------------------------
+
+def _one_filament_job(directory, colour_attr):
+    """A workshop-print job directory: job.3mf with one PETG filament and the preset as filament.json."""
+    directory.mkdir()
+    with zipfile.ZipFile(directory / "job.3mf", "w") as z:
+        z.writestr("Metadata/plate_1.gcode", "G28\n")
+        z.writestr("Metadata/slice_info.config", '<config><plate><metadata key="index" value="1"/>'
+                   f'<filament id="1" tray_info_idx="GFG00" type="PETG" {colour_attr} used_g="9.45"/></plate></config>')
+    (directory / "filament.json").write_text(json.dumps({"name": "Bambu PETG Basic @BBL P3C"}))
+    return directory
+
+
+def test_a_job_without_a_colour_says_so(tmp_path):
+    job = _one_filament_job(tmp_path / "bare", "")
+    fil = send.job_info(job / "job.3mf")["filaments"]
+    assert fil[0]["colour"] is None and send.colour(None) == "(colour not set in preset)"
+    assert send.colour("DBC8B6") == "#DBC8B6"
+
+
+def test_studio_placeholder_colour_from_a_preset_without_one_is_dropped(tmp_path):
+    """2026-12-19: the profiles' presets carry no filament_colour; Studio then writes #00AE42 into the slice."""
+    job = _one_filament_job(tmp_path / "xa-bumper", 'color="#00AE42"')
+    fil = send.job_info(send.job_file(job))["filaments"]
+    assert fil[0]["colour"] == "00AE42" and send.unset_colours(job, fil)[0]["colour"] is None
+    (job / "filament.json").write_text(json.dumps({"filament_colour": ["#DBC8B6"]}))
+    assert send.unset_colours(job, fil)[0]["colour"] == "00AE42"             # a preset with a colour keeps it
+    assert send.unset_colours(job / "job.3mf", fil)[0]["colour"] == "00AE42"  # a bare .3mf: nothing to read
+
+
+def test_no_colour_maps_by_type_alone_and_never_warns_about_colour():
+    loaded = send.loaded_spools(IDLE)
+    pla = [{"id": 1, "type": "PLA", "colour": None, "grams": 1.0}]
+    assert send.auto_map(pla, loaded) == {1: (33, 2)}                       # the only PLA spool
+    petg = [{"id": 1, "type": "PETG", "colour": None, "grams": 1.0}]
+    with pytest.raises(bambu.PrinterError, match=r"\(PETG, colour not set in preset\): 4 PETG spool"):
+        send.auto_map(petg, loaded)
+    two = [{"id": 1, "type": "PETG", "colour": None}, {"id": 2, "type": "PETG", "colour": "000000"}]
+    assert send.check_map({1: (33, 3), 2: (33, 0)}, two, loaded) == []
+
+
+def test_send_prints_the_stand_in_not_a_blank(tmp_path, monkeypatch):
+    monkeypatch.setattr(send.time, "sleep", lambda s: None)
+    job = _one_filament_job(tmp_path / "bumper", 'color="#00AE42"')
+    sock, lines = session(reply(5, 2, 1, reply={"chunk_size": 255}), reply(5, 2, 0)), []
+    send.send(job, map_text="4", cfg={"host": "h", "access_code": "c", "serial": "s"}, fetch=lambda: IDLE,
+              out=lines.append, tunnel=tunnel.Tunnel("h", "c", sock=sock), publish_fn=lambda c, p: None)
+    assert "filament 1 PETG (colour not set in preset) 9.45 g → feeder 33 slot 4" in lines
+    assert not any("#00AE42" in line or "# " in line for line in lines)
