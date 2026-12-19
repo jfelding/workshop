@@ -10,3 +10,5 @@ __pycache__/
 scratch/
 *.gcode
 *.3mf
+
+private/

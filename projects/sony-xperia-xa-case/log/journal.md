@@ -22,3 +22,14 @@ had missed:
 
 After fixing them: mean offset ≤ 0.04 mm and worst 0.45 mm (facets). The rail coupon was cut at z 6 first, where
 the side slots split its footprint, so it now starts at z 7.
+
+## 2026-12-19 Artwork: cut-through plates
+
+- `cad/art.py` traces any SVG/EPS/raster (rsvg-convert or Ghostscript, then contourpy) or takes a shapely design,
+  clips it to the face less a 2.5 mm border, the window keep-off and the bottom 14 mm, closes openings < 0.9 mm,
+  widens webs < 0.9 mm, drops islands, and cuts it through `xa.plate`.
+- Lesson: detecting thin webs with a mitre-joined opening finds hairline slivers along every curved edge and
+  notches every slot; a round opening with specks < 0.02 mm² ignored is clean.
+- Lesson: slots across the plate are hinge lines (wavy horizontal slots left 7.7 mm of plate across the narrowest
+  line); lengthwise slots leave 37 mm. The report now gives the narrowest section.
+- Two private horse plates built in `private/` from the user's files; not for publishing.

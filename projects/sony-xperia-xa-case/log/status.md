@@ -15,6 +15,8 @@ Designed and checked in code. **Nothing printed.**
   - plate_c00, plate_c20, plate_c40;
   - rail_coupon, plate_coupons, dummy_phone.
 - Artwork template exported: artwork.svg and artwork.dxf.
+- Art plates (cut-through negatives) built and checked: voronoi, hexfade, waves, chevrons, in plate_c20.
+  Private designs build into `private/` (gitignored). None printed.
 
 Open:
 - the P3C's plate-to-rail sliding fit (the coupons decide it);

@@ -217,6 +217,78 @@
   "bumper_loose": 9.9
  },
  "exports": {
+  "art_chevrons": {
+   "mesh": {
+    "triangles": 5468,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 11586.123,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 7076.718,
+    "max_area_outside_45deg_layer_envelope_mm2": 147.985295,
+    "worst_layer_boundary_offset_mm": 0.203079
+   }
+  },
+  "art_hexfade": {
+   "mesh": {
+    "triangles": 21696,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 12452.284,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 7618.068,
+    "max_area_outside_45deg_layer_envelope_mm2": 147.985295,
+    "worst_layer_boundary_offset_mm": 0.203079
+   }
+  },
+  "art_voronoi": {
+   "mesh": {
+    "triangles": 14500,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 6375.86,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 3820.303,
+    "max_area_outside_45deg_layer_envelope_mm2": 147.985295,
+    "worst_layer_boundary_offset_mm": 0.203079
+   }
+  },
+  "art_waves": {
+   "mesh": {
+    "triangles": 8124,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 11013.742,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 6718.979,
+    "max_area_outside_45deg_layer_envelope_mm2": 147.985295,
+    "worst_layer_boundary_offset_mm": 0.203079
+   }
+  },
   "bumper": {
    "mesh": {
     "triangles": 9862,

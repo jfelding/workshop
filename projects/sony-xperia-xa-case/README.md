@@ -30,6 +30,10 @@ Not the XA1, XA Ultra or XA2: those are different phones, and no geometry from t
 | <img src="exports/plate_c20.png" width="200"> | Backplate, 0.2 clearance | `exports/plate_c20.stl` | per design | first guess; 18.7 g in PETG |
 | <img src="exports/plate_c00.png" width="200"> | Backplate, 0.0 clearance | `exports/plate_c00.stl` | — | tighter variant |
 | <img src="exports/plate_c40.png" width="200"> | Backplate, 0.4 clearance | `exports/plate_c40.stl` | — | looser variant |
+| <img src="exports/art_voronoi.png" width="200"> | Art plate: Voronoi | `exports/art_voronoi.stl` | per design | cells dense by the camera, opening up below; 57 % cut away, 8.1 g |
+| <img src="exports/art_hexfade.png" width="200"> | Art plate: hex fade | `exports/art_hexfade.stl` | per design | hexagons growing toward the bottom; 15.8 g |
+| <img src="exports/art_waves.png" width="200"> | Art plate: waves | `exports/art_waves.stl` | per design | lengthwise wavy slots; 14.0 g |
+| <img src="exports/art_chevrons.png" width="200"> | Art plate: chevrons | `exports/art_chevrons.stl` | per design | V slots pointing at the camera; 14.7 g |
 | <img src="exports/rail_coupon.png" width="200"> | Rail coupon | `exports/rail_coupon.stl` | 1 | bottom 33 mm of the bumper from z 7 up, with a bar across the open end |
 | <img src="exports/plate_coupons.png" width="200"> | Plate coupons | `exports/plate_coupons.stl` | 1 set | bottom 35 mm of each plate; 1, 2 and 3 notches = c00, c20, c40 |
 | <img src="exports/dummy_phone.png" width="200"> | Dummy phone | `exports/dummy_phone.stl` | optional | the published size; 75 cm³, so print it with sparse infill |
@@ -176,12 +180,46 @@ Nothing is to be printed without the owner's go.
 Draw inside the safe area. Colour regions print as the first layers (face down), so keep fine lines ≥ 0.8 mm
 (2 nozzle widths).
 
+## Artwork plates (negatives)
+
+A design is cut right through the plate, so the phone's own back shows through it. Printed face down, a
+through-cut needs no bridging and no supports, and the plate's edge, rails, tail and camera window stay as the
+blank plate's (art stays 2.5 mm inside the face edge, clear of the window's keep-off and out of the bottom 14 mm
+where the tail flexes). `cad/art.py` makes any design printable before cutting it:
+- openings narrower than 0.9 mm are closed, and plate webs narrower than 0.9 mm (2 lines) are widened;
+- an *island*, plate material the design surrounds on every side (a horse's eye), has nothing holding it, so
+  it is dropped and counted;
+- the narrowest section across the plate is reported: slots running across the plate are hinge lines.
+
+| Design | Cut away | Narrowest section | Islands | Mass (PETG) |
+|---|---|---|---|---|
+| blank `plate_c20` | 0 | — | — | 18.7 g |
+| voronoi | 57 % | 12.4 mm | 0 | 8.1 g |
+| hexfade | 15 % | 18.8 mm | 0 | 15.8 g |
+| waves | 25 % | 37.1 mm | 0 | 14.0 g |
+| chevrons | 21 % | 40.9 mm | 0 | 14.7 g |
+
+All are in the `plate_c20` clearance; once the coupons pick one, set `CLEARANCE` in `cad/artplates.py` and
+re-run it. Your own artwork (SVG, EPS, PNG or JPEG; dark = cut) goes in with
+
+```sh
+uv run python cad/artplates.py --private NAME FILE [--height MM | --width MM] [--at U V] [--flip] \
+    [--drop-lines MM] [--grow-webs MM] [--inlay]
+```
+
+which writes to `private/` (git ignores it, so a design you may not share stays off GitHub). `--drop-lines`
+fills in white detail lines narrower than that for a clean silhouette; `--grow-webs` keeps them, thicker;
+`--inlay` cuts only 0.6 mm deep and also writes `NAME_inlay.stl`: load both as one object in Studio, the inlay in a
+second filament (alone, the recess would be an unsupported 0.6 mm ceiling). Check `private/NAME_face.png` and the
+numbers in `private/NAME.json`.
+
 ## Build
 
 ```sh
 uv run python cad/bumper.py     # bumper, bumper_loose
 uv run python cad/plate.py      # the three plates, artwork.svg/.dxf
 uv run python cad/coupons.py    # rail_coupon, plate_coupons, dummy_phone
+uv run python cad/artplates.py  # art_voronoi, art_hexfade, art_waves, art_chevrons
 uv run python cad/assembly.py   # exports/preview.png
 uv run python cad/check.py      # every check; writes checks.json and sections.png
 ./check.sh                      # all of the above, then ws-check-pictures
@@ -193,5 +231,5 @@ uv run python cad/check.py      # every check; writes checks.json and sections.p
   [Sony Xperia XA case](https://www.thingiverse.com/thing:2440228) and keep its **CC BY-NC-SA** licence. What
   changed: rebuilt in code, wall 1.2 mm, rails, top stop, detent grooves. Credit and the original are in
   `vendor/crocodilegene-xa-bumper/`.
-- Everything else (plates, coupons, dummy phone, artwork template, code) is our own: code MIT, design files
+- Everything else (plates, art plates, coupons, dummy phone, artwork template, code) is our own: code MIT, design files
   CC BY 4.0.

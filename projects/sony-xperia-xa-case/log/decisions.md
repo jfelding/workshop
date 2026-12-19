@@ -11,3 +11,9 @@
 | 2026-12-19 | The plate rests on the bumper's rim, never on the phone: phone retention and plate retention stay separate. |
 | 2026-12-19 | Three plate clearances (0.0, 0.2, 0.4 total) because the P3C's sliding fit in PETG is unmeasured; the coupons choose. |
 | 2026-12-19 | PETG bumper, no TPU: the vendor's PLA part is proven, and rails need a stiff material. |
+
+## 2026-12-19 Artwork is cut through, not recessed
+
+The plate prints face down, so a recess into the face would need bridging over it, and a through-cut needs none.
+Through-cuts show the phone's back as the second colour. Islands are dropped and reported. A 0.6 mm inlay for a
+second filament stays available (`--inlay`) but is untried.
