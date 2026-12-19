@@ -8,7 +8,7 @@ The report numbers tools and feeder slots from 0; Bambu Studio shows them from 1
 
 | Tool (report) | Nozzle | Hotend | Filament in it | Fed from |
 |---|---|---|---|---|
-| 0 | 0.4 mm | `HS01` (Studio: Standard), 350 °C limit | Elegoo PETG Pro, black, 8–12 mm³/s (the user; untagged, so the printer only shows generic PETG, `GFG99`) | feeder slot 0 |
+| 0 | 0.4 mm | `HS01` (Studio: Standard), 350 °C limit | Elegoo PETG Pro, black, 8–12 mm³/s (the user, confirmed again 2026-12-19; untagged, so the printer only shows generic PETG, `GFG99`) | feeder slot 0 |
 | 1 | 0.4 mm | `HS01` | Bambu PLA Matte, white (`GFA01`) | feeder slot 1 |
 | 2 | 0.4 mm | `HS01` | Bambu PLA Basic, green `00AE42` (`GFA00`) | feeder slot 2 |
 | 3 | 0.4 mm | `HS01` | Bambu PETG Basic, grey-blue `688197` (`GFG00`) | feeder slot 3 |
