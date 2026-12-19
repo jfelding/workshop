@@ -23,6 +23,7 @@ history. Leave a row behind.
 |---|---|---|---|---|
 | <img src="dyson-ontrac-bose-qc-ultra-adapter/exports/preview.png" width="220"> | [Dyson OnTrac cushions on Bose QuietComfort Ultra](dyson-ontrac-bose-qc-ultra-adapter/) | Jacob | here | v2 printed, in daily use |
 | <img src="eaton-moeller-cover-screw/exports/preview.png" width="220"> | [Eaton / Klöckner-Moeller enclosure cover screw](eaton-moeller-cover-screw/) | Jacob | here | printed, very good; untested in use, publish-ready |
+| <img src="sony-xperia-xa-case/exports/preview.png" width="220"> | [Sony Xperia XA bumper with swappable backplates](sony-xperia-xa-case/) | Jacob | here | designed and checked; nothing printed yet |
 
 ## Rules for a project here
 
