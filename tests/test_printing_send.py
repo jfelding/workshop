@@ -79,15 +79,14 @@ def test_upload_sends_every_fragment_before_reading_the_final_reply():
 
 def test_upload_overwrites_an_existing_name_and_reports_a_failure():
     sock = session(reply(5, 2, 19, reply={"chunk_size": 255}), reply(5, 2, -9203))
-    with pytest.raises(tunnel.TunnelError, match="-9203"):
-        with tunnel.Tunnel("h", "c", sock=sock) as t:
-            t.upload("a.gcode.3mf", b"abc")
+    with pytest.raises(tunnel.TunnelError, match="-9203"), tunnel.Tunnel("h", "c", sock=sock) as t:
+        t.upload("a.gcode.3mf", b"abc")
 
 
 def test_a_refused_login_names_the_access_code():
-    with pytest.raises(tunnel.TunnelError, match="access code"):
-        with tunnel.Tunnel("h", "c", sock=FakeSocket(tunnel.frame(tunnel.CTRL_REPLY, 0, b"{}"))):
-            pass
+    reply_refused = FakeSocket(tunnel.frame(tunnel.CTRL_REPLY, 0, b"{}"))
+    with pytest.raises(tunnel.TunnelError, match="access code"), tunnel.Tunnel("h", "c", sock=reply_refused):
+        pass
 
 
 def test_a_stale_reply_is_skipped():
