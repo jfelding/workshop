@@ -9,8 +9,12 @@ Versions of the `workshop` library (`src/workshop`). Knowledge files and project
   `ws-check-pictures` runs it on every project, so `check.sh` and CI fail on such a photo. `tools/images.sh`
   now covers each project's `images/` too and strips every photo after converting. Nine photos had been pushed
   with their location (2026-12-19); history was rewritten to remove it.
-- `workshop-print send` and `start` no longer cite a rule: they say sending from code is not built yet,
-  because the P3C refuses our FTPS upload (`553`); Bambu Studio reaches it by another route.
+- `workshop-print send` uploads a sliced job to the P3C's internal storage over the port-6000 tunnel
+  (`printing/tunnel.py`, the route Bambu Studio uses on card-less printers, since FTPS answers `553`) and starts
+  it with an MQTT `project_file` command (`printing/send.py`). It refuses unless the printer is idle, maps
+  filaments to feeder slots by type and colour or by `--map 4,0`, refuses an empty slot or another material,
+  and leaves levelling and flow calibration off unless asked. `--no-start` uploads only. `start` is gone.
+  Unit-tested offline against the community's protocol description; not yet tried on a printer.
 - `workshop-print preview` counts P3C tool changes from the G-code (`T<n>` lines that switch tool) and the
   prime tower's grams; `result.json`'s `filament_change_times` reads 0 on a tool changer. Checked against two
   real multi-tool slices (219 and 166 changes, 12.7 and 10.4 g of tower). Pre-heat and pre-cool ramps of

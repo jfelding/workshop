@@ -13,10 +13,10 @@ printer works. Nothing has ever been sent to it from this repo.
 | Loaded materials and installed tools | **works**, listen-only | `workshop-print materials`: 7 feeder slots (type, name, colour, percent left) and 5 tools (nozzle, hotend, filament, which is on the carriage) |
 | Developer mode | **on since 2026-12-18**, read from the report | Bit `0x20000000` of the report's `fun` field is now clear: the printer takes unsigned local commands. `workshop-print status` prints "local commands: open" (it printed "locked" while the bit was set, 2026-12-16 to 2026-12-18) |
 | File server (FTPS, port 990) | **login works, upload refused** | User `bblp` and the access code logged in (2026-12-16, Developer mode still off). 2026-12-19, LAN-only with Developer mode on: an upload to the top folder is refused with `553`, and `data`, `cache`, `model`, `sdcard`, `usb`, `udisk` cannot be entered. The printer has no storage card (`sdcard: false`), yet Studio's LAN-only jobs arrive (`gcode_file` `/data/Metadata/plate_1.gcode`, 2026-12-19), presumably through its network plugin on ports 6000/3000. FTPS is not the way in |
-| Start a job from our code | **open, no upload route** | With Developer mode on, the MQTT start command is no longer locked. A job must first reach the printer, and FTPS refuses it (row above). Not built yet |
+| Start a job from our code | **built, not yet tried on the P3C** | `workshop-print send`: upload through the port-6000 tunnel, then MQTT `project_file` (section below). Unit-tested against the described protocol (2026-12-19); the first real send is still to come |
 | Open ports | checked 2026-12-18 | 8883 (MQTT), 990 (FTPS), 322 (local video), 6000, 3000, 3002 answer; no web or SSH. 322 refused before the local video was switched on |
 | Camera | **on locally since 2026-12-18** | The report's `rtsp_url` is no longer `disable` and port 322 answers. Not yet viewed from Studio or an agent. Port 6000 is open but on this family it serves job files, not pictures (per ha-bambulab) |
-| Tool and filament assignment from code | read, not sent | The report's `mapping` lists each job filament's source as feeder id × 256 + slot (feeder 33 slot 0 = 8448), 65535 for none. Confirmed 2026-12-19: a job mapped beige to slot 4 and black to slot 0 read `[8452, 8448]`. Otherwise untested | in the window, the send dialog maps filaments to slots |
+| Tool and filament assignment from code | read; `send` writes it, untried | The report's `mapping` lists each job filament's source as feeder id × 256 + slot (feeder 33 slot 0 = 8448), 65535 for none. Confirmed 2026-12-19: a job mapped beige to slot 4 and black to slot 0 read `[8452, 8448]`. Otherwise untested | in the window, the send dialog maps filaments to slots |
 
 MQTT is the small publish/subscribe protocol the printer uses to report its state; FTPS is file transfer
 over an encrypted connection; RTSP is a video stream protocol.
@@ -31,8 +31,8 @@ uv run workshop-print preview [job]      # time, grams, layers, tool changes, he
 uv run workshop-print status [--json]    # asks the printer for one report
 uv run workshop-print materials [--json] # filament per feeder slot
 uv run workshop-print open [job]         # the sliced job in Bambu Studio's window; sends nothing
-uv run workshop-print send --no-start    # not built yet: send from Bambu Studio's window
-uv run workshop-print start              # not built yet: same
+uv run workshop-print send [job] --map 4,0   # upload over port 6000 and start; printer must be idle
+uv run workshop-print send [job] --no-start  # upload only
 uv run workshop-print watch              # follows a sent job until it prints, fails or ends
 ```
 
@@ -55,10 +55,9 @@ on the carriage is the one whose `snow` equals `device.extruder.info[0].snow`; `
 being fed. Empty slots report a blank `tray_type`.
 
 Next, with the printer idle and a person present: the same read with a slot physically emptied. Upload and
-start from code: the port-6000 upload below, then publish the start command with the
-filament map read from the report (see the table above).
+start from code: `workshop-print send`, below.
 
-## Sending from code: the port-6000 route (researched 2026-12-19, not tried)
+## Sending from code: the port-6000 route (built 2026-12-19, not yet tried on the P3C)
 
 Printers without a card slot keep jobs in internal memory (eMMC). Bambu Studio writes there through a TLS
 tunnel on port 6000, not FTPS. On the H2D, FTPS answers `553` with no USB stick, exactly as on our P3C. The
@@ -84,8 +83,15 @@ is checked on a P3C yet.
 
 Sources: [open-bamboo-networking research notes](https://github.com/ClusterM/open-bamboo-networking) (AGPL-3.0:
 write our own code from the description, copy none), [bambuddy issue 2762](https://github.com/maziggy/bambuddy/issues/2762)
-(completed prints on P2S and H2C with no storage, Oct 2026). The plan: a `send` that uploads one small job and
-starts it, tried with the printer idle.
+(completed prints on P2S and H2C with no storage, Oct 2026).
+
+`workshop-print send` (`src/workshop/printing/tunnel.py`, `send.py`) does this. It refuses unless the printer is idle.
+It maps each filament to the one loaded spool of the same type and colour, or takes `--map` (feeder slots in
+filament order, `4,0`). It refuses an empty slot or another material, and notes a colour that differs. Levelling and
+flow calibration are off unless `--level` or `--flow-cali` is given. After it, run `workshop-print watch`.
+Not yet known on the P3C: whether the tunnel login and setup are accepted as written, the chunk size it answers,
+and whether `ams_mapping` wants the slot codes (8452) or something else; `ams_mapping2` is sent as well.
+The first real send should be a small job. If it fails, the error says at which step.
 
 ## Reaching the printer from another network
 
