@@ -14,6 +14,7 @@ ws-check-file-sizes = "workshop.tools.check_file_sizes:main"
 ws-archive-logs = "workshop.tools.archive_logs:main"
 ws-preview = "workshop.cad.preview:main"
 ws-check-pictures = "workshop.tools.check_pictures:main"
+ws-photo-metadata = "workshop.tools.photo_metadata:main"
 workshop-print = "workshop.printing.cli:main"
 
 [dependency-groups]
