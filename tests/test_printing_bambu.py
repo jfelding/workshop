@@ -102,7 +102,7 @@ def test_credentials_must_exist_and_be_private(tmp_path):
 def test_send_and_start_are_not_built(argv, capsys):
     assert cli.main(argv) == 1
     err = capsys.readouterr().err
-    assert "not built yet" in err and "storage card" in err and "rule" not in err
+    assert "not built yet" in err and "FTPS" in err and "rule" not in err
 
 
 def test_open_hands_the_job_to_bambu_studio_and_sends_nothing(tmp_path, monkeypatch, capsys):

@@ -19,7 +19,7 @@ from pathlib import Path
 
 from workshop.printing import bambu
 
-REFUSED = ("is not built yet: uploading a job needs a storage card in the printer "
+REFUSED = ("is not built yet: the printer refuses our FTPS upload "
            "(equipment/bambulab-p3c/automation.md). Send it from Bambu Studio's window: run "
            "'workshop-print open' and use Print plate (equipment/bambulab-p3c/printing.md).")
 
