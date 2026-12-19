@@ -25,8 +25,7 @@ used on a Mac only (2026-12-16); on Windows and Linux the steps below are untrie
    default is the Cool Plate, which is wrong (pitfall 1).
 4. Add the model (STL, STEP or 3MF) and slice the plate. Check time, grams and the first layer in the preview.
    Stock is 2 walls and 15 % infill, which suits covers; a part that carries load needs more (section 3).
-5. On the *Device* tab, look at the camera: the plate is clear, flat and pushed against the rear pins. Check
-   that the filament you sliced for is loaded.
+5. Check that the filament you sliced for is loaded, and that the plate sits flat against the rear pins.
 6. *Print plate*, choose the printer, map each filament to the feeder slot it is in, send.
 7. Watch the first layer in the camera. For several minutes after sending, the printer homes, checks the
    plate and heats; it has not started until the first layer goes down (pitfall 8).
@@ -94,11 +93,8 @@ number in a doc, a log or an earlier session is history, not the current state.
      person what is on that slot. Bambu's own spools carry a tag the feeder reads, so those are reliable.
 3. The plate is the Textured PEI one: it is the only plate the workshop has (the owner, 2026-12-16), so do
    not ask. The printer does not report the plate; if another is ever bought, ask again from then on.
-4. A person says the plate is clear, for this job. **Check it in the camera**: Bambu Studio's Device tab
-   shows the plate live, on the printer's network or over the VPN, now that the local video stream is on. "Clear" includes
-   **seated**: after a part is taken off, the plate goes back flat and pushed against the rear pins. A
-   crooked plate stops the job minutes later (pitfall 8), and neither the camera nor a command shows it
-   before then.
+4. The plate sits flat and pushed against the rear pins. A crooked plate stops the job minutes later
+   (pitfall 8), and neither the camera nor a command shows it before then.
 5. `uv run workshop-print open` starts Bambu Studio with the job. If Studio is already running, it prints the
    path to open with *File → Open Project*; close any project that is open first, without saving.
 6. On the Strength tab, walls and infill read as the job's, flagged as changed, and the process preset's
@@ -106,7 +102,7 @@ number in a doc, a log or an earlier session is history, not the current state.
 7. *Print plate* stays grey until Studio has sliced the plate itself. Slice it with no setting changed; time,
    grams and layers must match `workshop-print preview`.
 8. *Print plate*, choose the printer, map each filament to its feeder slot (Studio counts slots from 1, the
-   printer from 0), send. The person clicks, or an agent operating the window does after step 4.
+   printer from 0), send.
    **Auto Bed Leveling and Flow Dynamics Calibration are the person's choice.** Studio remembers them from
    the last send; leave them as the dialog shows, Off included, and do not ask. The owner keeps them off to
    save time when the plate, nozzle and filament are the same as last time (2026-12-16); the printer then
