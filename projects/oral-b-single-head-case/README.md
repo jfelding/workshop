@@ -5,9 +5,9 @@
 Owner: Jacob Ungar Felding. Started 2026-11-27. Done: the snug case (`snug_case_widetol`) is printed and works
 (2026-12-19). The first case (`single_case_widetol`) fits and snaps well too, but is too big to travel with.
 
-| Printed, open | Shut |
-|---|---|
-| <img src="images/snug-open.jpg" width="320"> | <img src="images/snug-closed.jpg" width="320"> |
+| Printed, open | Shut | Standing open |
+|---|---|---|
+| <img src="images/snug-open.jpg" width="260"> | <img src="images/snug-closed.jpg" width="260"> | <img src="images/snug-standing-open.jpg" width="260"> |
 
 A travel case for one Oral-B brush head (Vitality, Pro, Smart and the like; not iO or Pulsonic). It is a remix of
 DrJones's print-in-place case, which comes in 2, 4 and 6-head sizes: I only travel with one head, so this is the

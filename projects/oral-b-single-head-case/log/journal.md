@@ -64,3 +64,13 @@ and `Bambu PETG Basic @BBL P3C`, with 4 walls and 20 % infill), Textured PEI, no
 29 min 22 s). The owner's verdict: "perfectly good", ready to publish. Photos
 open on the plate and shut: `images/snug-open.jpg`, `images/snug-closed.jpg`. So the photo estimates of the head
 held; they stay estimates until a head is measured.
+
+## 2026-12-19 Submitted to MakerWorld
+
+Published as a remix of DrJones's MakerWorld model 380416, licence CC BY, Global only (no China sync). Files: the
+P3C PETG 3MF as print profile and `snug_case_widetol.stl` only; the tight-hinge `snug_case.stl` is left off on
+purpose. Description is the owner's own (listing.md). In MakerWorld's review ("Verifying") at submission.
+MakerWorld needs at least three real photos, and takes only a 3MF as the model file.
+
+Live on MakerWorld the same day: https://makerworld.com/en/models/3857907-oral-b-single-brush-head-travel-case
+(remix credit to DrJones shown, licence Creative Commons Attribution, one print profile, the owner's description).
