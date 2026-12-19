@@ -68,3 +68,9 @@ Oral-B snug case, PETG on slot 3, sent 14:21:5x with the three-way fields Off. S
 What is left is homing, the printer's own detection, heating, the wipe and the 2 min bed settle (82): not ours to skip.
 Tool notes: watch prints stage numbers only (names would help); slice keeps the preset's placeholder colour, so
 send notes a colour mismatch on every job.
+
+## 2026-12-19 — P3C: XA Nala plate (three colours, command-line two-pass job)
+
+Sent `scratch/xa-nala/pass2` with `--map 1,0,4` (clear, black, beige; 48 min print, 6 tool changes). It paused at
+the nozzle offset calibration with print error 0300_8042 and HMS 0300_9600_0001_0001: a speck of dust on the bed.
+The person removed it and resumed from the printer; layer 1 started at 20:19, 12 min after Send.
