@@ -26,7 +26,8 @@ used on a Mac only (2026-12-16); on Windows and Linux the steps below are untrie
 4. Add the model (STL, STEP or 3MF) and slice the plate. Check time, grams and the first layer in the preview.
    Stock is 2 walls and 15 % infill, which suits covers; a part that carries load needs more (section 3).
 5. Check that the filament you sliced for is loaded, and that the plate sits flat against the rear pins.
-6. *Print plate*, choose the printer, map each filament to the feeder slot it is in, send.
+6. *Print plate*, choose the printer, map each filament to the feeder slot it is in, send. Or, without the
+   window: `uv run workshop-print send --map <slots>` (`automation.md`, "Sending from code").
 7. Watch the first layer in the camera. For several minutes after sending, the printer homes, checks the
    plate and heats; it has not started until the first layer goes down (pitfall 8).
 
@@ -120,11 +121,24 @@ number in a doc, a log or an earlier session is history, not the current state.
    uv run workshop-print watch
    ```
 
-   It prints each change of state, stage and alert and ends with exit code 0 when layer 1 prints with no
-   alert, 1 on an alert, a pause or a stop, and 2 if it is still preparing after 20 min. Report "printing"
-   only on 0. On 1 or 2, tell the person the code and what Studio says, and leave the printer alone: clearing
-   an alert, resuming and reprinting are theirs. `workshop-print status` shows the same alerts (`ALERT:`) and
-   the stage (0 = printing) at any time.
+   With `--to-end` it goes on after layer 1, prints progress every 10 % and ends with 0 when the job
+   finishes, 1 if it stops or pauses. Without it, it prints each change of state, stage and alert and ends
+   with exit code 0 when layer 1 prints with no
+   print error, 1 on a print error, a pause or a stop, and 2 if it is still preparing after 20 min. Report
+   "printing" only on 0. On 1 or 2, tell the person the code and what Studio says, and leave the printer
+   alone: clearing an alert, resuming and reprinting are theirs. `workshop-print status` shows print errors
+   (`ALERT:`), HMS entries (`notice:`) and the stage (0 = printing) at any time.
+   An HMS entry alone does not stop the watch: `0500_0100_0003_0007` stood from homing to layer 1 on
+   2026-12-19 while the job ran and the printer's screen showed nothing. The watch names any HMS entry when
+   layer 1 prints; pass it on to the person. A real stop (the plate check of 2026-12-16) also pauses the job
+   or sets a print error.
+   Stages are named as Bambu Studio names them (`bambu.STAGES`, from its `get_stage_string`); Studio does not
+   name 82. With levelling and flow calibration Off (2026-12-19, second send, bed warm) Send to layer 1 took
+   about 6 min: homing, bed foreign-object detection (74), chamber cooling (29), a tool change (4), nozzle
+   wipe (14), vibration compensation (3), a 2 min wait at stage 82, nozzle offset calibration (39, ~50 s; it
+   runs after a tool change and sets the picked tool's offsets, so `send` leaves it on auto), calibration
+   lines (51). None of these is ours to skip. `send` notes a coming tool swap and, when the mounted tool holds
+   the same material, the `--map` that avoids it; `preview` shows the start as `send` runs it. With levelling and flow calibration On it was 7 min 17 s.
    **Backup by computer use**, when the command cannot reach the printer or its codes need words: Bambu
    Studio's *Device* tab. A red banner or pop-up names the problem; *Assistant (HMS)* lists the alerts; the
    *Printing Progress* panel shows the stage; the camera shows the plate. The printer's own screen says the

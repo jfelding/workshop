@@ -9,8 +9,27 @@ Versions of the `workshop` library (`src/workshop`). Knowledge files and project
   `ws-check-pictures` runs it on every project, so `check.sh` and CI fail on such a photo. `tools/images.sh`
   now covers each project's `images/` too and strips every photo after converting. Nine photos had been pushed
   with their location (2026-12-19); history was rewritten to remove it.
-- `workshop-print send` and `start` no longer cite a rule: they say sending from code is not built yet,
-  because the P3C refuses our FTPS upload (`553`); Bambu Studio reaches it by another route.
+- `workshop-print watch --to-end` follows the job past layer 1 to its finish (exit 0) or a stop (1), printing
+  progress every 10 %. `send` notes when the job's first tool is not on the carriage (a swap plus nozzle offset
+  calibration, about 1 min) and names the `--map` that avoids it when the mounted tool holds the same material.
+  `preview` shows the start routine as `send` runs it (about 5 min, levelling and flow calibration Off) beside
+  the slicer's figure, which assumes both.
+- `workshop-print watch` and `status` name the start-routine stage as Bambu Studio does ("13 homing toolhead",
+  "39 nozzle offset calibration"; `bambu.STAGES` from Studio's `get_stage_string`); a stage Studio does not name
+  stays a number. `send` no longer warns about colour on a one-filament job: slicing keeps the preset's
+  placeholder colour, so the warning fired on every job. Second real send: levelling and flow calibration Off
+  held, layer 1 after about 6 min.
+- `workshop-print send` sends Studio's three-way switches `auto_bed_leveling`, `extrude_cali_flag` (0 off,
+  1 on) and `nozzle_offset_cali` (2 auto). With only the booleans the P3C levelled the bed and calibrated flow
+  on the first real send (2026-12-19). `workshop-print watch` no longer stops on an HMS entry alone, only on a
+  print error, a pause or a stop; it names HMS entries when layer 1 prints, and `status` labels them `notice:`.
+  The first real send worked: upload and start in 6 s, layer 1 after 7 min 17 s.
+- `workshop-print send` uploads a sliced job to the P3C's internal storage over the port-6000 tunnel
+  (`printing/tunnel.py`, the route Bambu Studio uses on card-less printers, since FTPS answers `553`) and starts
+  it with an MQTT `project_file` command (`printing/send.py`). It refuses unless the printer is idle, maps
+  filaments to feeder slots by type and colour or by `--map 4,0`, refuses an empty slot or another material,
+  and leaves levelling and flow calibration off unless asked. `--no-start` uploads only. `start` is gone.
+  Unit-tested offline against the community's protocol description; first tried on the P3C 2026-12-19.
 - `workshop-print preview` counts P3C tool changes from the G-code (`T<n>` lines that switch tool) and the
   prime tower's grams; `result.json`'s `filament_change_times` reads 0 on a tool changer. Checked against two
   real multi-tool slices (219 and 166 changes, 12.7 and 10.4 g of tower). Pre-heat and pre-cool ramps of

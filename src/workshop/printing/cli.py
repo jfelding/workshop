@@ -4,10 +4,10 @@
     workshop-print preview [JOB]        time, grams, layers and heater targets of a sliced job
     workshop-print status               busy or idle, progress, temperatures
     workshop-print materials            what filament is loaded in each feeder slot
-    workshop-print watch                after Send: wait until layer 1 prints, or stop on the printer's alert
+    workshop-print watch [--to-end]     after Send: wait until layer 1 prints (or the job ends), or stop on an alert
     workshop-print open [JOB]           the sliced job as a project in Bambu Studio, ready for "Print plate"
-    workshop-print send --no-start      not built yet: send from Bambu Studio's window
-    workshop-print start                not built yet: same
+    workshop-print send [JOB] [--map 4,0] [--plate N] [--no-start]
+                                        upload a sliced job over port 6000 and start it (printer must be idle)
 """
 import argparse
 import datetime
@@ -17,11 +17,8 @@ import sys
 import time
 from pathlib import Path
 
-from workshop.printing import bambu
-
-REFUSED = ("is not built yet: the printer refuses our FTPS upload "
-           "(equipment/bambulab-p3c/automation.md). Send it from Bambu Studio's window: run "
-           "'workshop-print open' and use Print plate (equipment/bambulab-p3c/printing.md).")
+from workshop.printing import bambu, send
+from workshop.printing.tunnel import TunnelError
 
 
 def _hm(seconds):
@@ -54,7 +51,10 @@ def _preview(job):
         print(f"  {_strength(job)}")
     for p in bambu.summary(job):
         print(f"  plate {p['plate']}: {', '.join(p['objects'])}")
-        print(f"    print {_hm(p['print_s'])}, with start routine {_hm(p['total_s'])}")
+        print(f"    print {_hm(p['print_s'])}; slicer's start routine {_hm(p['total_s'] - p['print_s'])}, which "
+              f"assumes levelling and flow calibration")
+        print(f"    as 'send' runs it (both Off): start about {_hm(bambu.SEND_START_S)}, +{_hm(bambu.TOOL_SWAP_S)} if "
+              f"the job's first tool is not on the carriage; about {_hm(p['print_s'] + bambu.SEND_START_S)} in all")
         tower = "" if not p["tool_changes"] else f", prime tower {p['tower_g']} g of that"
         print(f"    filament {' + '.join(f'{g} g' for g in p['grams'])}, {p['tool_changes']} tool changes{tower}")
         print(f"    {p['layers']} layers, top at {p['max_z']} mm")
@@ -63,15 +63,19 @@ def _preview(job):
             print(f"    WARNING: {p['warning']}")
 
 
-def watch(minutes=20.0, every=15.0, fetch=None, sleep=time.sleep, clock=time.monotonic, grace=120.0):
+def watch(minutes=20.0, every=15.0, fetch=None, sleep=time.sleep, clock=time.monotonic, grace=120.0, to_end=False):
     """Follow a just-sent job through the start routine. 0: layer 1 is printing; 1: an alert or stop; 2: timed out.
 
+    to_end: after layer 1 keep following until the job finishes (0), stops or pauses (1), or runs 15 min past
+    the printer's own estimate without a report of progress (2). Progress is printed every 10 %.
     A report that does not arrive (a TLS handshake timeout, 2026-12-17) is retried, not taken as a fault. For
     `grace` seconds after the start an idle or finished state is the previous job's, not the new one ending.
     """
     fetch = fetch or bambu.fetch_report
     start = clock()
-    end, last = start + minutes * 60, None
+    end, last, printing = start + minutes * 60, None, False
+    stopped = ("STOPPED: the printer reports a problem or the job is not running. Look at Bambu Studio's "
+               "Device tab or the printer's screen, and tell the person; do not resume or reprint yourself")
     while True:
         try:
             report = fetch()
@@ -83,23 +87,43 @@ def watch(minutes=20.0, every=15.0, fetch=None, sleep=time.sleep, clock=time.mon
             sleep(every)
             continue
         st = bambu.status(report)
-        line = (f"{st['state']}, stage {st['stage']}, layer {st['layer'][0]}/{st['layer'][1]}, "
-                f"{st['remaining_min']} min left" + "".join(f"; {a}" for a in st["alerts"]))
+        alerts = "".join(f"; {a}" for a in st["alerts"])
+        if printing:
+            line = f"{st['state']}, {(st['percent'] or 0) // 10 * 10} %{alerts}"
+        else:
+            line = (f"{st['state']}, stage {bambu.stage_name(st['stage'])}, layer {st['layer'][0]}/{st['layer'][1]}, "
+                    f"{st['remaining_min']} min left" + alerts)
         if line != last:
-            print(f"{datetime.datetime.now():%H:%M:%S} {line}", flush=True)
+            extra = f", layer {st['layer'][0]}/{st['layer'][1]}, {st['remaining_min']} min left" if printing else ""
+            print(f"{datetime.datetime.now():%H:%M:%S} {line}{extra}", flush=True)
             last = line
-        verdict = bambu.start_verdict(report)
-        if verdict == "fault" and st["state"] in ("IDLE", "FINISH") and not st["alerts"] and clock() - start < grace:
-            verdict = None
-        if verdict == "printing":
-            print("layer 1 is printing with no alert")
-            return 0
-        if verdict == "fault":
-            print("STOPPED: the printer reports a problem or the job is not running. Look at Bambu Studio's "
-                  "Device tab or the printer's screen, and tell the person; do not resume or reprint yourself")
-            return 1
+        if printing:
+            if st["state"] == "FINISH":
+                print("finished: the part is ready to come off the plate")
+                return 0
+            if int(report.get("print_error") or 0) or st["state"] in ("PAUSE", "FAILED", "IDLE"):
+                print(stopped)
+                return 1
+            end = max(end, clock() + ((st["remaining_min"] or 0) + 15) * 60)
+        else:
+            verdict = bambu.start_verdict(report)
+            if verdict == "fault" and st["state"] in ("IDLE", "FINISH") and not st["alerts"] and clock() - start < grace:
+                verdict = None
+            if verdict == "printing":
+                hms = [a for a in st["alerts"] if a.startswith("HMS")]
+                print("layer 1 is printing" + (f"; the printer also lists {', '.join(hms)}: tell the person, it did "
+                                               "not stop the job" if hms else " with no alert"), flush=True)
+                if not to_end:
+                    return 0
+                printing, last = True, None
+                end = clock() + ((st["remaining_min"] or 0) + 15) * 60
+                continue
+            if verdict == "fault":
+                print(stopped)
+                return 1
         if clock() >= end:
-            print(f"still not at layer 1 after {minutes:g} min: look at Bambu Studio's Device tab")
+            print("still not finished 15 min past the printer's estimate: look at Bambu Studio's Device tab"
+                  if printing else f"still not at layer 1 after {minutes:g} min: look at Bambu Studio's Device tab")
             return 2
         sleep(every)
 
@@ -117,9 +141,15 @@ def main(argv=None):
     for name in ("status", "materials"):
         sub.add_parser(name).add_argument("--json", action="store_true")
     w = sub.add_parser("watch")
-    w.add_argument("--minutes", type=float, default=20.0, help="give up after this long (default 20)")
-    sub.add_parser("send").add_argument("--no-start", action="store_true")
-    sub.add_parser("start")
+    w.add_argument("--minutes", type=float, default=20.0, help="give up on reaching layer 1 after this long (default 20)")
+    w.add_argument("--to-end", action="store_true", help="after layer 1, follow the job until it finishes or stops")
+    sd = sub.add_parser("send", help="upload a sliced job and start it")
+    sd.add_argument("job", nargs="?", help="job directory or sliced .3mf (default: the latest job under scratch/)")
+    sd.add_argument("--plate", type=int, default=1)
+    sd.add_argument("--map", help="feeder slot per filament, in filament order, e.g. 4,0 (default: by type and colour)")
+    sd.add_argument("--no-start", action="store_true", help="upload only")
+    sd.add_argument("--level", action="store_true", help="auto bed levelling (default Off, as the owner keeps it; sent as Studio's three-way Off/On)")
+    sd.add_argument("--flow-cali", action="store_true", help="flow dynamics calibration (default Off; sent as Studio's three-way Off/On)")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "slice":
@@ -139,7 +169,6 @@ def main(argv=None):
             if not project.exists():
                 raise bambu.PrinterError(f"no job.3mf in {job}")
             _preview(job)
-            # Nothing here sends: sending is Bambu Studio's Print plate.
             if _studio_running():
                 # Launching again starts a second copy, and File -> Import would drop the job's settings.
                 print("Bambu Studio is already running. In its window use File → Open Project (not Import):")
@@ -150,7 +179,7 @@ def main(argv=None):
             print(f"before Print plate, check the Strength tab shows {_strength(job) or 'the walls and infill the part needs'}")
             print("nothing was sent to the printer")
         elif a.cmd == "watch":
-            return watch(a.minutes)
+            return watch(a.minutes, to_end=a.to_end)
         elif a.cmd in ("status", "materials"):
             report = bambu.fetch_report()
             data = bambu.status(report) if a.cmd == "status" else {
@@ -165,9 +194,9 @@ def main(argv=None):
                 print(f"local commands: {'locked (Developer mode off)' if data['commands_locked'] else 'open'}; "
                       f"local video: {'on' if data['local_video'] else 'off'}")
                 if not bambu.is_idle(report) and data["stage"] not in (None, 0):
-                    print(f"stage {data['stage']}: not printing yet (start routine) or paused")
+                    print(f"stage {bambu.stage_name(data['stage'])}: not printing yet (start routine) or paused")
                 for alert in data["alerts"]:
-                    print(f"ALERT: {alert}")
+                    print(f"{'notice' if alert.startswith('HMS') else 'ALERT'}: {alert}")
             else:
                 for t in data["tools"]:
                     print(f"tool {t['slot']}: {t['nozzle_mm']} mm {t['hotend']}, holds {t['preset'] or 'nothing'} "
@@ -176,9 +205,9 @@ def main(argv=None):
                     what = (f"{m['type']} {m['name'] or ''} #{m['colour']}, {m['remaining_percent']} % left"
                             if m["type"] else "empty")
                     print(f"feeder {m['feeder']} slot {m['slot']}: {what}")
-        else:
-            raise bambu.PrinterError(f"'{a.cmd}' {REFUSED}")
-    except bambu.PrinterError as exc:
+        elif a.cmd == "send":
+            send.send(a.job or _latest_job(), a.plate, a.map, not a.no_start, a.level, a.flow_cali)
+    except (bambu.PrinterError, TunnelError) as exc:
         print(f"workshop-print: {exc}", file=sys.stderr)
         return 1
     return 0
