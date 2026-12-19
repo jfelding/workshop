@@ -121,7 +121,9 @@ number in a doc, a log or an earlier session is history, not the current state.
    uv run workshop-print watch
    ```
 
-   It prints each change of state, stage and alert and ends with exit code 0 when layer 1 prints with no
+   With `--to-end` it goes on after layer 1, prints progress every 10 % and ends with 0 when the job
+   finishes, 1 if it stops or pauses. Without it, it prints each change of state, stage and alert and ends
+   with exit code 0 when layer 1 prints with no
    print error, 1 on a print error, a pause or a stop, and 2 if it is still preparing after 20 min. Report
    "printing" only on 0. On 1 or 2, tell the person the code and what Studio says, and leave the printer
    alone: clearing an alert, resuming and reprinting are theirs. `workshop-print status` shows print errors
@@ -135,7 +137,8 @@ number in a doc, a log or an earlier session is history, not the current state.
    about 6 min: homing, bed foreign-object detection (74), chamber cooling (29), a tool change (4), nozzle
    wipe (14), vibration compensation (3), a 2 min wait at stage 82, nozzle offset calibration (39, ~50 s; it
    runs after a tool change and sets the picked tool's offsets, so `send` leaves it on auto), calibration
-   lines (51). None of these is ours to skip. With levelling and flow calibration On it was 7 min 17 s.
+   lines (51). None of these is ours to skip. `send` notes a coming tool swap and, when the mounted tool holds
+   the same material, the `--map` that avoids it; `preview` shows the start as `send` runs it. With levelling and flow calibration On it was 7 min 17 s.
    **Backup by computer use**, when the command cannot reach the printer or its codes need words: Bambu
    Studio's *Device* tab. A red banner or pop-up names the problem; *Assistant (HMS)* lists the alerts; the
    *Printing Progress* panel shows the stage; the camera shows the plate. The printer's own screen says the
