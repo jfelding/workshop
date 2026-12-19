@@ -65,6 +65,11 @@ Units are metric and prices are in DKK. Be direct and decisive. Do not hedge eve
 - Look at the pictures you made before you report a part as done.
 - Look at photos of the real hardware before reasoning about physical fit. Ask for a photo when it would settle
   a question faster. Use JPEG only (`tools/images.sh`).
+- **No location in photos.** A phone writes where a photo was taken (GPS) into its EXIF, and this repo is public.
+  Before committing a photo, run `tools/images.sh` (or `ws-photo-metadata --strip <file>`); it strips EXIF and
+  XMP without touching the pixels. `ws-check-pictures` fails on a photo that still has them. Never commit the
+  phone original (`.jxl`, `.heic`). A photo pushed with its location stays in git history: tell the person, and
+  rewrite the history rather than only committing a clean copy.
 
 ## Other people's models
 

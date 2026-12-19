@@ -6,13 +6,16 @@ Per project, after its parts are built:
 - every ``exports/<part>.stl`` has ``exports/<part>.png`` beside it (``workshop.cad.export`` writes
   it; ``ws-preview`` makes one for an STL written some other way);
 - ``README.md`` shows every one of those pictures, and at least one picture exists;
-- with ``--committed`` (CI), every picture the README shows is tracked by git.
+- with ``--committed`` (CI), every picture the README shows is tracked by git;
+- no photo carries EXIF or XMP, which can hold where it was taken (``workshop.tools.photo_metadata``).
 Exits 1 and lists what is missing.
 """
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+from workshop.tools import photo_metadata
 
 IMAGE = re.compile(r'!\[[^\]]*\]\(([^)\s]+)|<img[^>]*\bsrc="([^"]+)"')
 
@@ -44,6 +47,7 @@ def problems(project, committed=False):
         for s in existing:
             if Path(s).as_posix() not in tracked:
                 out.append(f'{project}: {s} is not committed (git add it)')
+    out += photo_metadata.problems(project)
     return out
 
 
