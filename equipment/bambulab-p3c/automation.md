@@ -55,8 +55,37 @@ on the carriage is the one whose `snow` equals `device.extruder.info[0].snow`; `
 being fed. Empty slots report a blank `tray_type`.
 
 Next, with the printer idle and a person present: the same read with a slot physically emptied. Upload and
-start from code: find the upload route Studio uses (FTPS refuses), then publish the start command with the
+start from code: the port-6000 upload below, then publish the start command with the
 filament map read from the report (see the table above).
+
+## Sending from code: the port-6000 route (researched 2026-12-19, not tried)
+
+Printers without a card slot keep jobs in internal memory (eMMC). Bambu Studio writes there through a TLS
+tunnel on port 6000, not FTPS. On the H2D, FTPS answers `553` with no USB stick, exactly as on our P3C. The
+route below is reverse-engineered by the community, mostly on a P2S, with reports from H2C and X2D. Nothing here
+is checked on a P3C yet.
+
+- **Connection:** TCP 6000, TLS straight away; the certificate is issued for the serial number. Every frame has a
+  16-byte header in little-endian: payload length (u32), magic (u32), sequence (u32), 0 (u32). The payload is
+  written separately. Magic `0x0101013f` = login, `0x0102013f` = commands from the client.
+- **Login:** 16 bytes, `bblp` then the access code, each NUL-padded to 8. Then a setup JSON
+  (`mtype` 12291 wrapping `mtype` 12289, `peer_t` 3). Commands are `{"mtype":12289,"cmdtype":N,"sequence":N,"req":{...}}`;
+  `cmdtype` 7 asks what storage the printer has (`upload_storage`, e.g. `["emmc"]`).
+- **Upload (`cmdtype` 5):** first `{"type":"model","storage":"emmc","path":"<name>","total":<bytes>}`. The reply
+  gives the chunk size in KiB (255). Then every chunk back-to-back, with no waiting for replies in between:
+  the JSON (`frag_id`, `offset`, `size`), `\n\n`, then the raw bytes. The last chunk carries `file_md5`. One
+  final reply with `result` 0 ends it. Waiting between chunks gives `-9203`. The file lands in
+  `/userdata/model/history/`, a ring of 8 that silently drops the oldest.
+- **Start:** MQTT `device/<serial>/request`, `command` `project_file`, `param` `Metadata/plate_1.gcode`,
+  `url` `brtc://emmc/<name>.gcode.3mf`, `md5` `from_sd_card` (Studio's literal), a fresh `sequence_id` string,
+  `bed_type` `textured_plate`, `use_ams` true. Map each filament with `ams_mapping` and, in LAN mode,
+  `ams_mapping2` `[{"ams_id":33,"slot_id":4}, ...]`. With Developer mode on, a plain `url` is accepted.
+  Leave levelling and flow calibration as the owner keeps them (off).
+
+Sources: [open-bamboo-networking research notes](https://github.com/ClusterM/open-bamboo-networking) (AGPL-3.0:
+write our own code from the description, copy none), [bambuddy issue 2762](https://github.com/maziggy/bambuddy/issues/2762)
+(completed prints on P2S and H2C with no storage, Oct 2026). The plan: a `send` that uploads one small job and
+starts it, tried with the printer idle.
 
 ## Reaching the printer from another network
 
