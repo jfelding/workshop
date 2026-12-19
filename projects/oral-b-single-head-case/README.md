@@ -2,8 +2,12 @@
 
 ![The snug case, open as it prints](exports/preview.png)
 
-Owner: Jacob Ungar Felding. Started 2026-11-27. The first case (`single_case_widetol`) is printed: it fits and snaps
-well but is too big to travel with. The snug case (`snug_case_widetol`, 2026-12-19) is designed, not printed.
+Owner: Jacob Ungar Felding. Started 2026-11-27. Done: the snug case (`snug_case_widetol`) is printed and works
+(2026-12-19). The first case (`single_case_widetol`) fits and snaps well too, but is too big to travel with.
+
+| Printed, open | Shut |
+|---|---|
+| <img src="images/snug-open.jpg" width="320"> | <img src="images/snug-closed.jpg" width="320"> |
 
 A travel case for one Oral-B brush head (Vitality, Pro, Smart and the like; not iO or Pulsonic). It is a remix of
 DrJones's print-in-place case, which comes in 2, 4 and 6-head sizes: I only travel with one head, so this is the
@@ -25,7 +29,8 @@ It is 20 mm shorter (two hinge-knuckle pitches taken out between the latch and t
 alternate) and its bristle step is 5 mm narrower. No head was to hand, so the head's size is estimated from a photo
 of one lying in the first case, scaled by the case itself: about 72 mm long (resellers list 72–73), bristle tips
 7.6 mm short of the old outer wall. That leaves about 2 mm past the head's end and 2.3 mm past the bristle tips.
-If those estimates are off, it is a reprint; measure a head and replace them (`inventory/to-measure.md`).
+Printed in PETG on the Bambu Lab P3C, it holds the head and shuts cleanly, so the estimates were good enough.
+They are still estimates: a measured head would tighten them (`inventory/to-measure.md`).
 
 ## Parts
 
@@ -43,13 +48,14 @@ The source is a mesh, so there are no STEP files.
 ## Printing
 
 Print `snug_case_widetol` open, flat as it comes, no supports, no brim: 0.4 mm nozzle, 0.2 mm layers, PLA or
-PETG. Snap the hinge free gently, one end at a time.
+PETG. Snap the hinge free gently, one end at a time. On the P3C with Bambu's stock PETG Basic and 0.20 mm Standard
+profiles it takes about 37 minutes and 14 g.
 
 Why the wide one: its tightest hinge gap is about 0.22 mm, the normal file's about 0.16 mm, under one 0.2 mm layer.
 DrJones's Printables comments (read 2026-11-27): the normal file works on Prusa MK3S/Mini, but fused for several
 people on Enders and with a 0.6 nozzle, which is why the widetol files exist. Widetol prints are reported fine on
 Bambu P1S/P1P; one Ender 3 still had a quarter of the knuckles stuck. If yours fuses anyway, print the hinge tests.
-The widetol case printed in PETG on the Neptune 3 Pro snapped free fine (2026-12).
+Widetol cases in PETG snapped free fine on both the Neptune 3 Pro (the first case) and the P3C (the snug one).
 
 ## Build
 

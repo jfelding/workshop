@@ -1,6 +1,7 @@
 # To measure
 
-The snug case is built on photo estimates (cad/measurements.py, `*_EST`). Measure a head and replace them.
+The snug case is built on photo estimates (cad/measurements.py, `*_EST`). The printed case works with them
+(2026-12-19), so this is only to tighten it: measure a head and replace them.
 
 | Name | What | How | Replaces |
 |---|---|---|---|

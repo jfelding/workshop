@@ -55,3 +55,10 @@ bristle step at |y| 20-25. Result 80 × 59 × 16 mm open (was 100 × 69 × 16), 
 2.53 mm³ knuckle overlap; about 2 mm left past the head's end and 2.3 mm past the bristle tips. A non-square
 outline (rounded to the head) would need the case rebuilt in CAD rather than cut from DrJones's mesh, and the hinge
 and latch redesigned with it: not worth it before this one shows the head's real size.
+
+## 2026-12-19 The snug case, printed on the P3C: perfectly good
+
+Sliced in Bambu Studio for the P3C: stock `Bambu PETG Basic @BBL P3C` and `0.20mm Standard @BBL P3C`, Textured
+PEI, no supports; 37 min, 14.2 g by the slicer. The owner's verdict: "perfectly good", ready to publish. Photos
+open on the plate and shut: `images/snug-open.jpg`, `images/snug-closed.jpg`. So the photo estimates of the head
+held; they stay estimates until a head is measured.
