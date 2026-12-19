@@ -8,6 +8,8 @@
     workshop-print open [JOB]           the sliced job as a project in Bambu Studio, ready for "Print plate"
     workshop-print send [JOB] [--map 4,0] [--plate N] [--no-start]
                                         upload a sliced job over port 6000 and start it (printer must be idle)
+    workshop-print pause | resume       hold the running job, or carry on with a paused one (only when a person asks)
+    workshop-print stop --yes           cancel the job for good (only when a person asks)
 """
 import argparse
 import datetime
@@ -17,7 +19,7 @@ import sys
 import time
 from pathlib import Path
 
-from workshop.printing import bambu, send
+from workshop.printing import bambu, control, overhang, send
 from workshop.printing.tunnel import TunnelError
 
 
@@ -61,6 +63,42 @@ def _preview(job):
         print(f"    nozzle targets {p['nozzle_targets']} °C, bed targets {p['bed_targets']} °C")
         if p["warning"]:
             print(f"    WARNING: {p['warning']}")
+        _overhang(Path(job) / f"plate_{p['plate']}.gcode")
+
+
+def _overhang(gcode):
+    """The first layer with a big area over air, and when it prints."""
+    o = overhang.first_big(gcode)
+    first, largest, limit = o["first"], o["largest"], overhang.THRESHOLD_MM2
+    if not largest:
+        print("    overhang: nothing printed over air (no overhang wall or bridge in the G-code)")
+        return
+    if not first:
+        print(f"    overhang: no layer reaches {limit:g} mm² over air; most is {largest['mm2']:.0f} mm² at layer "
+              f"{largest['layer']}")
+        return
+    def mins(m):                                   # the slicer's M73 estimate counts whole minutes
+        return f"{m // 60} h {m % 60:02d} min" if m >= 60 else f"{m} min"
+    when = "" if o["minutes_in"] is None else (
+        f", about {mins(o['minutes_in'])} into the print (about {mins(o['minutes_in'] + bambu.SEND_START_S // 60)} "
+        "after Send)")
+    print(f"    OVERHANG: layer {first['layer']} at Z {first['z']:g} mm is the first with {first['mm2']:.0f} mm² over "
+          f"air{when}; most is {largest['mm2']:.0f} mm² at layer {largest['layer']}")
+    print(f"      (overhang wall and bridge lines, length × width; {limit:g} mm² is about a 10 × 10 mm patch with "
+          "nothing under it: worth a look in the camera then)")
+
+
+def _halted(st):
+    """What to say when the job pauses or stops: where it was, the stage, and every alert the report carries."""
+    layer, total = st["layer"]
+    where = f"at layer {layer}/{total}" if (layer or 0) >= 1 else "before layer 1 (in the start routine)"
+    alerts = ", ".join(st["alerts"]) or "the report names no print error or HMS entry"
+    if st["state"] == "PAUSE":
+        return (f"PAUSED {where}, stage {bambu.stage_name(st['stage'])}: {alerts}. The job is held, not cancelled. "
+                "Tell the person; resuming is theirs ('workshop-print resume' only if they ask). After a resume, "
+                "'workshop-print watch --to-end' picks the job up at its current layer")
+    return (f"STOPPED {where} ({st['state']}): {alerts}. Look at Bambu Studio's Device tab or the printer's "
+            "screen, and tell the person; do not resume or reprint yourself")
 
 
 def watch(minutes=20.0, every=15.0, fetch=None, sleep=time.sleep, clock=time.monotonic, grace=120.0, to_end=False):
@@ -68,14 +106,14 @@ def watch(minutes=20.0, every=15.0, fetch=None, sleep=time.sleep, clock=time.mon
 
     to_end: after layer 1 keep following until the job finishes (0), stops or pauses (1), or runs 15 min past
     the printer's own estimate without a report of progress (2). Progress is printed every 10 %.
+    A job found already past layer 1 (watch started mid-print, or again after a resume) is announced as such, not
+    as "layer 1"; a pause names the layer, the stage and every print error and HMS entry the report carries.
     A report that does not arrive (a TLS handshake timeout, 2026-12-17) is retried, not taken as a fault. For
     `grace` seconds after the start an idle or finished state is the previous job's, not the new one ending.
     """
     fetch = fetch or bambu.fetch_report
     start = clock()
     end, last, printing = start + minutes * 60, None, False
-    stopped = ("STOPPED: the printer reports a problem or the job is not running. Look at Bambu Studio's "
-               "Device tab or the printer's screen, and tell the person; do not resume or reprint yourself")
     while True:
         try:
             report = fetch()
@@ -102,7 +140,7 @@ def watch(minutes=20.0, every=15.0, fetch=None, sleep=time.sleep, clock=time.mon
                 print("finished: the part is ready to come off the plate")
                 return 0
             if int(report.get("print_error") or 0) or st["state"] in ("PAUSE", "FAILED", "IDLE"):
-                print(stopped)
+                print(_halted(st))
                 return 1
             end = max(end, clock() + ((st["remaining_min"] or 0) + 15) * 60)
         else:
@@ -111,7 +149,9 @@ def watch(minutes=20.0, every=15.0, fetch=None, sleep=time.sleep, clock=time.mon
                 verdict = None
             if verdict == "printing":
                 hms = [a for a in st["alerts"] if a.startswith("HMS")]
-                print("layer 1 is printing" + (f"; the printer also lists {', '.join(hms)}: tell the person, it did "
+                layer, total = st["layer"]
+                head = "layer 1 is printing" if (layer or 0) <= 1 else f"printing at layer {layer}/{total}, past layer 1"
+                print(head + (f"; the printer also lists {', '.join(hms)}: tell the person, it did "
                                                "not stop the job" if hms else " with no alert"), flush=True)
                 if not to_end:
                     return 0
@@ -119,7 +159,7 @@ def watch(minutes=20.0, every=15.0, fetch=None, sleep=time.sleep, clock=time.mon
                 end = clock() + ((st["remaining_min"] or 0) + 15) * 60
                 continue
             if verdict == "fault":
-                print(stopped)
+                print(_halted(st))
                 return 1
         if clock() >= end:
             print("still not finished 15 min past the printer's estimate: look at Bambu Studio's Device tab"
@@ -150,6 +190,10 @@ def main(argv=None):
     sd.add_argument("--no-start", action="store_true", help="upload only")
     sd.add_argument("--level", action="store_true", help="auto bed levelling (default Off, as the owner keeps it; sent as Studio's three-way Off/On)")
     sd.add_argument("--flow-cali", action="store_true", help="flow dynamics calibration (default Off; sent as Studio's three-way Off/On)")
+    sub.add_parser("pause", help="pause the running job (only when a person asks)")
+    sub.add_parser("resume", help="resume a paused job (only when a person asks)")
+    sub.add_parser("stop", help="cancel the job for good (only when a person asks)").add_argument(
+        "--yes", action="store_true", help="confirm: the job cannot be resumed after a stop")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "slice":
@@ -205,6 +249,8 @@ def main(argv=None):
                     what = (f"{m['type']} {m['name'] or ''} #{m['colour']}, {m['remaining_percent']} % left"
                             if m["type"] else "empty")
                     print(f"feeder {m['feeder']} slot {m['slot']}: {what}")
+        elif a.cmd in control.FROM:
+            return control.control(a.cmd, confirmed=getattr(a, "yes", False))
         elif a.cmd == "send":
             send.send(a.job or _latest_job(), a.plate, a.map, not a.no_start, a.level, a.flow_cali)
     except (bambu.PrinterError, TunnelError) as exc:

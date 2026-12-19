@@ -21,7 +21,8 @@ printer's own status report, and each page says what is unverified.
   what any untagged spool is. The plate is always Textured PEI, the only one owned
   ([`printing.md`](printing.md), step 4).
 - **Reading is free.** `workshop-print status` and `materials` only ask the printer for a report.
-- **Leave a running print alone.** Do not pause, stop, change speed or send G-code to it.
+- **Leave a running print alone.** Do not pause, stop, change speed or send G-code to it. When a person asks,
+  `workshop-print pause`, `resume` and `stop --yes` do it (built, not yet tried on the P3C; `automation.md`).
 - **Never switch off the printer's own checks** to get a job running: plate detection, hotend detection,
   foreign-object detection, door and thermal protection. Flag anything that would need it.
 - **Slice with the stock presets** until a print shows a reason to change one. A changed preset is a new
@@ -67,6 +68,7 @@ uv run workshop-print materials        # what is loaded
 uv run workshop-print open             # the job, in Bambu Studio's window; sends nothing
 uv run workshop-print send --map 4,0   # or: upload and start from code (printer idle), then:
 uv run workshop-print watch
+uv run workshop-print pause            # only when a person asks; also resume, stop --yes
 ```
 
 `uv run workshop-print open` puts the job in Bambu Studio's window; check the plate preview and press *Print plate*.

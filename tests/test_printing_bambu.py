@@ -175,7 +175,7 @@ def test_watch_stops_on_an_alert_during_the_start_routine(capsys):
                     {"gcode_state": "PAUSE", "layer_num": 0, "print_error": 0x0C008016}])
     assert cli.watch(fetch=lambda: next(reports), sleep=lambda s: None) == 1
     out = capsys.readouterr().out
-    assert "0C00_8016" in out and "STOPPED" in out
+    assert "PAUSED before layer 1" in out and "print error 0C00_8016" in out
 
 
 def test_watch_succeeds_at_layer_one_and_times_out_otherwise(capsys):
@@ -234,6 +234,6 @@ def test_watch_to_end_follows_the_job_to_its_finish_or_its_stop(capsys):
     assert "layer 1 is printing" in out and "50 %" in out and "finished" in out
     reports = iter(run + [{"gcode_state": "PAUSE", "layer_num": 41, "stg_cur": 0, "print_error": 0x0C008016}])
     assert cli.watch(fetch=lambda: next(reports), sleep=lambda s: None, to_end=True) == 1
-    assert "STOPPED" in capsys.readouterr().out
+    assert "PAUSED at layer 41/" in capsys.readouterr().out
     reports = iter(run)                                             # without --to-end it still stops at layer 1
     assert cli.watch(fetch=lambda: next(reports), sleep=lambda s: None) == 0

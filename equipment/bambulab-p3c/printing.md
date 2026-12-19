@@ -73,6 +73,9 @@ Check before anything is sent:
 - every object is listed;
 - nozzle and bed targets match the material (PLA Basic: 220 °C, textured plate 55 °C);
 - no warning line;
+- an `OVERHANG:` line names the first layer with 100 mm² or more printed over air (overhang walls and bridges),
+  its Z height and about how long after layer 1 it comes. Tell the person when that is, so they can look at the
+  camera then; it is not a fault;
 - **walls and infill match the part's job.** If the part carries load (holds something up, is clamped by
   screws, flexes, or sits in a load path), use the walls and infill its project README names under
   *Printing*. Stock is 2 walls and 15 % infill, which is for covers. Walls carry clamping and compression, so
@@ -125,8 +128,13 @@ number in a doc, a log or an earlier session is history, not the current state.
    finishes, 1 if it stops or pauses. Without it, it prints each change of state, stage and alert and ends
    with exit code 0 when layer 1 prints with no
    print error, 1 on a print error, a pause or a stop, and 2 if it is still preparing after 20 min. Report
-   "printing" only on 0. On 1 or 2, tell the person the code and what Studio says, and leave the printer
-   alone: clearing an alert, resuming and reprinting are theirs. `workshop-print status` shows print errors
+   "printing" only on 0. A pause prints `PAUSED at layer N/M, stage ...` with every print error and HMS entry
+   the report carries (stage 16 is a pause by the user); the job is held, not cancelled. Run on a job already
+   past layer 1 (after a resume, or started mid-print), the watch says `printing at layer N/M, past layer 1`
+   instead of announcing layer 1, and with `--to-end` follows it from there. On 1 or 2, tell the person the code and what Studio says, and leave the printer
+   alone: clearing an alert, resuming and reprinting are theirs. `workshop-print pause`, `resume` and
+   `stop --yes` exist for when a person asks for exactly that; an agent never uses them on its own judgement
+   (AGENTS.md: leave running prints alone). `stop` cancels the job for good. `workshop-print status` shows print errors
    (`ALERT:`), HMS entries (`notice:`) and the stage (0 = printing) at any time.
    An HMS entry alone does not stop the watch: `0500_0100_0003_0007` stood from homing to layer 1 on
    2026-12-19 while the job ran and the printer's screen showed nothing. The watch names any HMS entry when
