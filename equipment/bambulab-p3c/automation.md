@@ -129,7 +129,7 @@ objects on one filament slice fine, and so does loading several filaments while 
    --arrange 0 --orient 0 --slice 0 --export-3mf job.3mf --outputdir pass1 plate.3mf`. The job.3mf it writes
    is a complete P3C project. Without `--outputdir` the outputs land somewhere else. If it slices but exits 243 with
    "Unable to open the file job.3mf.tmp", run it from inside the output folder (`cd pass1`, absolute paths to
-   the rest): that is how `workshop-print slice` runs it, and it fixed the XA Norah plate on 2026-12-19.
+   the rest, `--outputdir` included: a relative one there writes the G-code but no job.3mf): that is how `workshop-print slice` runs it, and it fixed the XA Norah plate on 2026-12-19.
 2. **Pass 2.** Edit the filaments into that job.3mf with [`colours.py`](colours.py) (objects, parts, colour
    bands by height, per-object supports, project overrides), then slice the result with no other settings:
    `--slice 0 --export-3mf job.3mf --outputdir pass2 pass2_in.3mf`.
