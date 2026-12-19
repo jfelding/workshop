@@ -5,55 +5,58 @@ Owner: Jacob Felding. Started 2026-12-19.
 ![Three anchors as they sit in the basket](exports/preview.png)
 
 Turns a woven seagrass basket (Ø141 mm at the rim) into a hanging planter with a plastic bag as a waterproof
-liner. Three small PETG plates sit on the inside wall, just below the rim. Each one takes a hanging cord and
-pinches the bag's edge. From outside you see only the cords, which come out through the weave.
+liner. Three small PETG plates sit horizontally on the inside wall, a little below the rim. Each one takes a
+hanging cord and holds the bag on two hooks. From outside you see only the cords, which come in through the
+weave.
 
 | | | |
 |---|---|---|
 | <img src="images/side.jpg" width="200"> | <img src="images/weave-gap-pushed-open.jpg" width="200"> | <img src="images/rim-diameter-calipers.jpg" width="200"> |
-| The basket | Strands pushed apart: the gap the cord goes through | Rim, 141 mm outside |
+| The basket | Strands pushed apart: the gap a cord goes through | Rim, 141 mm outside |
 
 ## How it works
 
-- **Cord.** Hitch the cord round the bar between the two slots, then take the tails out through a gap in the
-  weave. When the basket hangs, the cord pulls the plate flat against the inside wall like a button, and
-  the rows of weave above the gap carry the load up to the rim. The plate is 28 mm wide, so it cannot pull
-  through a gap.
-- **Bag.** A tongue on the plate's inner face makes a V-shaped slot that opens 2 mm at the top and closes to
-  nothing 12 mm down. Fold the bag's edge over the tongue and push it into the V. It wedges wherever the V
-  matches its thickness, so any bag fits without measuring the film.
-- Nothing on the part depends on the wall's thickness, the weave or the cord. The plate's back is curved to
-  the rim's radius, and the flexible basket takes up the difference.
+<img src="exports/side_cut.png" width="320" align="right">
+
+- **Cord.** One cord per anchor comes in through a gap in the weave, passes through one hole, runs across the
+  plate's front and leaves through the other hole and a second gap. Outside, the two legs meet in an inverted
+  Y above the basket. When the basket hangs, the cord pulls the plate flat against the wall, and the weave
+  above the gaps carries the load. With two holes 22 mm apart, the plate cannot turn.
+- **Bag.** Each anchor has two short J-hooks that open upwards. Fold the bag's edge outwards over the hooks
+  and tuck it down between hook and plate. The bag hangs over the rounded tops, so its weight keeps it
+  engaged. The 2 mm pocket narrows to 1 mm at the entrance, so a tucked edge does not ride out. The hooks are
+  2.2 mm thick and do not need to spring: nothing depends on how PETG springs or creeps.
+- **Fit.** Nothing on the part depends on the wall's thickness, the weave or the bag. The back is curved to
+  the rim's radius, and the flexible basket takes up the difference. The cord holes take cord of 2–3 mm.
 
 ## Parts
 
 | Picture | Part | File | How many | Notes |
 |---|---|---|---|---|
-| <img src="exports/anchor.png" width="200"> | Anchor | `exports/anchor.stl` / `.step` | 3 | 28 × 36 × 6.8 mm in use. 3 mm plate, two 12 × 5 mm cord slots with a 4 mm bar between them (cord up to about 3 mm), bag clip at the top |
+| <img src="exports/anchor.png" width="200"> | Anchor | `exports/anchor.stl` / `.step` | 3 | 44 × 14 mm, 3 mm plate, about 7 mm deep with the hooks. Two Ø3.5 cord holes 22 mm apart, two J-hooks with a 2 mm pocket and a 1 mm entrance |
 
 ## Printing
 
 On the **Bambu Lab P3C**, in PETG, with
 [`petg-basic-4wall-20-0.4`](../../equipment/bambulab-p3c/profiles/petg-basic-4wall-20-0.4/) (or the Generic
-PETG profile beside it, to match the spool). The STL is already oriented: it stands on one end, 12 × 36 mm
-on the plate and 27 mm tall. It has no overhang steeper than 45°, so it needs **no supports**. Print three,
-or four to keep a spare. Each is 3.4 cm³, about 4 g.
+PETG profile beside it, to match the spool). The STL is oriented as it hangs: it stands on its bottom edge,
+a curved strip 44 mm long and 3–7 mm wide, 14 mm tall. Every layer is the same shape, so it needs
+**no supports**. The holes have 45° roofs. Print three, or four to keep a spare. Each is 1.9 cm³, under 3 g.
+Use a brim if the slicer's preview shows the strip rocking.
 
 ## Putting it together
 
-1. Fold a cord in half. Push the fold through the **upper** slot from the back (the convex side), down
-   over the front of the bar, and back through the **lower** slot. Pass both tails through the fold and
-   pull tight (a girth hitch). The tails now leave from the back.
-2. Pick three places 120° apart. At each one, push the strands apart about 30 mm below the rim, level with
-   the bar when the plate's top sits a few mm below the rim. Feed both tails out through the gap and pull
-   the plate against the wall, with the clip at the top facing into the basket.
-3. Line the basket with the bag. Fold its edge over each tongue and press it down into the V. Trim the
-   excess bag above the rim, or tuck it in.
-4. Tie the cords together above the basket, or to a ring, and level the basket before you put the plant in.
-   Water sparingly: a bag liner has no drain.
+1. Pick three places 120° apart. At each one, hold an anchor against the inside wall, hooks facing into the
+   basket and its top edge 5–10 mm below the rim. Push the strands apart level with each hole.
+2. Take a cord in from outside through one gap, through the plate from the back, across the front, back out
+   through the other hole and the other gap. Even the two legs up; they meet in a Y above the basket.
+3. Tie the three cords together above the basket, or to a ring, and level it.
+4. Line the basket with the bag. Fold its edge outwards over the hooks and tuck it down behind them.
+   Put the plant in. Water sparingly: a bag liner has no drain.
 
-If the cords pull through the weave too easily, a zip tie round a vertical stake beside each anchor, on the
-inside, adds a second hold that does not show.
+If you want the cord fixed instead of sliding through, use two cord ends per anchor with a stopper knot on the
+inside of each hole. A zip tie round a vertical stake, on the inside, adds a hold that does not show if the
+cords ever pull through the weave.
 
 ## What I would change
 
