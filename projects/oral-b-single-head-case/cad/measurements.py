@@ -34,3 +34,20 @@ OVERLAP = 0.5                   # pieces joined in a plain floor-and-wall sectio
                                 # meets coplanar faces
 HINGE_TEST_LENGTH = 20.0        # end wall and three whole knuckles (cradle 5-10, stand 10-15, cradle 15-20 mm);
                                 # 20.0 falls in the 0.18 mm gap between two knuckles. DrJones suggests this test.
+
+# --- snug v2 (2026-12-19) -------------------------------------------------------------------
+# The widetol single case, printed on the Neptune, fits and snaps well but is too big. v2 cuts it down further. No
+# head was to hand: the owner asked for estimates from a photo of a head lying in the printed case (2026-12-06), scaled
+# by the case itself (its 15 mm step between the narrow and the full outer wall, its 100 mm length). Replace them with
+# caliper numbers when a head is measured (inventory/to-measure.md); a reprint is the accepted cost if they are off.
+HEAD_LENGTH_EST = 72.0          # photo, +-2; agrees with resellers' 72-73 mm. Bottom of the tube to the bristle disc
+HEAD_TOP_X_EST = 4.0            # photo: the disc's far edge sits about 2 mm from the end wall's inner face (x = 2)
+BRISTLE_TIP_Y_EST = -25.2       # photo, +-2: the bristle tips stop 7.6 mm short of the full outer wall (-32.75)
+
+SHORTEN_X = (64.2, 84.2)        # strip taken out of the length (choice). 20 mm, two knuckle pitches, so the hinge's
+                                # knuckles keep alternating. Both cut lines lie on plain floor, between the latch
+                                # (x 39.6-60.4) and the vent slots (82-84, 87-89, 92-94), and in the same knuckle phase
+                                # (read from the mesh, 2026-12-19)
+STEP_CUT_Y = (20.0, 25.0)       # |y| strip taken out of the bristle step of each half (choice): the outer wall moves
+                                # 5 mm in, to 27.75, leaving 2.5 mm past the estimated bristle tips. Cradle: plain
+                                # floor; stand: through the middle of its vent slots, so they stay open-ended

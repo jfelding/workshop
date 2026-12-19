@@ -28,5 +28,37 @@
     ],
     "fits_bed": true,
     "watertight": true
+  },
+  "snug_case": {
+    "closed_overlap_mm3": 2.53,
+    "extents_mm": [
+      80.0,
+      59.0,
+      16.0
+    ],
+    "closed_outer_y_mm": [
+      -29.5,
+      29.5
+    ],
+    "fits_bed": true,
+    "watertight": true,
+    "length_room_past_head_mm": 2.0,
+    "bristle_room_mm": 2.3
+  },
+  "snug_case_widetol": {
+    "closed_overlap_mm3": 2.53,
+    "extents_mm": [
+      80.0,
+      59.0,
+      16.0
+    ],
+    "closed_outer_y_mm": [
+      -29.5,
+      29.5
+    ],
+    "fits_bed": true,
+    "watertight": true,
+    "length_room_past_head_mm": 2.0,
+    "bristle_room_mm": 2.3
   }
 }

@@ -110,7 +110,24 @@ def narrow(half, cut, toward_hinge):
     return out
 
 
-def build(src):
+def shorten(half, cut):
+    """Remove the slab cut = (x0, x1) from a half and slide the far piece back to close the gap."""
+    x0, x1 = cut
+    ov = dim("OVERLAP")
+    near = cut_x(half, -1e3, x0 + ov)
+    far = cut_x(half, x1, 1e3)
+    far.apply_translation((-(x1 - x0), 0, 0))
+    out = trimesh.boolean.union([near, far], engine="manifold")
+    assert out.is_watertight and len(out.split()) == 1, "the shortened half is not one closed solid"
+    return out
+
+
+def cut_x(mesh, x0, x1):
+    return cut(mesh, region(x=(x0, x1)))
+
+
+def build(src, snug=False):
+    """The single case. snug: v2, with the bristle step 5 mm narrower and the case 20 mm shorter (measurements.py)."""
     cradle, stand = sorted(load(src), key=lambda b: b.bounds[0][1])
     cradle = cradle.difference(above_floor(dim("CRADLE_B_BOX")), engine="manifold")
     stand = stand.difference(above_floor(dim("PEG_BOX")), engine="manifold")
@@ -121,7 +138,16 @@ def build(src):
     assert dim("STEP_WALL_X") - 2.0 >= dim("CRADLE_A_X")[1] - 0.5, "the step wall would cut into the clip"
     narrow_c = narrow(cradle, (c0, c0 + w), +1)
     narrow_s = narrow(stand, dim("STAND_CUT_Y"), -1)
-    return stepped(cradle, narrow_c, -1), stepped(stand, narrow_s, +1)
+    if snug:
+        y0, y1 = dim("STEP_CUT_Y")
+        assert y0 > wall - w + dim("OVERLAP"), "the step cut would reach the narrow lane"
+        cradle, stand = narrow(cradle, (-y1, -y0), +1), narrow(stand, (y0, y1), -1)
+    halves = stepped(cradle, narrow_c, -1), stepped(stand, narrow_s, +1)
+    if snug:
+        x0, x1 = dim("SHORTEN_X")
+        assert (x1 - x0) % 10 == 0, "the hinge knuckles repeat every 10 mm"
+        halves = tuple(shorten(h, (x0, x1)) for h in halves)
+    return halves
 
 
 def hinge_test(cradle, stand):
@@ -147,7 +173,8 @@ def main():
         halves = build(src)
         write(name, halves)
         write(name.replace("single_case", "hinge_test"), hinge_test(*halves))
-    preview(OUT / "single_case.stl", OUT / "preview.png", px=700)
+        write(name.replace("single_case", "snug_case"), build(src, snug=True))
+    preview(OUT / "snug_case_widetol.stl", OUT / "preview.png", px=700)
 
 
 if __name__ == "__main__":

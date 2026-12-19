@@ -1,5 +1,9 @@
 # To measure
 
-| Name | What | How | Blocks |
+The snug case is built on photo estimates (cad/measurements.py, `*_EST`). Measure a head and replace them.
+
+| Name | What | How | Replaces |
 |---|---|---|---|
-| print-in-place hinge clearance (Neptune 3 Pro, PLA) | whether DrJones's normal or wide hinge gap frees up on this printer | print `hinge_test.stl` and `hinge_test_widetol.stl`, snap open, note which turns freely | choosing which case to print; a `workshop.fits` entry for PIP hinges |
+| HEAD_LENGTH | bottom of the tube to the far edge of the bristle disc | calipers along the head | HEAD_LENGTH_EST (72) |
+| HEAD_BRISTLE_REACH | back of the neck to the bristle tips, the head lying with the bristles sideways | calipers across the head's widest point | BRISTLE_TIP_Y_EST |
+| HEAD_TUBE_D | the tube's widest diameter (the collar near the bottom, if wider) | calipers | nothing yet: the lane already holds it |
