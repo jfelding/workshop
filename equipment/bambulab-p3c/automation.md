@@ -8,7 +8,7 @@ printer works. Nothing has ever been sent to it from this repo.
 | Command-line slicing, one material | **works** | three single-body STLs sliced; `result.json` return code 0 |
 | Time and material estimate | **works** (slicer's figure) | `result.json`: print time, time with start routine, grams per filament. Not compared with a real print |
 | Flatten stock presets for the command line | **works** | `flatten.py`; slicer accepts the result |
-| Command-line slicing, several materials | **fails** in one pass; a two-pass route worked once, not reproduced | "Multi-colour slicing" below |
+| Command-line slicing, several materials | **fails** in one pass; **works** in two passes with coloured filament presets | "Multi-colour slicing" below |
 | Status over local MQTT | **works**, listen-only | `workshop-print status` during a running cloud job: state, job, percent, layer, minutes left, temperatures. First read 2026-12-16 while the printer was bound to a Bambu account; the access code alone was enough. Unchanged in LAN-only mode since 2026-12-18 |
 | Loaded materials and installed tools | **works**, listen-only | `workshop-print materials`: 7 feeder slots (type, name, colour, percent left) and 5 tools (nozzle, hotend, filament, which is on the carriage) |
 | Developer mode | **on since 2026-12-18**, read from the report | Bit `0x20000000` of the report's `fun` field is now clear: the printer takes unsigned local commands. `workshop-print status` prints "local commands: open" (it printed "locked" while the bit was set, 2026-12-16 to 2026-12-18) |
@@ -134,12 +134,13 @@ objects on one filament slice fine, and so does loading several filaments while 
    bands by height, per-object supports, project overrides), then slice the result with no other settings:
    `--slice 0 --export-3mf job.3mf --outputdir pass2 pass2_in.3mf`.
 
-**Not reliably reproduced.** On 2026-12-18 pass 2 sliced the 2026-12-17 pass-1 job again (exit 0, 166 tool
+**Filament presets need distinct colours.** On 2026-12-18 pass 2 sliced the 2026-12-17 pass-1 job again (exit 0, 166 tool
 changes), but a fresh pass 1, built from STLs or from a plain 3MF with the profiles' filament presets, gave a
 job whose pass 2 crashed (exit 139) whenever more than one filament was used; its project settings listed one
 filament colour although three were loaded. A pass 1 from flattened coloured filaments hung in thumbnail
-generation. Until a fresh run succeeds end to end, prepare multi-material jobs in the window (`printing.md`),
-where the assignment is saved in the 3MF, and treat this route as an experiment.
+generation. The cause: the profiles' filament presets carry no `filament_colour`. Copying each `filament.json` with
+`"filament_colour": ["#RRGGBB"]` added, a different colour each, fixed it on 2026-12-19 (the XA Nala plate:
+three filaments, pass 2 exit 0, 7 tool changes), and so did the colour-carrying presets of the Norah plate.
 
 Traps on the way:
 
