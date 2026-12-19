@@ -3,8 +3,8 @@
 Slicing is verified (Bambu Studio 02.09.02.65, 2026-12-16). The printer side speaks the local MQTT
 protocol Bambu's other printers use (TLS on port 8883, user `bblp`, the access code from the printer's
 screen as password); status and loaded materials have been read from our P3C since 2026-12-16. This
-module only listens for status reports. It has no code that uploads a job or starts a print, by rule:
-see equipment/bambulab-p3c/automation.md.
+module only listens for status reports. It has no code that uploads a job or starts a print yet: the printer
+refuses an FTPS upload (equipment/bambulab-p3c/automation.md).
 
 Credentials live outside git, in ~/.config/workshop/printers.toml (mode 600):
 

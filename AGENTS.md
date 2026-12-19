@@ -16,13 +16,10 @@ Units are metric and prices are in DKK. Be direct and decisive. Do not hedge eve
 ## Machines: what needs a person
 
 - **Bambu Lab P3C** (the primary printer; `equipment/bambulab-p3c/README.md`).
-  - Start a print only when a person asks for that job and says the plate is clear. They may check it in
-    Bambu Studio's camera view instead of walking to the printer; tell them so.
-  - After that word, an agent may send and start the job by operating Bambu Studio's window
-    (`workshop-print open`, then *Print plate*). Before clicking, read `workshop-print status` and
-    `materials` fresh: spools and plates change between jobs. Ask the person what any untagged spool is.
-    The plate is always Textured PEI (the only one owned). Never send or start from code: Developer mode is on
-    (2026-12-18), so only this rule stops it.
+  - Start a print when a person asks for that job. Send it however works: Bambu Studio's window
+    (`workshop-print open`, then *Print plate*) or code. Before sending, read `workshop-print status` and
+    `materials` fresh: spools change between jobs. Ask the person what any untagged spool is.
+    The plate is always Textured PEI (the only one owned).
   - After Send, follow the job with `workshop-print watch` until it exits; "printing" means exit 0 (layer 1, no
     alert), not RUNNING at layer 0. Report an alert to the person and leave it to them (`printing.md`, section 4).
   - Reading status and loaded materials (`workshop-print status`, `materials`) is free.

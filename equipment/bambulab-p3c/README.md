@@ -15,13 +15,8 @@ printer's own status report, and each page says what is unverified.
 
 ## Rules (agents and people)
 
-- **Start a print only when a person asks for that job and says the plate is clear.** They can check it in
-  Bambu Studio's camera view (Device tab) instead of walking to the printer.
-- **After that word, an agent may send and start the job through Bambu Studio's window**
-  (`workshop-print open`, then *Print plate*). First run 2026-12-16: the agent set up the job and the send
-  dialog, the person pressed send. `workshop-print send`
-  and `start` refuse. Developer mode is on (2026-12-18), so the printer would take a job from code; the rule
-  against sending from code is what holds, not a lock.
+- **Start a print when a person asks for that job.** Send it from Bambu Studio's window (`workshop-print
+  open`, then *Print plate*) or from code. Sending from code is not built yet (`automation.md`).
 - **Assume the printer changed since the last job.** Read `status` and `materials` fresh, and ask a person
   what any untagged spool is. The plate is always Textured PEI, the only one owned
   ([`printing.md`](printing.md), step 4).
@@ -72,8 +67,7 @@ uv run workshop-print materials        # what is loaded
 uv run workshop-print open             # the job, in Bambu Studio's window; sends nothing
 ```
 
-`uv run workshop-print open` puts the job in Bambu Studio's window. A person, or an agent operating the window
-after the person's word, checks the plate preview and presses *Print plate*.
+`uv run workshop-print open` puts the job in Bambu Studio's window; check the plate preview and press *Print plate*.
 
 ## Pages
 

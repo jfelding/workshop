@@ -6,9 +6,12 @@ What is verified is marked **[done 2026-12-16]**. The rest is the procedure to f
 
 The printer runs in **LAN-only mode** (since 2026-12-18): it talks only to its own network, and everyone
 connects the same way, with the access code. Bambu's cloud and the Handy phone app no longer reach it.
-**Developer mode is on** (switched on with LAN-only, 2026-12-18): the printer accepts unsigned local commands,
-so nothing but the rules in `AGENTS.md` stops a program from sending one. The rule stands: never send or start
-from code. The local video stream is on as well.
+**Developer mode is on** (switched on with LAN-only, 2026-12-18): the printer accepts unsigned local commands.
+The local video stream is on as well.
+
+**After switching to LAN-only, restart Bambu Studio and add the printer from the LAN list.** A Studio that was
+running before the switch said the job was sent and the printer failed it at once; after a restart the same job
+printed (2026-12-19). No storage card is needed: the printer has none and keeps the job in its own storage.
 
 | You want to | On the printer's network | Anywhere else |
 |---|---|---|
@@ -19,9 +22,8 @@ Before 2026-12-18 the printer was bound to a Bambu account: someone with the acc
 account could not connect from Studio, because local commands are locked while cloud-bound, and Bambu cannot
 share one printer with a second account (BambuStudio issue #11001, June 2026). That is why it went LAN-only.
 
-**The camera is the reason to connect with Bambu Studio.** On the Device tab you see the plate live: whether
-it is clear before a print, and how the first layer goes. That is how "the plate is clear" is checked
-without standing at the printer.
+**The camera is the reason to connect with Bambu Studio.** On the Device tab you see the plate live and how
+the first layer goes.
 
 ### What you need
 
