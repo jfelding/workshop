@@ -42,8 +42,8 @@ wheels = [
 
 [[package]]
 name = "build123d"
-version = "0.14.1.dev96+g1b696a95e"
-source = { git = "https://github.com/gumyr/build123d.git?branch=main#1b696a95e791140e7546b49b4eb3717601f9bca3" }
+version = "0.15.0"
+source = { git = "https://github.com/gumyr/build123d.git?branch=main#a57e0e9de57b6760ffa71b47b57fbf4bb48a6002" }
 dependencies = [
     { name = "anytree" },
     { name = "bd-materials" },
