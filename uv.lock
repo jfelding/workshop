@@ -6,6 +6,7 @@ requires-python = ">=3.12"
 members = [
     "dyson-ontrac-bose-qc-ultra-adapter",
     "eaton-moeller-cover-screw",
+    "sony-xperia-xa-case",
     "workshop",
 ]
 
@@ -1366,6 +1367,17 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/0e/30/0b77618f33fecbc2209c767cecca58bbf83947fc0018571542bf2b859865/shapely-2.2.0-cp315-cp315t-win_amd64.whl", hash = "sha256:287ec7602f7a114b862ae0123880e57160cebe059843a4c7028aaee9e74287f6", size = 1866197, upload-time = "2026-10-07T09:17:56.991Z" },
     { url = "https://files.pythonhosted.org/packages/06/2b/9837e94408335520f778b09067fced0a5d4b2feffa5ebf7119412eb18b00/shapely-2.2.0-cp315-cp315t-win_arm64.whl", hash = "sha256:e414c78bc81aadd76a429111a350f4ef3d05fc13019805617b524951258468e5", size = 1945749, upload-time = "2026-10-07T09:17:59.116Z" },
 ]
+
+[[package]]
+name = "sony-xperia-xa-case"
+version = "0.1.0"
+source = { virtual = "projects/sony-xperia-xa-case" }
+dependencies = [
+    { name = "workshop", extra = ["cad"] },
+]
+
+[package.metadata]
+requires-dist = [{ name = "workshop", extras = ["cad"], editable = "." }]
 
 [[package]]
 name = "stack-data"
