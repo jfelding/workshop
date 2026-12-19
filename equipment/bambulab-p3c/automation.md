@@ -13,10 +13,10 @@ printer works. Nothing has ever been sent to it from this repo.
 | Loaded materials and installed tools | **works**, listen-only | `workshop-print materials`: 7 feeder slots (type, name, colour, percent left) and 5 tools (nozzle, hotend, filament, which is on the carriage) |
 | Developer mode | **on since 2026-12-18**, read from the report | Bit `0x20000000` of the report's `fun` field is now clear: the printer takes unsigned local commands. `workshop-print status` prints "local commands: open" (it printed "locked" while the bit was set, 2026-12-16 to 2026-12-18) |
 | File server (FTPS, port 990) | **login works, upload refused** | User `bblp` and the access code logged in (2026-12-16, Developer mode still off). 2026-12-19, LAN-only with Developer mode on: an upload to the top folder is refused with `553`, and `data`, `cache`, `model`, `sdcard`, `usb`, `udisk` cannot be entered. The printer has no storage card (`sdcard: false`), yet Studio's LAN-only jobs arrive (`gcode_file` `/data/Metadata/plate_1.gcode`, 2026-12-19), presumably through its network plugin on ports 6000/3000. FTPS is not the way in |
-| Start a job from our code | **built, not yet tried on the P3C** | `workshop-print send`: upload through the port-6000 tunnel, then MQTT `project_file` (section below). Unit-tested against the described protocol (2026-12-19); the first real send is still to come |
+| Start a job from our code | **works** (2026-12-19) | `workshop-print send`: upload through the port-6000 tunnel, then MQTT `project_file` (section below). First real send 2026-12-19: 0.4 MB uploaded and started in 6 s, `ams_mapping` slot codes accepted, layer 1 after 7 min 17 s |
 | Open ports | checked 2026-12-18 | 8883 (MQTT), 990 (FTPS), 322 (local video), 6000, 3000, 3002 answer; no web or SSH. 322 refused before the local video was switched on |
 | Camera | **on locally since 2026-12-18** | The report's `rtsp_url` is no longer `disable` and port 322 answers. Not yet viewed from Studio or an agent. Port 6000 is open but on this family it serves job files, not pictures (per ha-bambulab) |
-| Tool and filament assignment from code | read; `send` writes it, untried | The report's `mapping` lists each job filament's source as feeder id × 256 + slot (feeder 33 slot 0 = 8448), 65535 for none. Confirmed 2026-12-19: a job mapped beige to slot 4 and black to slot 0 read `[8452, 8448]`. Otherwise untested | in the window, the send dialog maps filaments to slots |
+| Tool and filament assignment from code | read; `send` writes it, works for one filament (2026-12-19) | The report's `mapping` lists each job filament's source as feeder id × 256 + slot (feeder 33 slot 0 = 8448), 65535 for none. Confirmed 2026-12-19: a job mapped beige to slot 4 and black to slot 0 read `[8452, 8448]`. Otherwise untested | in the window, the send dialog maps filaments to slots |
 
 MQTT is the small publish/subscribe protocol the printer uses to report its state; FTPS is file transfer
 over an encrypted connection; RTSP is a video stream protocol.
@@ -79,7 +79,11 @@ is checked on a P3C yet.
   `url` `brtc://emmc/<name>.gcode.3mf`, `md5` `from_sd_card` (Studio's literal), a fresh `sequence_id` string,
   `bed_type` `textured_plate`, `use_ams` true. Map each filament with `ams_mapping` and, in LAN mode,
   `ams_mapping2` `[{"ams_id":33,"slot_id":4}, ...]`. With Developer mode on, a plain `url` is accepted.
-  Leave levelling and flow calibration as the owner keeps them (off).
+  Leave levelling and flow calibration as the owner keeps them (off). The booleans `bed_leveling` and
+  `flow_cali` are not enough: the P3C acts on Studio's three-way fields `auto_bed_leveling`,
+  `extrude_cali_flag` and `nozzle_offset_cali`, each 0 off, 1 on, 2 auto (Bambu Studio's
+  `PrintOption::getValueInt`; the names are those in Bambu's networking plugin). With them absent the printer
+  ran its own auto on 2026-12-19: it levelled the bed and calibrated flow, about 1 min each.
 
 Sources: [open-bamboo-networking research notes](https://github.com/ClusterM/open-bamboo-networking) (AGPL-3.0:
 write our own code from the description, copy none), [bambuddy issue 2762](https://github.com/maziggy/bambuddy/issues/2762)
@@ -88,10 +92,10 @@ write our own code from the description, copy none), [bambuddy issue 2762](https
 `workshop-print send` (`src/workshop/printing/tunnel.py`, `send.py`) does this. It refuses unless the printer is idle.
 It maps each filament to the one loaded spool of the same type and colour, or takes `--map` (feeder slots in
 filament order, `4,0`). It refuses an empty slot or another material, and notes a colour that differs. Levelling and
-flow calibration are off unless `--level` or `--flow-cali` is given. After it, run `workshop-print watch`.
-Not yet known on the P3C: whether the tunnel login and setup are accepted as written, the chunk size it answers,
-and whether `ams_mapping` wants the slot codes (8452) or something else; `ams_mapping2` is sent as well.
-The first real send should be a small job. If it fails, the error says at which step.
+flow calibration are Off unless `--level` or `--flow-cali` is given; nozzle offset calibration is auto, as in
+Studio. After it, run `workshop-print watch`. Worked as written on 2026-12-19 (one filament, slot 4). That the
+three-way fields switch levelling and flow calibration off is read from Studio's source, not yet seen on the
+printer: the next send will tell (stage 1 is levelling, stage 8 extrusion calibration).
 
 ## Reaching the printer from another network
 

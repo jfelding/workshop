@@ -89,7 +89,9 @@ def watch(minutes=20.0, every=15.0, fetch=None, sleep=time.sleep, clock=time.mon
         if verdict == "fault" and st["state"] in ("IDLE", "FINISH") and not st["alerts"] and clock() - start < grace:
             verdict = None
         if verdict == "printing":
-            print("layer 1 is printing with no alert")
+            hms = [a for a in st["alerts"] if a.startswith("HMS")]
+            print("layer 1 is printing" + (f"; the printer also lists {', '.join(hms)}: tell the person, it did "
+                                           "not stop the job" if hms else " with no alert"))
             return 0
         if verdict == "fault":
             print("STOPPED: the printer reports a problem or the job is not running. Look at Bambu Studio's "
@@ -120,8 +122,8 @@ def main(argv=None):
     sd.add_argument("--plate", type=int, default=1)
     sd.add_argument("--map", help="feeder slot per filament, in filament order, e.g. 4,0 (default: by type and colour)")
     sd.add_argument("--no-start", action="store_true", help="upload only")
-    sd.add_argument("--level", action="store_true", help="auto bed levelling (default off, as the owner keeps it)")
-    sd.add_argument("--flow-cali", action="store_true", help="flow dynamics calibration (default off)")
+    sd.add_argument("--level", action="store_true", help="auto bed levelling (default Off, as the owner keeps it; sent as Studio's three-way Off/On)")
+    sd.add_argument("--flow-cali", action="store_true", help="flow dynamics calibration (default Off; sent as Studio's three-way Off/On)")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "slice":
@@ -168,7 +170,7 @@ def main(argv=None):
                 if not bambu.is_idle(report) and data["stage"] not in (None, 0):
                     print(f"stage {data['stage']}: not printing yet (start routine) or paused")
                 for alert in data["alerts"]:
-                    print(f"ALERT: {alert}")
+                    print(f"{'notice' if alert.startswith('HMS') else 'ALERT'}: {alert}")
             else:
                 for t in data["tools"]:
                     print(f"tool {t['slot']}: {t['nozzle_mm']} mm {t['hotend']}, holds {t['preset'] or 'nothing'} "

@@ -4,12 +4,17 @@ Versions of the `workshop` library (`src/workshop`). Knowledge files and project
 
 ## Unreleased
 
+- `workshop-print send` sends Studio's three-way switches `auto_bed_leveling`, `extrude_cali_flag` (0 off,
+  1 on) and `nozzle_offset_cali` (2 auto). With only the booleans the P3C levelled the bed and calibrated flow
+  on the first real send (2026-12-19). `workshop-print watch` no longer stops on an HMS entry alone, only on a
+  print error, a pause or a stop; it names HMS entries when layer 1 prints, and `status` labels them `notice:`.
+  The first real send worked: upload and start in 6 s, layer 1 after 7 min 17 s.
 - `workshop-print send` uploads a sliced job to the P3C's internal storage over the port-6000 tunnel
   (`printing/tunnel.py`, the route Bambu Studio uses on card-less printers, since FTPS answers `553`) and starts
   it with an MQTT `project_file` command (`printing/send.py`). It refuses unless the printer is idle, maps
   filaments to feeder slots by type and colour or by `--map 4,0`, refuses an empty slot or another material,
   and leaves levelling and flow calibration off unless asked. `--no-start` uploads only. `start` is gone.
-  Unit-tested offline against the community's protocol description; not yet tried on a printer.
+  Unit-tested offline against the community's protocol description; first tried on the P3C 2026-12-19.
 - `workshop-print preview` counts P3C tool changes from the G-code (`T<n>` lines that switch tool) and the
   prime tower's grams; `result.json`'s `filament_change_times` reads 0 on a tool changer. Checked against two
   real multi-tool slices (219 and 166 changes, 12.7 and 10.4 g of tower). Pre-heat and pre-cool ramps of

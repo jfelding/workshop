@@ -120,6 +120,11 @@ def start_command(name, mapping, filaments, plate=1, bed_leveling=False, flow_ca
         "md5": "from_sd_card",                     # Studio's literal for a file already on the printer
         "bed_type": "textured_plate",              # the only plate owned
         "bed_leveling": bed_leveling, "flow_cali": flow_cali,
+        # The three-way switches the P3C acts on: 0 off, 1 on, 2 auto (Studio's PrintOption::getValueInt;
+        # the JSON names are those in Bambu's networking plugin). Without them the printer runs its own
+        # "auto": it levelled the bed and calibrated flow on 2026-12-19 although both booleans were false.
+        "auto_bed_leveling": int(bed_leveling), "extrude_cali_flag": int(flow_cali),
+        "nozzle_offset_cali": 2,                   # auto: the printer skips it when unnecessary, as in Studio
         "vibration_cali": False, "timelapse": False,
         "layer_inspect": True,                     # the printer's own first-layer check stays on
         "use_ams": True,

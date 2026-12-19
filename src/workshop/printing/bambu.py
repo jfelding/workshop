@@ -283,10 +283,13 @@ def start_verdict(report):
     """Whether a just-sent job got through the start routine: 'printing', 'fault' or None (not yet).
 
     The P3C homes, checks the plate and heats for several minutes before layer 1; RUNNING at layer 0
-    means only that the routine began. 'printing' needs layer 1 or later with no alert.
+    means only that the routine began. 'printing' needs layer 1 or later with no print error and no pause;
+    HMS entries do not decide it (see `alerts` for what to tell the person).
     """
-    if alerts(report) or report.get("gcode_state") in ("PAUSE", "FAILED"):
+    if int(report.get("print_error") or 0) or report.get("gcode_state") in ("PAUSE", "FAILED"):
         return "fault"
+    # An HMS entry alone is not a fault: 0500_0100_0003_0007 stood from homing to layer 1 on 2026-12-19
+    # while the job ran and the printer's screen showed nothing. A real stop also sets print_error or PAUSE.
     # Stage 0 is printing. The first report after Send can still carry the previous job's layer at stage -1
     # (2026-12-17), so a layer number alone is not proof.
     if (report.get("gcode_state") == "RUNNING" and (report.get("layer_num") or 0) >= 1
