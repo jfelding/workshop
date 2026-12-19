@@ -58,7 +58,9 @@ and latch redesigned with it: not worth it before this one shows the head's real
 
 ## 2026-12-19 The snug case, printed on the P3C: perfectly good
 
-Sliced in Bambu Studio for the P3C: stock `Bambu PETG Basic @BBL P3C` and `0.20mm Standard @BBL P3C`, Textured
-PEI, no supports; 37 min, 14.2 g by the slicer. The owner's verdict: "perfectly good", ready to publish. Photos
+Sliced with `workshop-print slice` and the `petg-basic-4wall-20-0.4` profile (Bambu's `0.20mm Standard @BBL P3C`
+and `Bambu PETG Basic @BBL P3C`, with 4 walls and 20 % infill), Textured PEI, no supports, 14.2 g. Sent with
+`workshop-print send` from feeder slot 3: 5 min 55 s of start routine, then 30 min 10 s of printing (the slicer said
+29 min 22 s). The owner's verdict: "perfectly good", ready to publish. Photos
 open on the plate and shut: `images/snug-open.jpg`, `images/snug-closed.jpg`. So the photo estimates of the head
 held; they stay estimates until a head is measured.

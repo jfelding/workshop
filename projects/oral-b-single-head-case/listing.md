@@ -39,9 +39,9 @@ Pictures, the first is the cover. The real photos first, then the part pictures:
 | Material | PETG |
 | Nozzle | 0.4 mm |
 | Layer height | 0.2 mm |
-| Walls / infill | Stock profile (Bambu 0.20 mm Standard) |
+| Walls / infill | 4 walls, 20 % infill (otherwise Bambu's 0.20 mm Standard) |
 | Supports | No |
-| Time | About 37 minutes |
+| Time | About 35 minutes |
 | Weight | About 14 g |
 
 ## Description
@@ -56,7 +56,8 @@ It fits the regular Oral-B heads (Vitality, Pro, Smart and the like), not iO or 
 
 ### Printing
 
-Print it open, flat as it comes, no supports. I used PETG at 0.2 mm on a Bambu Lab P3C, about 37 minutes and 14 g.
+Print it open, flat as it comes, no supports. I used PETG at 0.2 mm with 4 walls and 20 % infill
+on a Bambu Lab P3C, about 35 minutes and 14 g.
 Then snap the hinge free gently, one end at a time.
 
 Print the widetol file. Its hinge gap is about 0.22 mm, which frees up on most printers; the normal one is about

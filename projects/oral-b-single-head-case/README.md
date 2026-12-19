@@ -48,8 +48,8 @@ The source is a mesh, so there are no STEP files.
 ## Printing
 
 Print `snug_case_widetol` open, flat as it comes, no supports, no brim: 0.4 mm nozzle, 0.2 mm layers, PLA or
-PETG. Snap the hinge free gently, one end at a time. On the P3C with Bambu's stock PETG Basic and 0.20 mm Standard
-profiles it takes about 37 minutes and 14 g.
+PETG. Snap the hinge free gently, one end at a time. On the P3C (Bambu PETG Basic, 0.20 mm layers, 4 walls,
+20 % infill: the workshop's `petg-basic-4wall-20-0.4` profile) it takes about 35 minutes and 14 g.
 
 Why the wide one: its tightest hinge gap is about 0.22 mm, the normal file's about 0.16 mm, under one 0.2 mm layer.
 DrJones's Printables comments (read 2026-11-27): the normal file works on Prusa MK3S/Mini, but fused for several
