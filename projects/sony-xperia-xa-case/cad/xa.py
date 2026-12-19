@@ -31,7 +31,7 @@ def rrect_face(x0, x1, y0, y1, r, z):
 class Bumper:
     """Derived sizes of one bumper. `extra` loosens the cavity (spare bumper); `wall` = vendor for the overlay."""
 
-    def __init__(self, extra=0.0, extra_depth=0.0, wall=None):
+    def __init__(self, extra=0.0, extra_depth=0.0, wall=None, dropin=False):
         self.L = dim('CAVITY_LENGTH') + extra
         self.W = dim('CAVITY_WIDTH') + extra
         self.D = dim('CAVITY_DEPTH') + extra_depth
@@ -43,7 +43,8 @@ class Bumper:
         self.y0, self.y1 = -self.e - self.wall, dim('CAVITY_WIDTH') + self.e + self.wall
         self.Ro = dim('OUTER_CORNER_R')
         self.zf = -dim('FRONT_LIP')             # screen-side face, on the bed
-        self.zb = self.D + dim('REAR_LIP')      # back of the rim; the plate rests on it
+        self.dropin = dropin                    # no rear lip: the plate lies on the phone in a closed dovetail
+        self.zb = self.D + (0 if dropin else dim('REAR_LIP'))   # where the plate's inner face rests
         self.zt = self.zb + dim('PLATE')        # top of the rails, flush with the plate
 
     # cavity faces, in the frame
@@ -125,8 +126,11 @@ def openings(b):
 
 def plate_outline(b, inset, z, tail=None):
     """The plate's outline at height z, `inset` in from its widest (root) outline. The tail stays at the
-    bumper's bottom edge; the other three sides sit RAIL_STEM in from the outside."""
+    bumper's bottom edge (a drop-in plate's is closed like the others); the other sides sit RAIL_STEM in from
+    the outside."""
     s = dim('RAIL_STEM')
+    if b.dropin:
+        tail = b.x0 + s + inset
     return rrect_face(b.x0 if tail is None else tail, b.x1 - s - inset, b.y0 + s + inset, b.y1 - s - inset, b.Ro - s - inset, z)
 
 
@@ -142,7 +146,12 @@ def dovetail(b, gap=0.0, z0=None):
 
 
 def channel(b):
-    """Where the plate may be: the dovetail swept out past the bottom end, plus the undercut-free tail zone."""
+    """Where the plate may be: the dovetail swept out past the bottom end, plus the undercut-free tail zone.
+    Drop-in: the closed dovetail, DROPIN_SEAT lower, open to the back."""
+    if b.dropin:
+        sz = dim('DROPIN_SEAT')
+        c = dovetail(b, 0.0, b.zb - 0.01).translate((0, 0, -sz))
+        return c + extrude(plate_outline(b, dim('RAIL_UNDERCUT'), b.zt - sz - 0.01), amount=sz + 1)
     c = dovetail(b, 0.0, b.zb - 0.01)
     c += c.translate((-40, 0, 0))
     s = dim('RAIL_STEM')
@@ -189,6 +198,8 @@ def rim_cuts(b):
 
 def bumper(b, with_rails=True):
     body = phone_side(b)
+    if b.dropin:
+        return body + rrect(b.x0, b.x1, b.y0, b.y1, b.Ro, b.zb, b.zt) - channel(b)
     if with_rails:
         body += rails(b)
         body -= rim_cuts(b)
@@ -223,8 +234,18 @@ def plate(b, gap, bump=True):
     p -= ring
     # fingernail chamfer under the tail, middle of the bottom end
     n = dim('NAIL')
+    if b.dropin:
+        return p
     p -= prism_xz([(b.x0 - 0.01, b.zb - 0.01), (b.x0 + n, b.zb - 0.01), (b.x0 - 0.01, b.zb + n)], *dim('NAIL_SPAN'))
     if bump:
         for y0, y1 in dim('DETENT_SPANS'):
             p += prism_xz(bump_profile(dim('DETENT_X'), b.zb + 0.01, dim('DETENT_BUMP') + 0.01), y0 + 1, y1 - 1)
     return p
+
+
+def shim(b, t):
+    """A plate-shaped shim `t` thick with the camera window, between the plate and the phone's back."""
+    g = dim('SHIM_GAP')
+    x0, x1, y0, y1 = window(b, 0, 0)
+    return (rrect(b.cx0 + g, b.cx1 - g, b.cy0 + g, b.cy1 - g, b.R - g, b.zb - t, b.zb)
+            - rrect(x0, x1, y0, y1, dim('WINDOW_R'), b.zb - t - 1, b.zb + 1))

@@ -32,7 +32,7 @@ def outlines(b):
     """{name: [(u, v)...]} with u across from the button side, v down from the top, both in mm."""
     s, u, f = dim('RAIL_STEM'), dim('RAIL_UNDERCUT'), dim('FIRST_LAYER_RELIEF')
     i = s + u + f            # the outer face's inset from the bumper outside (zero gap; a gap only shrinks it)
-    plate = rounded(b.x0, b.x1 - i, b.y0 + i, b.y1 - i, b.Ro - i)
+    plate = rounded(b.x0 + (i if b.dropin else 0), b.x1 - i, b.y0 + i, b.y1 - i, b.Ro - i)
     x0, x1, y0, y1 = xa.window(b, 0, 0)
     c, r = dim('WINDOW_CHAMFER'), dim('WINDOW_R')
     window = rounded(x0 - c, x1 + c, y0 - c, y1 + c, r + c)

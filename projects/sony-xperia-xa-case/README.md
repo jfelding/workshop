@@ -2,22 +2,24 @@
 
 Owner: Jacob Ungar Felding. Started 2026-12-19.
 
-![Bumper with a plate slid home](exports/preview.png)
+![Drop-in bumper with its plate in](exports/preview.png)
 
 A case for the original **Sony Xperia XA** (2016, F3111/F3112/F3113/F3115/F3116). It is a surprise gift, so the
 phone has never been measured here. It has two parts:
 - a PETG bumper that stays on the phone;
-- thin decorative backplates that slide into rails on the bumper's back and click home.
+- thin decorative backplates that drop into the bumper before the phone goes in. The phone presses the plate out
+  against a 45° dovetail round the bumper's back.
 
-The plates print face down in several colours, in PLA or PETG. Holding the phone and holding the plate are
-separate jobs, so a plate can be swapped without touching the bumper.
+The plates print face down in several colours, in PLA or PETG. The first build had the plates slide into rails
+and click home; it stays in the code as the sliding version, but without the phone the slid-in plate felt
+flimsy, and a plate the phone holds needs no fit tuned on coupons.
 
 **Done** means:
 1. The bumper fits the phone as well as CrocodileGene's proven bumper.
-2. A plate slides in, clicks, does not rattle, and comes out with a fingernail.
+2. A plate drops in, the phone holds it without rattle, and it pushes out from the back with the phone out.
 3. There is a blank template for artwork.
 
-The artwork itself is a later stage. **Nothing here has been printed yet.**
+What has been printed and how it went is in `log/journal.md`.
 
 Not the XA1, XA Ultra or XA2: those are different phones, and no geometry from them is used.
 
@@ -25,15 +27,21 @@ Not the XA1, XA Ultra or XA2: those are different phones, and no geometry from t
 
 | Picture | Part | File | How many | Notes |
 |---|---|---|---|---|
-| <img src="exports/bumper.png" width="200"> | Bumper | `exports/bumper.stl` | 1 | PETG, screen side down; the vendor's cavity; 10.6 g; CC BY-NC-SA |
-| <img src="exports/bumper_loose.png" width="200"> | Spare bumper | `exports/bumper_loose.stl` | only if needed | cavity 0.15 a side and 0.2 deeper; same outside, so every plate fits; CC BY-NC-SA |
-| <img src="exports/plate_c20.png" width="200"> | Backplate, 0.2 clearance | `exports/plate_c20.stl` | per design | first guess; 18.7 g in PETG |
+| <img src="exports/bumper_dropin.png" width="200"> | Bumper, drop-in | `exports/bumper_dropin.stl` | 1 | PETG, screen side down, no supports; 11.1 mm thick; 8.0 g; CC BY-NC-SA |
+| <img src="exports/plate_dropin.png" width="200"> | Backplate, drop-in | `exports/plate_dropin.stl` | per design | blank; the art plates below are this shape |
+| <img src="exports/plate_dropin_thin.png" width="200"> | Thin backplate | `exports/plate_dropin_thin.stl` | only if needed | 1.2 mm: 0.4 mm more room if the phone is tight |
+| <img src="exports/shim_020.png" width="200"> | Shim 0.2 | `exports/shim_020.stl` | only if needed | between plate and phone if it rattles; 2.4 g |
+| <img src="exports/shim_040.png" width="200"> | Shim 0.4 | `exports/shim_040.stl` | only if needed | 4.8 g |
+| <img src="exports/shim_060.png" width="200"> | Shim 0.6 | `exports/shim_060.stl` | only if needed | 7.2 g |
+| <img src="exports/bumper.png" width="200"> | Bumper, sliding | `exports/bumper.stl` | — | PETG, screen side down; the vendor's cavity; 10.6 g; CC BY-NC-SA |
+| <img src="exports/bumper_loose.png" width="200"> | Spare sliding bumper | `exports/bumper_loose.stl` | only if needed | cavity 0.15 a side and 0.2 deeper; same outside, so every plate fits; CC BY-NC-SA |
+| <img src="exports/plate_c20.png" width="200"> | Sliding backplate, 0.2 clearance | `exports/plate_c20.stl` | per design | first guess; 18.7 g in PETG |
 | <img src="exports/plate_c00.png" width="200"> | Backplate, 0.0 clearance | `exports/plate_c00.stl` | — | tighter variant |
 | <img src="exports/plate_c40.png" width="200"> | Backplate, 0.4 clearance | `exports/plate_c40.stl` | — | looser variant |
-| <img src="exports/art_voronoi.png" width="200"> | Art plate: Voronoi | `exports/art_voronoi.stl` | per design | cells dense by the camera, opening up below; 57 % cut away, 8.1 g |
-| <img src="exports/art_hexfade.png" width="200"> | Art plate: hex fade | `exports/art_hexfade.stl` | per design | hexagons growing toward the bottom; 15.8 g |
-| <img src="exports/art_waves.png" width="200"> | Art plate: waves | `exports/art_waves.stl` | per design | lengthwise wavy slots; 14.0 g |
-| <img src="exports/art_chevrons.png" width="200"> | Art plate: chevrons | `exports/art_chevrons.stl` | per design | V slots pointing at the camera; 14.7 g |
+| <img src="exports/art_voronoi.png" width="200"> | Art plate: Voronoi | `exports/art_voronoi.stl` | per design | cells dense by the camera, opening up below; 57 % cut away, 7.8 g |
+| <img src="exports/art_hexfade.png" width="200"> | Art plate: hex fade | `exports/art_hexfade.stl` | per design | hexagons growing toward the bottom; 15.5 g |
+| <img src="exports/art_waves.png" width="200"> | Art plate: waves | `exports/art_waves.stl` | per design | lengthwise wavy slots; 13.7 g |
+| <img src="exports/art_chevrons.png" width="200"> | Art plate: chevrons | `exports/art_chevrons.stl` | per design | V slots pointing at the camera; 14.4 g |
 | <img src="exports/rail_coupon.png" width="200"> | Rail coupon | `exports/rail_coupon.stl` | 1 | bottom 33 mm of the bumper from z 7 up, with a bar across the open end |
 | <img src="exports/plate_coupons.png" width="200"> | Plate coupons | `exports/plate_coupons.stl` | 1 set | bottom 35 mm of each plate; 1, 2 and 3 notches = c00, c20, c40 |
 | <img src="exports/dummy_phone.png" width="200"> | Dummy phone | `exports/dummy_phone.stl` | optional | the published size; 75 cm³, so print it with sparse infill |
@@ -47,6 +55,14 @@ Also in `exports/`:
 
 ![Sections: rail, detent, vendor overlay](exports/sections.png)
 
+- **Drop-in back** (`bumper_dropin`). No rear lip: the sliding version's 45° dovetail (0.4 mm land, 0.6 mm
+  undercut) runs round all four sides of the back, and the plate lies in it directly on the phone. The pocket
+  sits 0.1 mm lower than the phone's back (`DROPIN_SEAT`), the side gap of a printed `plate_c20`, so the plate's
+  inner face lands on the phone and nothing is left to rattle. The phone presses the plate out against the
+  undercut; with the phone out, a push on the plate's face drops it into the cavity. The case is 11.1 mm thick,
+  and nothing overhangs more than 0.4 mm flat (the step at the phone's back), so it prints without supports.
+  Old sliding plates fit once the tail end is cut to the drop-in plate's face outline (2.5 mm off, corners
+  rounded like the top ones; `check.py` finds 0 mm³ overlap).
 - **Bumper.** The phone side is CrocodileGene's bumper ([Thingiverse 2440228](https://www.thingiverse.com/thing:2440228)),
   rebuilt in code from sections of the mesh:
   - cavity 144 × 67 × 8 mm, corners R5.8;
@@ -60,10 +76,10 @@ Also in `exports/`:
   Changes from the vendor part:
   - wall 1.2 mm instead of 1.0 (3 thin PETG lines instead of 2);
   - outside 146.4 × 69.4 mm;
-  - a 1.6 mm cap on the back carrying the rails, so the whole case is 12.6 mm thick.
-- **Rails.** On three sides the cap overhangs the plate's edge with a 45° dovetail (0.4 mm land, 0.6 mm
+  - a 1.6 mm cap on the back carrying the plate (sliding version: on top of the rear lip, 12.6 mm thick).
+- **Rails** (sliding version). On three sides the cap overhangs the plate's edge with a 45° dovetail (0.4 mm land, 0.6 mm
   undercut). The plate's long edges and top edge are held, and the top edge stops against the cap.
-- **Detent.** The plate slides in from the bottom (USB) end. On the bottom 12 mm of the rails there is no
+- **Detent** (sliding version). The plate slides in from the bottom (USB) end. On the bottom 12 mm of the rails there is no
   undercut, so the plate's tail can lift. Two 0.4 mm bumps under the tail drop into 0.3 mm grooves in the bottom
   rim:
   - 60° back face, so it holds;
@@ -76,13 +92,14 @@ Also in `exports/`:
 - **Plate.**
   - 1.6 mm thick (8 layers), with a camera window.
   - A 0.3 mm chamfer round the printed face against elephant's foot (the first layer squashing out wider).
-  - It sits on the bumper's rim, not on the phone, so the phone's back takes no load from it.
+  - Drop-in, it lies on the phone's back; sliding, it sits on the rear lip clear of the phone.
 
 ### Attachment: what else was considered
 
 | Option | Verdict |
 |---|---|
-| **Dovetail rails + detent** (chosen) | Holds on three sides by shape; only the click depends on the print. The plate never touches the phone. Clearance is easy to tune with variants. |
+| **Drop-in, phone presses it into a closed dovetail** (chosen) | Held on four sides by shape and by the phone; no fit to tune but the depth; prints without supports; 1.5 mm thinner. Swapping a plate means taking the phone out. |
+| Dovetail rails + detent (the first build, kept as the sliding version) | Swaps without taking the phone out, but the rear lip needs supports and the plate flexes in its rails; the sliding fit is unmeasured. |
 | Friction ribs (the AI-made prototype in the downloaded `proto/XA`) | Grip depends on a 0.15 mm interference that FDM reproduces badly; it wears loose with swapping; untested. |
 | Snap hooks round the edge | Needs room inside the bumper the vendor cavity does not have, and hooks in 1.6 mm plates break. |
 | Magnets | Thickness (≥ 2 mm discs) and the NFC antenna on the back. |
@@ -123,11 +140,14 @@ Other models looked at:
 | Fit | Value | Source |
 |---|---|---|
 | Phone in bumper | 0.2 mm a side lengthwise, 0.1 across, 0.1 deep | vendor, proven in PLA |
+| Plate in drop-in pocket | `plate_c20`'s gap, pocket 0.1 lower so the plate seats on the phone | design; untested. Rattle: a shim; tight: `plate_dropin_thin` |
 | Phone in spare bumper | 0.35 / 0.25 / 0.3 | vendor + 0.15 a side |
 | Plate in rails | 0.15, 0.25 or 0.35 mm a side modelled (total 0.0, 0.2, 0.4 after the P3C's measured PETG slot shrink of 0.3) | `workshop.fits.slot_for`. **The sliding fit itself is not measured on the P3C** (`printed_slide` is uncharacterised), hence three variants and the coupons. |
 | Detent | 0.4 bump in 0.3 groove | design; check with the coupons |
 
 `check.py` proves, on the solids:
+- the drop-in plate seats with 0 mm³ overlap, meets the cap within 0.2 mm if pushed out the back, and the cap
+  is 2.2 mm wide on all four sides (1.6 mm thick over the USB slot);
 - each plate seats with 0 mm³ overlap;
 - each plate slides out the bottom with no contact anywhere along 147 mm;
 - the tail lifted by the bump height clears the rails;
@@ -146,7 +166,8 @@ Bambu Lab P3C, 0.4 mm nozzle, Textured PEI, stock 0.20 mm profile.
 
 | Part | Material | Orientation | Notes |
 |---|---|---|---|
-| Bumper | PETG | screen side down | The rear lip is one 2.5 mm step into air at 9.8 mm (layer 49), and unsupported it prints as spaghetti (2026-12-19). Tree supports from the bed only, with PLA where they touch the lip (3 layers, `support_top_z_distance` 0) so they let go of PETG; 1 wall per branch, base spacing 5 mm, purge saving: 48 min, 16.3 g PETG + 0.8 g PLA, 4 tool changes. |
+| Bumper, drop-in | PETG | screen side down | no supports: 20 min, 7.3 g in PETG Translucent, about 25 min with the start |
+| Bumper, sliding | PETG | screen side down | The rear lip is one 2.5 mm step into air at 9.8 mm (layer 49), and unsupported it prints as spaghetti (2026-12-19). Tree supports from the bed only, with PLA where they touch the lip (3 layers, `support_top_z_distance` 0) so they let go of PETG; 1 wall per branch, base spacing 5 mm, purge saving: 48 min, 16.3 g PETG + 0.8 g PLA, 4 tool changes. |
 | Plates | PLA or PETG, multicolour | outer face down | the Textured PEI gives the face its texture; colour changes by layer or by painted region in Studio |
 | Coupons | PETG (rail), same as the plates (plate coupons) | as the parts | about 13 cm³ in all, one plate |
 
@@ -154,6 +175,12 @@ Bambu Lab P3C, 0.4 mm nozzle, Textured PEI, stock 0.20 mm profile.
 
 Nothing is to be printed without the owner's go.
 
+Drop-in:
+1. **Bumper** in PETG. Check the openings against the dummy, or the phone if it can be borrowed for a minute.
+2. **One art plate.** Drop it in, check it sits flat and flush; with the phone in, shake for rattle.
+3. Pack the shims and the thin plate with the gift, in case the real phone rattles or is tight.
+
+Sliding version:
 1. **Rail coupon + plate coupons**, on one plate.
    - Slide each plate coupon into the rail coupon from the open end.
    - Pick the loosest that does not wobble sideways, and check it clicks on the bumps.
@@ -185,7 +212,7 @@ Draw inside the safe area. Colour regions print as the first layers (face down),
 A design is cut right through the plate, so the phone's own back shows through it. Printed face down, a
 through-cut needs no bridging and no supports, and the plate's edge, rails, tail and camera window stay as the
 blank plate's (art stays 2.5 mm inside the face edge, clear of the window's keep-off and out of the bottom 14 mm
-where the tail flexes). `cad/art.py` makes any design printable before cutting it:
+kept from the sliding version, where the tail flexed). `cad/art.py` makes any design printable before cutting it:
 - openings narrower than 0.9 mm are closed, and plate webs narrower than 0.9 mm (2 lines) are widened;
 - an *island*, plate material the design surrounds on every side (a horse's eye), has nothing holding it, so
   it is dropped and counted;
@@ -193,14 +220,13 @@ where the tail flexes). `cad/art.py` makes any design printable before cutting i
 
 | Design | Cut away | Narrowest section | Islands | Mass (PETG) |
 |---|---|---|---|---|
-| blank `plate_c20` | 0 | — | — | 18.7 g |
-| voronoi | 57 % | 12.4 mm | 0 | 8.1 g |
-| hexfade | 15 % | 18.8 mm | 0 | 15.8 g |
-| waves | 25 % | 37.2 mm | 0 | 14.0 g |
-| chevrons | 21 % | 40.9 mm | 0 | 14.7 g |
+| blank `plate_dropin` | 0 | — | — | 18.4 g |
+| voronoi | 57 % | 12.4 mm | 0 | 7.8 g |
+| hexfade | 15 % | 18.8 mm | 0 | 15.5 g |
+| waves | 25 % | 37.2 mm | 0 | 13.7 g |
+| chevrons | 21 % | 40.9 mm | 0 | 14.4 g |
 
-All are in the `plate_c20` clearance; once the coupons pick one, set `CLEARANCE` in `cad/artplates.py` and
-re-run it. Your own artwork (SVG, EPS, PNG or JPEG; dark = cut) goes in with
+All are drop-in plates with `plate_c20`'s gap (`CLEARANCE` in `cad/artplates.py`). Your own artwork (SVG, EPS, PNG or JPEG; dark = cut) goes in with
 
 ```sh
 uv run python cad/artplates.py --private NAME FILE [--height MM | --width MM] [--at U V] [--flip] \

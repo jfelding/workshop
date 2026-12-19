@@ -5,7 +5,7 @@
 
 The generated patterns are ours and go in git. A design from somebody else's file goes in private/ and stays
 out of git and out of every upload unless its licence says otherwise (AGENTS.md, "Other people's models").
-Every plate prints outer face down like the blank one; the cuts go right through, so it needs no bridging.
+Every plate is a drop-in plate (bumper_dropin) and prints outer face down like the blank one; the cuts go right through, so it needs no bridging.
 """
 import argparse
 import json
@@ -28,7 +28,7 @@ import xa
 from plate import BED, gaps, printed
 
 ROOT = Path(__file__).parents[1]
-CLEARANCE = 'plate_c20'      # the first-guess rail clearance; change once the coupons have picked one
+CLEARANCE = 'plate_c20'      # the plate's gap (the drop-in pocket is seated for it, DROPIN_SEAT)
 WEB = 1.2                    # web between pattern holes: 3 lines, stiffer than the 0.9 minimum
 INLAY_MIN = 0.6              # narrowest inlay stroke or gap: one wide first-layer line, never cut through
 LABEL_GAP = 3.0              # text stays this far from the design
@@ -196,7 +196,7 @@ def main():
     ap.add_argument('--bold', type=float, help='grow the text strokes by this per side, mm (default 0.15 inlay, '
                                                '0.3 cut)')
     o = ap.parse_args()
-    b = xa.Bumper()
+    b = xa.Bumper(dropin=True)
     if o.private:
         name, src = o.private
         out = ROOT / 'private'

@@ -1,4 +1,4 @@
-"""exports/preview.png: the bumper with the 0.2 mm-clearance plate slid home, back up as the phone lies on a table.
+"""exports/preview.png: the drop-in bumper with its plate in, back up as the phone lies on a table.
 
     uv run python cad/assembly.py
 """
@@ -16,8 +16,8 @@ OUT = Path(__file__).parents[1] / "exports"
 
 
 def main():
-    b = xa.Bumper()
-    whole = xa.bumper(b) + xa.plate(b, gaps()["plate_c20"], bump=False)
+    b = xa.Bumper(dropin=True)
+    whole = xa.bumper(b) + xa.plate(b, gaps()["plate_c20"])
     with tempfile.TemporaryDirectory() as d:
         stl = Path(d) / "bumper_with_plate.stl"
         export_stl(whole.translate((0, 0, -b.zf)), str(stl), tolerance=0.02, angular_tolerance=0.2)

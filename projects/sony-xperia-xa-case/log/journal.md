@@ -47,3 +47,13 @@ after a pause and resume, so it was cancelled at layer 49 of 63. Layers 1–48 (
 The open question whether the lip prints without supports is answered: no. Reprint with tree supports from the
 bed, a PLA interface under the lip and purge saving (README, "Printing"). The other way out, the lip's underside
 at 45° reaching 1.5 mm, needs no supports but changes the vendor's lip; kept in reserve.
+
+## 2026-12-19: drop-in back
+
+The plate slid into the sliding bumper (no phone) felt flimsy, and the owner would rather drop the plate in and
+let the phone hold it. `bumper_dropin`: no rear lip; the dovetail runs round all four sides, 0.1 mm lower than the
+phone's back so a printed `plate_c20` lands on the phone. 11.1 mm thick, no supports (20 min, 7.3 g, sliced), against
+48 min with PLA-interface supports for the sliding bumper. The art plates are now drop-in plates. For the gift box,
+since the real phone cannot be tried first: shims 0.2/0.4/0.6 (rattle) and a 1.2 mm thin plate (tight). Old sliding
+plates fit with the tail cut to the drop-in face outline (2.5 mm off, corners rounded). Owner's instruction: the
+bumper is built to the vendor's measured cavity, not loosened.

@@ -90,6 +90,14 @@ WINDOW_MARGIN = 2.5         # camera window reaches this far past the lens ring 
 WINDOW_R = 2.0
 WINDOW_CHAMFER = 0.5        # outward chamfer on the window's outer edge
 
+# Drop-in back (bumper_dropin): no rear lip; the plate drops in from the cavity and the phone presses it out
+# against the same 45° dovetail flanks, closed on all four sides.
+DROPIN_SEAT = 0.1           # the pocket sits this much lower: a plate printed with SLIDE_CLEARANCES[1] (0.1 a side
+                            # once printed) rides that far up the 45° flanks, so its inner face lands at the phone's back
+SHIMS = (0.2, 0.4, 0.6)     # plate-shaped shims between plate and phone, if the real phone rattles
+THIN_PLATE_TRIM = 0.4       # the thin plate leaves this off its inner face (the land), if the phone is tight
+SHIM_GAP = 0.2              # shim outline this far inside the cavity
+
 # Rail clearance (total, both sides) for the three plate variants, through workshop.fits.slot_for on the P3C
 # in PETG: its straight-opening shrink is measured, plate-to-rail sliding is not. See README, "Fits".
 SLIDE_CLEARANCES = (0.0, 0.2, 0.4)

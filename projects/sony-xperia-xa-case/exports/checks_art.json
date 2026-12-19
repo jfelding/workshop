@@ -1,7 +1,7 @@
 {
  "art_voronoi": {
   "cut_mm2": 5213.6,
-  "cut_share_of_face": 0.574,
+  "cut_share_of_face": 0.585,
   "islands_dropped": 0,
   "islands_mm2": 0,
   "narrowest_section_mm": 12.4,
@@ -9,14 +9,14 @@
   "thin_webs_left_mm2": 0.0,
   "thin_cuts_left_mm2": 0.0,
   "plate": "plate_c20",
-  "volume_mm3": 6376.0,
-  "mass_g_petg": 8.1,
-  "removed_share": 0.567,
-  "overhang_mm2": 127.0
+  "volume_mm3": 6143.0,
+  "mass_g_petg": 7.8,
+  "removed_share": 0.576,
+  "overhang_mm2": 125.0
  },
  "art_hexfade": {
   "cut_mm2": 1415.8,
-  "cut_share_of_face": 0.156,
+  "cut_share_of_face": 0.159,
   "islands_dropped": 0,
   "islands_mm2": 0,
   "narrowest_section_mm": 18.8,
@@ -24,14 +24,14 @@
   "thin_webs_left_mm2": 0.0,
   "thin_cuts_left_mm2": 0.0,
   "plate": "plate_c20",
-  "volume_mm3": 12452.0,
-  "mass_g_petg": 15.8,
-  "removed_share": 0.154,
-  "overhang_mm2": 127.0
+  "volume_mm3": 12219.0,
+  "mass_g_petg": 15.5,
+  "removed_share": 0.156,
+  "overhang_mm2": 125.0
  },
  "art_waves": {
   "cut_mm2": 2310.2,
-  "cut_share_of_face": 0.255,
+  "cut_share_of_face": 0.259,
   "islands_dropped": 0,
   "islands_mm2": 0,
   "narrowest_section_mm": 37.2,
@@ -39,14 +39,14 @@
   "thin_webs_left_mm2": 0.0,
   "thin_cuts_left_mm2": 0.0,
   "plate": "plate_c20",
-  "volume_mm3": 11021.0,
-  "mass_g_petg": 14.0,
-  "removed_share": 0.251,
-  "overhang_mm2": 127.0
+  "volume_mm3": 10788.0,
+  "mass_g_petg": 13.7,
+  "removed_share": 0.255,
+  "overhang_mm2": 125.0
  },
  "art_chevrons": {
   "cut_mm2": 1957.2,
-  "cut_share_of_face": 0.216,
+  "cut_share_of_face": 0.219,
   "islands_dropped": 0,
   "islands_mm2": 0,
   "narrowest_section_mm": 40.9,
@@ -54,9 +54,9 @@
   "thin_webs_left_mm2": 0.0,
   "thin_cuts_left_mm2": 0.0,
   "plate": "plate_c20",
-  "volume_mm3": 11586.0,
-  "mass_g_petg": 14.7,
-  "removed_share": 0.213,
-  "overhang_mm2": 127.0
+  "volume_mm3": 11353.0,
+  "mass_g_petg": 14.4,
+  "removed_share": 0.216,
+  "overhang_mm2": 125.0
  }
 }

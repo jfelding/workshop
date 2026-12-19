@@ -117,6 +117,33 @@ def plates(b, body):
     return out
 
 
+def dropin(d, body, g):
+    """bumper_dropin: the plate seats with no overlap and cannot be pushed out the back, the cap holds it all
+    round, and an old sliding plate seats once its tail is cut to the drop-in plate's face outline."""
+    flat = xa.plate(d, g)
+    seat = overlap(body, flat)
+    out_by = [t for t in (0.05, 0.1, 0.15, 0.2, 0.3) if overlap(body, flat.translate((0, 0, t))) > 0]
+    xm, ym = 70.0, (d.y0 + d.y1) / 2
+    cap = {'side_at_x70': probe(body, (xm, ym, d.zt - 0.05), (xm, d.y1 + 1, d.zt - 0.05)),
+           'top_end': probe(body, (d.x1 - 10, ym, d.zt - 0.05), (d.x1 + 1, ym, d.zt - 0.05)),
+           'bottom_end': probe(body, (10, ym, d.zt - 0.05), (d.x0 - 1, ym, d.zt - 0.05)),
+           'over_usb_slot': probe(body, ((d.x0 + d.cx0) / 2, ym, d.zt + 1), ((d.x0 + d.cx0) / 2, ym, d.D - 1))}
+    s = xa.Bumper()
+    old = xa.plate(s, g).translate((0, 0, d.zb - s.zb))
+    face = xa.extrude(xa.plate_outline(d, g + dim('RAIL_UNDERCUT'), d.zb - 1), amount=d.zt - d.zb + 2)
+    trim = {'cut_square_2.5_mm': round(overlap(body, old - xa.box(s.x0 - 5, s.x0 + 2.5, -10, 80, -5, 20)), 2),
+            'traced_to_face_outline': round(overlap(body, old & face), 2)}
+    # the model's gap g holds the P3C's shrink allowance; printed, the plate has DROPIN_SEAT a side and rides up 0
+    free = g - dim('DROPIN_SEAT')
+    need(seat == 0 and out_by and out_by[0] <= free + 0.05, f"drop-in plate: seated overlap {seat:.3f} mm³, "
+         f"pushed out the back it meets the cap after {out_by[:1] or 'never'} mm")
+    need(min(cap.values()) >= dim('PLATE') - 0.05, f"drop-in cap and the bridge over the USB slot {cap}")
+    need(trim['traced_to_face_outline'] == 0, f"old plate cut to the drop-in face outline: overlap {trim} mm³")
+    return {'seated_overlap_mm3': seat, 'plate_meets_cap_when_pushed_out_mm': out_by[0], 'cap_at_back_mm':
+            {k: round(v, 2) for k, v in cap.items()}, 'old_plate_tail_trim_overlap_mm3': trim,
+            'case_thickness_mm': round(d.zt - d.zf, 2), 'mass_g_petg': round(body.volume / 1000 * PETG, 1)}
+
+
 def probes(b, body):
     s, land, u = dim('RAIL_STEM'), dim('RAIL_LAND'), dim('RAIL_UNDERCUT')
     xm, ym = 70.0, (b.y0 + b.y1) / 2
@@ -216,12 +243,13 @@ def picture(b, body, tv, plate_g):
 
 
 def main():
-    b, loose = xa.Bumper(), xa.Bumper(dim('LOOSE_EXTRA'), dim('LOOSE_EXTRA_DEPTH'))
-    body, body_loose = xa.bumper(b), xa.bumper(loose)
+    b, loose, d = xa.Bumper(), xa.Bumper(dim('LOOSE_EXTRA'), dim('LOOSE_EXTRA_DEPTH')), xa.Bumper(dropin=True)
+    body, body_loose, body_d = xa.bumper(b), xa.bumper(loose), xa.bumper(d)
     overlay, tv = vendor_overlay()
     report = {
         'vendor_overlay': overlay,
-        'phone': phone_clearance([('bumper', b, body), ('bumper_loose', loose, body_loose)]),
+        'phone': phone_clearance([('bumper_dropin', d, body_d), ('bumper', b, body), ('bumper_loose', loose, body_loose)]),
+        'dropin': dropin(d, body_d, gaps()['plate_c20']),
         'plates': plates(b, body),
         'plates_in_spare_bumper_overlap_mm3': {n: overlap(body_loose, xa.plate(loose, g, bump=False))
                                                for n, g in gaps().items()},
