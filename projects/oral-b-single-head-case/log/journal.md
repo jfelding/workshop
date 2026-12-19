@@ -71,3 +71,6 @@ Published as a remix of DrJones's MakerWorld model 380416, licence CC BY, Global
 P3C PETG 3MF as print profile and `snug_case_widetol.stl` only; the tight-hinge `snug_case.stl` is left off on
 purpose. Description is the owner's own (listing.md). In MakerWorld's review ("Verifying") at submission.
 MakerWorld needs at least three real photos, and takes only a 3MF as the model file.
+
+Live on MakerWorld the same day: https://makerworld.com/en/models/3857907-oral-b-single-brush-head-travel-case
+(remix credit to DrJones shown, licence Creative Commons Attribution, one print profile, the owner's description).
