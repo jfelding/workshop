@@ -3,8 +3,7 @@
 Slicing is verified (Bambu Studio 02.09.02.65, 2026-12-16). The printer side speaks the local MQTT
 protocol Bambu's other printers use (TLS on port 8883, user `bblp`, the access code from the printer's
 screen as password); status and loaded materials have been read from our P3C since 2026-12-16. This
-module only listens for status reports. It has no code that uploads a job or starts a print yet: the printer
-refuses an FTPS upload (equipment/bambulab-p3c/automation.md).
+module only listens for status reports; sending a job is `send.py` (upload over port 6000, `tunnel.py`).
 
 Credentials live outside git, in ~/.config/workshop/printers.toml (mode 600):
 
@@ -255,6 +254,104 @@ def status(report):
     }
 
 
+# `stg_cur` stage names, from Bambu Studio's get_stage_string (src/slic3r/GUI/DeviceManager.cpp, master e80c5de,
+# 2026-12-16). Studio does not name every stage the P3C reports (82 runs about 2 min before the first layer).
+STAGES = {
+    0: 'Printing',
+    1: 'Auto bed leveling',
+    2: 'Heatbed preheating',
+    3: 'Vibration compensation',
+    4: 'Changing filament',
+    5: 'M400 pause',
+    6: 'Paused (filament ran out)',
+    7: 'Heating nozzle',
+    8: 'Calibrating dynamic flow',
+    9: 'Scanning bed surface',
+    10: 'Inspecting first layer',
+    11: 'Identifying build plate type',
+    12: 'Calibrating Micro Lidar',
+    13: 'Homing toolhead',
+    14: 'Cleaning nozzle tip',
+    15: 'Checking extruder temperature',
+    16: 'Paused by the user',
+    17: 'Pause (front cover fall off)',
+    18: 'Calibrating the micro lidar',
+    19: 'Calibrating flow ratio',
+    20: 'Pause (nozzle temperature malfunction)',
+    21: 'Pause (heatbed temperature malfunction)',
+    22: 'Filament unloading',
+    23: 'Pause (step loss)',
+    24: 'Filament loading',
+    25: 'Motor noise cancellation',
+    26: 'Pause (AMS offline)',
+    27: 'Pause (low speed of the heatbreak fan)',
+    28: 'Pause (chamber temperature control problem)',
+    29: 'Cooling chamber',
+    30: 'Pause (Gcode inserted by user)',
+    31: 'Motor noise showoff',
+    32: 'Pause (nozzle clumping)',
+    33: 'Pause (cutter error)',
+    34: 'Pause (first layer error)',
+    35: 'Pause (nozzle clog)',
+    36: 'Measuring motion precision',
+    37: 'Enhancing motion precision',
+    38: 'Measure motion accuracy',
+    39: 'Nozzle offset calibration',
+    40: 'High temperature auto bed levelling',
+    41: 'Auto Check: Quick Release Lever',
+    42: 'Auto Check: Door and Upper Cover',
+    43: 'Laser Calibration',
+    44: 'Auto Check: Platform',
+    45: 'Confirming BirdsEye Camera location',
+    46: 'Calibrating BirdsEye Camera',
+    47: 'Auto bed leveling - phase 1',
+    48: 'Auto bed leveling - phase 2',
+    49: 'Heating chamber',
+    50: 'Adjusting heatbed temperature',
+    51: 'Printing calibration lines',
+    52: 'Auto Check: Material',
+    53: 'Live View Camera Calibration',
+    54: 'Waiting for heatbed to reach target temperature',
+    55: 'Auto Check: Material Position',
+    56: 'Cutting Module Offset Calibration',
+    57: 'Measuring Surface',
+    58: 'Thermal Preconditioning for first layer optimization',
+    59: 'Homing Blade Holder',
+    60: 'Calibrating Camera Offset',
+    61: 'Calibrating Blade Holder Position',
+    62: 'Hotend Pick and Place Test',
+    63: 'Waiting for the Chamber temperature to equalize',
+    64: 'Preparing Hotend',
+    65: 'Calibrating the detection position of nozzle clumping',
+    66: 'Purifying the chamber air',
+    67: 'Measuring Rotary Attachment',
+    68: 'The toolhead moves above the purge chute',
+    69: 'Cooling down the nozzle',
+    70: 'The toolhead moves to the center of the heatbed',
+    71: 'Active Arc Fitting',
+    72: 'Hotend Type Detection',
+    73: 'Build plate alignment detection',
+    74: 'Heatbed surface foreign object detection',
+    75: 'Heatbed underside foreign object detection',
+    76: 'Pre-extrusion before printing',
+    77: 'Preparing AMS',
+}
+
+# The start routine as `send` runs it (levelling and flow calibration Off), measured on 2026-12-19 with the bed warm:
+# Send to layer 1 in about 6 min, of which a tool swap plus nozzle offset calibration (stages 4 and 39) took about
+# 1 min. The slicer's own figure assumes levelling and flow calibration (7 min 27 s; measured 7 min 17 s with both).
+SEND_START_S = 5 * 60
+TOOL_SWAP_S = 60
+
+
+def stage_name(stage):
+    """'13 homing toolhead'-style label for a `stg_cur` value; the bare number when Studio does not name it."""
+    if stage in (None, -1, 255):
+        return str(stage)
+    name = STAGES.get(stage)
+    return f"{stage} {name[0].lower() + name[1:]}" if name else str(stage)
+
+
 def is_idle(report):
     return report.get("gcode_state") in ("IDLE", "FINISH", "FAILED")
 
@@ -284,10 +381,13 @@ def start_verdict(report):
     """Whether a just-sent job got through the start routine: 'printing', 'fault' or None (not yet).
 
     The P3C homes, checks the plate and heats for several minutes before layer 1; RUNNING at layer 0
-    means only that the routine began. 'printing' needs layer 1 or later with no alert.
+    means only that the routine began. 'printing' needs layer 1 or later with no print error and no pause;
+    HMS entries do not decide it (see `alerts` for what to tell the person).
     """
-    if alerts(report) or report.get("gcode_state") in ("PAUSE", "FAILED"):
+    if int(report.get("print_error") or 0) or report.get("gcode_state") in ("PAUSE", "FAILED"):
         return "fault"
+    # An HMS entry alone is not a fault: 0500_0100_0003_0007 stood from homing to layer 1 on 2026-12-19
+    # while the job ran and the printer's screen showed nothing. A real stop also sets print_error or PAUSE.
     # Stage 0 is printing. The first report after Send can still carry the previous job's layer at stage -1
     # (2026-12-17), so a layer number alone is not proof.
     if (report.get("gcode_state") == "RUNNING" and (report.get("layer_num") or 0) >= 1

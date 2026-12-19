@@ -42,3 +42,14 @@ No print was started and no printer setting was changed.
 - Correction: the storage card was not the cause. After a restart the same job printed from Studio with no card
   (`sdcard: false`); the filament map read `[8452, 8448]` as predicted. `setup.md` now says to restart Studio
   after the switch to LAN-only.
+
+## 2026-12-19 P3C: levelling and flow calibration Off now hold (second real send)
+
+Oral-B snug case, PETG on slot 3, sent 14:21:5x with the three-way fields Off. Stages: 13 homing 14:22:23, 74
+14:22:40, 29 14:23:13, 4 14:23:30, 14 14:23:46, 3 14:24:36, 82 14:24:53, 39 14:26:49, 51 14:27:39, layer 1
+14:27:56. No stage 8 (flow calibration) and no stage 1 (bed levelling): the fix works. Send to layer 1 about
+5 min 55 s, down from 7 min 17 s. Stages 29, 3 and 39 did not appear on the first send; not yet named. HMS
+0500_0100_0003_0007 again stood from homing to layer 1, and watch went past it as a notice, as it should.
+What is left is homing, the printer's own detection, heating, the wipe and the 2 min bed settle (82): not ours to skip.
+Tool notes: watch prints stage numbers only (names would help); slice keeps the preset's placeholder colour, so
+send notes a colour mismatch on every job.

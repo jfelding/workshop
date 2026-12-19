@@ -98,13 +98,6 @@ def test_credentials_must_exist_and_be_private(tmp_path):
     assert bambu.load_config(cfg)["serial"] == "s"
 
 
-@pytest.mark.parametrize("argv", [["send", "--no-start"], ["start"]])
-def test_send_and_start_are_not_built(argv, capsys):
-    assert cli.main(argv) == 1
-    err = capsys.readouterr().err
-    assert "not built yet" in err and "FTPS" in err and "rule" not in err
-
-
 def test_open_hands_the_job_to_bambu_studio_and_sends_nothing(tmp_path, monkeypatch, capsys):
     ran = []
     monkeypatch.setattr(cli.subprocess, "run", lambda cmd, check: ran.append(cmd))
@@ -166,7 +159,8 @@ def test_alerts_are_codes_bambu_studio_shows():
     ({"gcode_state": "RUNNING", "layer_num": 1}, "printing"),
     ({"gcode_state": "RUNNING", "layer_num": 1, "stg_cur": 0}, "printing"),
     ({"gcode_state": "RUNNING", "layer_num": 40, "stg_cur": -1}, None),     # stale: the previous job's layer
-    ({"gcode_state": "RUNNING", "layer_num": 0, "hms": [{"attr": 1, "code": 2}]}, "fault"),
+    ({"gcode_state": "RUNNING", "layer_num": 0, "hms": [{"attr": 1, "code": 2}]}, None),   # HMS alone: a notice
+    ({"gcode_state": "RUNNING", "layer_num": 1, "hms": [{"attr": 1, "code": 2}]}, "printing"),
     ({"gcode_state": "RUNNING", "layer_num": 0, "print_error": 5}, "fault"),
     ({"gcode_state": "PAUSE", "layer_num": 0}, "fault"),
     ({"gcode_state": "FAILED"}, "fault"),
@@ -211,3 +205,35 @@ def test_watch_still_stops_when_the_job_ends_after_the_grace_period():
     t = iter(range(0, 10_000, 60))
     assert cli.watch(fetch=lambda: {"gcode_state": "FINISH", "stg_cur": 255}, sleep=lambda s: None,
                      clock=lambda: next(t)) == 1
+
+
+def test_watch_follows_a_job_past_an_hms_notice_and_names_it(capsys):
+    """2026-12-19: 0500_0100_0003_0007 stood from homing to layer 1; the job ran and the screen showed nothing."""
+    hms = [{"attr": 0x05000100, "code": 0x00030007}]
+    reports = iter([{"gcode_state": "RUNNING", "layer_num": 0, "stg_cur": 13, "hms": hms},
+                    {"gcode_state": "RUNNING", "layer_num": 0, "stg_cur": 1, "hms": hms},
+                    {"gcode_state": "RUNNING", "layer_num": 1, "stg_cur": 0, "hms": hms}])
+    assert cli.watch(fetch=lambda: next(reports), sleep=lambda s: None) == 0
+    out = capsys.readouterr().out
+    assert "STOPPED" not in out and "0500_0100_0003_0007: tell the person" in out
+
+
+def test_stages_are_named_from_studio_and_unknown_ones_stay_numbers():
+    assert bambu.stage_name(13) == "13 homing toolhead"
+    assert bambu.stage_name(39) == "39 nozzle offset calibration"
+    assert bambu.stage_name(82) == "82" and bambu.stage_name(-1) == "-1" and bambu.stage_name(None) == "None"
+
+
+def test_watch_to_end_follows_the_job_to_its_finish_or_its_stop(capsys):
+    run = [{"gcode_state": "RUNNING", "layer_num": 0, "stg_cur": 13},
+           {"gcode_state": "RUNNING", "layer_num": 1, "stg_cur": 0, "mc_percent": 1, "mc_remaining_time": 29},
+           {"gcode_state": "RUNNING", "layer_num": 40, "stg_cur": 0, "mc_percent": 52, "mc_remaining_time": 14}]
+    reports = iter(run + [{"gcode_state": "FINISH", "layer_num": 80, "stg_cur": 255, "mc_percent": 100}])
+    assert cli.watch(fetch=lambda: next(reports), sleep=lambda s: None, to_end=True) == 0
+    out = capsys.readouterr().out
+    assert "layer 1 is printing" in out and "50 %" in out and "finished" in out
+    reports = iter(run + [{"gcode_state": "PAUSE", "layer_num": 41, "stg_cur": 0, "print_error": 0x0C008016}])
+    assert cli.watch(fetch=lambda: next(reports), sleep=lambda s: None, to_end=True) == 1
+    assert "STOPPED" in capsys.readouterr().out
+    reports = iter(run)                                             # without --to-end it still stops at layer 1
+    assert cli.watch(fetch=lambda: next(reports), sleep=lambda s: None) == 0

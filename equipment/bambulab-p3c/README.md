@@ -16,7 +16,7 @@ printer's own status report, and each page says what is unverified.
 ## Rules (agents and people)
 
 - **Start a print when a person asks for that job.** Send it from Bambu Studio's window (`workshop-print
-  open`, then *Print plate*) or from code. Sending from code is not built yet (`automation.md`).
+  open`, then *Print plate*) or from code with `workshop-print send` (built, not yet tried on the P3C; `automation.md`).
 - **Assume the printer changed since the last job.** Read `status` and `materials` fresh, and ask a person
   what any untagged spool is. The plate is always Textured PEI, the only one owned
   ([`printing.md`](printing.md), step 4).
@@ -65,9 +65,12 @@ uv run workshop-print preview          # time, grams, layers, heater targets
 uv run workshop-print status           # is the printer idle? (needs setup.md done)
 uv run workshop-print materials        # what is loaded
 uv run workshop-print open             # the job, in Bambu Studio's window; sends nothing
+uv run workshop-print send --map 4,0   # or: upload and start from code (printer idle), then:
+uv run workshop-print watch
 ```
 
 `uv run workshop-print open` puts the job in Bambu Studio's window; check the plate preview and press *Print plate*.
+`send` maps filaments to slots by type and colour, or takes `--map` (feeder slots in filament order).
 
 ## Pages
 
