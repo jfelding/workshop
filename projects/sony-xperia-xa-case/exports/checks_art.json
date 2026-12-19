@@ -30,18 +30,18 @@
   "overhang_mm2": 127.0
  },
  "art_waves": {
-  "cut_mm2": 2314.9,
+  "cut_mm2": 2310.2,
   "cut_share_of_face": 0.255,
   "islands_dropped": 0,
   "islands_mm2": 0,
-  "narrowest_section_mm": 37.1,
+  "narrowest_section_mm": 37.2,
   "webs_widened_mm2": 0.68,
   "thin_webs_left_mm2": 0.0,
   "thin_cuts_left_mm2": 0.0,
   "plate": "plate_c20",
-  "volume_mm3": 11014.0,
+  "volume_mm3": 11021.0,
   "mass_g_petg": 14.0,
-  "removed_share": 0.252,
+  "removed_share": 0.251,
   "overhang_mm2": 127.0
  },
  "art_chevrons": {

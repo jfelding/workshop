@@ -38,3 +38,12 @@ the side slots split its footprint, so it now starts at z 7.
   cut through, the same name was unreadable (counters fall out, hairlines below 0.9 mm close). Gaps between
   strokes narrower than 0.6 are filled before the clean-up, which otherwise notched the letters.
 - Built (private, not for publishing): art_horse_norah and art_horsehead_norah, "Norah" inlaid under the horse.
+
+## 2026-12-19: first bumper print, rear lip
+
+First bumper in Bambu PETG Translucent, unsupported (`petg-translucent-4wall-20-0.4`). Layer 49 (9.8 mm) is the
+rear lip stepping 2.5 mm inward in one layer, 67 mm of overhang wall into air: it printed as spaghetti, and again
+after a pause and resume, so it was cancelled at layer 49 of 63. Layers 1–48 (cavity and openings) are whole.
+The open question whether the lip prints without supports is answered: no. Reprint with tree supports from the
+bed, a PLA interface under the lip and purge saving (README, "Printing"). The other way out, the lip's underside
+at 45° reaching 1.5 mm, needs no supports but changes the vendor's lip; kept in reserve.

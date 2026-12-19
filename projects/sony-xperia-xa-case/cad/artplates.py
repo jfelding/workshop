@@ -69,14 +69,20 @@ def waves(b, pitch=4.4, slot=1.6):
     """Wavy slots running the plate's length, the swell growing toward the bottom. Lengthwise, so they leave the
     plate stiff in the bend a pocket gives it; open-ended, so nothing comes loose."""
     a = art.area(b)
+    inner = a.buffer(-2.5)
     x0, y0, x1, y1 = a.bounds
+    ix0, _, ix1, _ = inner.bounds
+    swing = 1.5 + slot / 2                      # widest the slot reaches from its centre line
+    n = int((ix1 - ix0 - 2 * swing) // pitch) + 1
+    start = (ix0 + ix1) / 2 - (n - 1) * pitch / 2   # centred, so no slot's swing leaves the area
     slots = []
     k = 2 * math.pi / 40
-    for u in np.arange(x0 + slot / 2 + 0.5, x1, pitch):
+    for u in start + pitch * np.arange(n):
         line = LineString([(u + (0.4 + 1.1 * (v - y0) / (y1 - y0)) * math.sin(k * v), v)
                            for v in np.arange(y0 - 3, y1 + 3, 0.4)])
         slots.append(line.buffer(slot / 2, cap_style='round'))
-    return unary_union(slots).intersection(a.buffer(-2.5)).buffer(0)
+    cut = unary_union(slots).intersection(inner).buffer(0)
+    return unary_union([g for g in art.polys(cut) if g.area > 20 * slot])   # no stubs
 
 
 def chevrons(b, pitch=5.0, slot=1.4):

@@ -146,7 +146,7 @@ Bambu Lab P3C, 0.4 mm nozzle, Textured PEI, stock 0.20 mm profile.
 
 | Part | Material | Orientation | Notes |
 |---|---|---|---|
-| Bumper | PETG | screen side down | 1190 mm² of flat overhang is the rear lip and the rails' undercut, as in the vendor design (which printed without supports). No supports. |
+| Bumper | PETG | screen side down | The rear lip is one 2.5 mm step into air at 9.8 mm (layer 49), and unsupported it prints as spaghetti (2026-12-19). Tree supports from the bed only, with PLA where they touch the lip (3 layers, `support_top_z_distance` 0) so they let go of PETG; 1 wall per branch, base spacing 5 mm, purge saving: 48 min, 16.3 g PETG + 0.8 g PLA, 4 tool changes. |
 | Plates | PLA or PETG, multicolour | outer face down | the Textured PEI gives the face its texture; colour changes by layer or by painted region in Studio |
 | Coupons | PETG (rail), same as the plates (plate coupons) | as the parts | about 13 cm³ in all, one plate |
 
@@ -161,7 +161,7 @@ Nothing is to be printed without the owner's go.
    - Record the result in the workshop's `fits.py` as `printed_slide` for the P3C in PETG (and PLA if the plates
      are PLA).
 
-   This also shows how the rear lip and the rail undercut print without supports, and how much elephant's foot
+   This also shows how the rail undercut prints, and how much elephant's foot
    the plate face has.
 2. **Bumper** in PETG. Check the openings line up with the buttons and ports on the dummy, or on the phone if it
    can be borrowed for a minute.
@@ -196,7 +196,7 @@ where the tail flexes). `cad/art.py` makes any design printable before cutting i
 | blank `plate_c20` | 0 | — | — | 18.7 g |
 | voronoi | 57 % | 12.4 mm | 0 | 8.1 g |
 | hexfade | 15 % | 18.8 mm | 0 | 15.8 g |
-| waves | 25 % | 37.1 mm | 0 | 14.0 g |
+| waves | 25 % | 37.2 mm | 0 | 14.0 g |
 | chevrons | 21 % | 40.9 mm | 0 | 14.7 g |
 
 All are in the `plate_c20` clearance; once the coupons pick one, set `CLEARANCE` in `cad/artplates.py` and
