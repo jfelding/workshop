@@ -122,10 +122,18 @@ number in a doc, a log or an earlier session is history, not the current state.
    ```
 
    It prints each change of state, stage and alert and ends with exit code 0 when layer 1 prints with no
-   alert, 1 on an alert, a pause or a stop, and 2 if it is still preparing after 20 min. Report "printing"
-   only on 0. On 1 or 2, tell the person the code and what Studio says, and leave the printer alone: clearing
-   an alert, resuming and reprinting are theirs. `workshop-print status` shows the same alerts (`ALERT:`) and
-   the stage (0 = printing) at any time.
+   print error, 1 on a print error, a pause or a stop, and 2 if it is still preparing after 20 min. Report
+   "printing" only on 0. On 1 or 2, tell the person the code and what Studio says, and leave the printer
+   alone: clearing an alert, resuming and reprinting are theirs. `workshop-print status` shows print errors
+   (`ALERT:`), HMS entries (`notice:`) and the stage (0 = printing) at any time.
+   An HMS entry alone does not stop the watch: `0500_0100_0003_0007` stood from homing to layer 1 on
+   2026-12-19 while the job ran and the printer's screen showed nothing. The watch names any HMS entry when
+   layer 1 prints; pass it on to the person. A real stop (the plate check of 2026-12-16) also pauses the job
+   or sets a print error.
+   What the 7 min are (2026-12-19, bed already at 70 °C): homing, bed foreign-object and hotend detection,
+   heating, extrusion calibration (~1 min), nozzle wipe, a 2 min bed-temperature settle (stage 82, ran with
+   the bed already hot) and bed levelling (~1 min). The calibrations ran because `send` did not yet send
+   the three-way Off (`automation.md`); the detection steps stay.
    **Backup by computer use**, when the command cannot reach the printer or its codes need words: Bambu
    Studio's *Device* tab. A red banner or pop-up names the problem; *Assistant (HMS)* lists the alerts; the
    *Printing Progress* panel shows the stage; the camera shows the plate. The printer's own screen says the

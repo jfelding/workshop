@@ -155,6 +155,9 @@ def test_start_command_matches_what_studio_sent(job):
     assert p["ams_mapping2"] == [{"ams_id": 33, "slot_id": 4}, {"ams_id": 33, "slot_id": 0}]
     assert p["url"] == "brtc://emmc/Horse_Kit_custom.gcode.3mf" and p["param"] == "Metadata/plate_1.gcode"
     assert (p["bed_type"], p["bed_leveling"], p["flow_cali"], p["layer_inspect"]) == ("textured_plate", False, False, True)
+    assert (p["auto_bed_leveling"], p["extrude_cali_flag"], p["nozzle_offset_cali"]) == (0, 0, 2)
+    on = send.start_command("x.gcode.3mf", {1: (33, 4), 2: (33, 0)}, fil, bed_leveling=True, flow_cali=True)["print"]
+    assert (on["auto_bed_leveling"], on["extrude_cali_flag"]) == (1, 1)
     assert p["sequence_id"] == "20001" and p["command"] == "project_file"
 
 

@@ -159,7 +159,8 @@ def test_alerts_are_codes_bambu_studio_shows():
     ({"gcode_state": "RUNNING", "layer_num": 1}, "printing"),
     ({"gcode_state": "RUNNING", "layer_num": 1, "stg_cur": 0}, "printing"),
     ({"gcode_state": "RUNNING", "layer_num": 40, "stg_cur": -1}, None),     # stale: the previous job's layer
-    ({"gcode_state": "RUNNING", "layer_num": 0, "hms": [{"attr": 1, "code": 2}]}, "fault"),
+    ({"gcode_state": "RUNNING", "layer_num": 0, "hms": [{"attr": 1, "code": 2}]}, None),   # HMS alone: a notice
+    ({"gcode_state": "RUNNING", "layer_num": 1, "hms": [{"attr": 1, "code": 2}]}, "printing"),
     ({"gcode_state": "RUNNING", "layer_num": 0, "print_error": 5}, "fault"),
     ({"gcode_state": "PAUSE", "layer_num": 0}, "fault"),
     ({"gcode_state": "FAILED"}, "fault"),
@@ -204,3 +205,14 @@ def test_watch_still_stops_when_the_job_ends_after_the_grace_period():
     t = iter(range(0, 10_000, 60))
     assert cli.watch(fetch=lambda: {"gcode_state": "FINISH", "stg_cur": 255}, sleep=lambda s: None,
                      clock=lambda: next(t)) == 1
+
+
+def test_watch_follows_a_job_past_an_hms_notice_and_names_it(capsys):
+    """2026-12-19: 0500_0100_0003_0007 stood from homing to layer 1; the job ran and the screen showed nothing."""
+    hms = [{"attr": 0x05000100, "code": 0x00030007}]
+    reports = iter([{"gcode_state": "RUNNING", "layer_num": 0, "stg_cur": 13, "hms": hms},
+                    {"gcode_state": "RUNNING", "layer_num": 0, "stg_cur": 1, "hms": hms},
+                    {"gcode_state": "RUNNING", "layer_num": 1, "stg_cur": 0, "hms": hms}])
+    assert cli.watch(fetch=lambda: next(reports), sleep=lambda s: None) == 0
+    out = capsys.readouterr().out
+    assert "STOPPED" not in out and "0500_0100_0003_0007: tell the person" in out
