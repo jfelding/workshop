@@ -74,3 +74,15 @@ send notes a colour mismatch on every job.
 Sent `scratch/xa-nala/pass2` with `--map 1,0,4` (clear, black, beige; 48 min print, 6 tool changes). It paused at
 the nozzle offset calibration with print error 0300_8042 and HMS 0300_9600_0001_0001: a speck of dust on the bed.
 The person removed it and resumed from the printer; layer 1 started at 20:19, 12 min after Send.
+
+## 2026-12-20 P3C: camera from code, snapshot, desktop window and phone page
+
+The report's `ipcam.rtsp_url` names RTSPS on port 322, path `/streaming/live/1`; LIVE555 with Digest login (`bblp`
+and the access code), H.264 1680 x 1080 at 30 fps. Bambu Studio's viewer stayed open throughout, so the printer
+takes at least two clients. Built `workshop-print snapshot`, `camera` and `web` (`equipment/bambulab-p3c/camera.md`).
+Measured on the Mac (Apple M5), during and just after the "pass2" print, nothing sent to the printer: snapshot
+1.6 s from the camera; phone page first picture 2.2 to 3.5 s, 5.0 fps at the default (1280 px), ffmpeg 22 % of
+one core and 170 MB, server 1 % and 30 MB, 0.3 to 0.6 MB/s per viewer; one ffmpeg for two viewers, stopped 5.4 s
+after they left; back 3.4 s after killing ffmpeg. ffmpeg's `-/i` does not take inputs, so the URL with the access
+code goes in on stdin as an ffconcat script. Not yet tried: an Android phone over Tailscale Serve, the service
+files, a long run.

@@ -4,6 +4,14 @@ Versions of the `workshop` library (`src/workshop`). Knowledge files and project
 
 ## Unreleased
 
+- The P3C camera, read-only (`camera.py`, `web.py`, `web_static/`): `workshop-print snapshot` saves one
+  full-resolution JPEG, `camera` opens the live picture in ffplay, `web` serves a dark phone page on 127.0.0.1:8088
+  (MJPEG camera, snapshot download, fullscreen, state, progress, finish time, layer, temperatures, alert codes) for
+  Tailscale Serve. One ffmpeg per server however many watch; it restarts with backoff and stops 5 s after the last
+  viewer. The stream address comes from the report's `ipcam.rtsp_url`. The access code reaches ffmpeg on its stdin
+  (an ffconcat script), never on a command line, and every ffmpeg message is redacted. `bambu.mqtt_client()` is split
+  out of `fetch_report`. Needs ffmpeg; no new Python dependency.
+
 - New `ws-photo-metadata [--strip] PATH ...`: lists JPEGs that carry EXIF or XMP (a phone's GPS position lives
   there) and with `--strip` removes them in place, pixels untouched; `vendor/` is left as downloaded.
   `ws-check-pictures` runs it on every project, so `check.sh` and CI fail on such a photo. `tools/images.sh`

@@ -8,6 +8,9 @@
     workshop-print open [JOB]           the sliced job as a project in Bambu Studio, ready for "Print plate"
     workshop-print send [JOB] [--map 4,0] [--plate N] [--no-start]
                                         upload a sliced job over port 6000 and start it (printer must be idle)
+    workshop-print snapshot [--output p3c.jpg]   one full-resolution picture from the printer's camera
+    workshop-print camera               the live camera in a desktop window (ffplay)
+    workshop-print web [--port 8088]    read-only phone page: camera, progress, temperatures (camera.md)
 """
 import argparse
 import datetime
@@ -17,7 +20,7 @@ import sys
 import time
 from pathlib import Path
 
-from workshop.printing import bambu, send
+from workshop.printing import bambu, camera, send
 from workshop.printing.tunnel import TunnelError
 
 
@@ -150,6 +153,16 @@ def main(argv=None):
     sd.add_argument("--no-start", action="store_true", help="upload only")
     sd.add_argument("--level", action="store_true", help="auto bed levelling (default Off, as the owner keeps it; sent as Studio's three-way Off/On)")
     sd.add_argument("--flow-cali", action="store_true", help="flow dynamics calibration (default Off; sent as Studio's three-way Off/On)")
+    sn = sub.add_parser("snapshot", help="one picture from the printer's camera")
+    sn.add_argument("--output", "-o", help="JPEG to write (default p3c-<date-time>.jpg here)")
+    sub.add_parser("camera", help="the live camera in a desktop window")
+    wb = sub.add_parser("web", help="read-only phone page with the camera and the print's progress")
+    wb.add_argument("--host", default="127.0.0.1", help="address to listen on (default 127.0.0.1; use Tailscale Serve)")
+    wb.add_argument("--port", type=int, default=8088)
+    wb.add_argument("--fps", type=int, default=5, help="camera pictures per second sent to viewers (default 5; 10 doubles the data)")
+    wb.add_argument("--width", type=int, default=1280, help="camera picture width in pixels (default 1280; the camera gives 1680)")
+    wb.add_argument("--allow-host", action="append", default=[], metavar="NAME",
+                    help="another host name the page may be opened by (localhost and *.ts.net always are)")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "slice":
@@ -205,6 +218,18 @@ def main(argv=None):
                     what = (f"{m['type']} {m['name'] or ''} #{m['colour']}, {m['remaining_percent']} % left"
                             if m["type"] else "empty")
                     print(f"feeder {m['feeder']} slot {m['slot']}: {what}")
+        elif a.cmd == "snapshot":
+            out = Path(a.output or f"p3c-{datetime.datetime.now():%Y%m%d-%H%M%S}.jpg")
+            cfg = bambu.load_config()
+            took = camera.snapshot(cfg, bambu.fetch_report(cfg), out)
+            print(f"{out} ({out.stat().st_size // 1024} kB, {took:.1f} s from the camera)")
+        elif a.cmd == "camera":
+            cfg = bambu.load_config()
+            print("opening the camera window; close it or press q to stop. Read-only: nothing is sent to the printer")
+            return camera.play(cfg, bambu.fetch_report(cfg))
+        elif a.cmd == "web":
+            from workshop.printing import web
+            return web.serve(bambu.load_config(), a.host, a.port, a.fps, a.width, a.allow_host)
         elif a.cmd == "send":
             send.send(a.job or _latest_job(), a.plate, a.map, not a.no_start, a.level, a.flow_cali)
     except (bambu.PrinterError, TunnelError) as exc:

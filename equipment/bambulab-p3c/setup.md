@@ -22,8 +22,8 @@ Before 2026-12-18 the printer was bound to a Bambu account: someone with the acc
 account could not connect from Studio, because local commands are locked while cloud-bound, and Bambu cannot
 share one printer with a second account (BambuStudio issue #11001, June 2026). That is why it went LAN-only.
 
-**The camera is the reason to connect with Bambu Studio.** On the Device tab you see the plate live and how
-the first layer goes.
+**To watch the camera** use Bambu Studio's Device tab, or without Studio `workshop-print camera` (a desktop window) or
+`workshop-print web` (a page for a phone, over Tailscale): [`camera.md`](camera.md).
 
 ### What you need
 

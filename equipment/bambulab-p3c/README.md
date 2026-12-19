@@ -42,7 +42,7 @@ printer's own status report, and each page says what is unverified.
 | Temperatures | Nozzle to 300 °C, bed to 110 °C. Chamber is measured but not heated | `N11.json` |
 | Plate | Textured PEI is the default. Cool Plate, Smooth PEI and 3D Effect are not supported | Studio preset |
 | Feeder | AMS 3P: 7 sealed spool slots, manual loading to the tools, no dryer as standard | Bambu's announcement |
-| Camera | 1080p | `N11.json` |
+| Camera | 1680 x 1080 H.264 at 30 fps over local RTSPS ([`camera.md`](camera.md)) | the stream, 2026-12-20 |
 | Network | Wi-Fi and USB | review, not checked on the unit |
 | Slicer ids | model `Bambu Lab P3C`, model id `N11`, presets end in `@BBL P3C` | Studio presets |
 | Firmware | 01.01.00.00 (2026-12-16) | status report |
@@ -80,6 +80,7 @@ uv run workshop-print watch
 | [`printing.md`](printing.md) | CAD → slice → preview → send → inspect |
 | [`toolchanger.md`](toolchanger.md) | Installed tools, nozzles, prime tower, filament routing, calibration |
 | [`maintenance.md`](maintenance.md) | Cleaning, intervals, spares, known faults |
+| [`camera.md`](camera.md) | The camera: snapshot, desktop window, read-only phone page over Tailscale, service files |
 | [`automation.md`](automation.md) | What works from code, with the evidence; multi-colour slicing from the command line |
 | [`flatten.py`](flatten.py), [`colours.py`](colours.py) | Flatten stock presets for the command line; assign filaments for a multi-colour slice |
 | [`profiles/`](profiles/) | Saved preset sets |
