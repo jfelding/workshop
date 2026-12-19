@@ -207,7 +207,13 @@ uv run python cad/artplates.py --private NAME FILE [--height MM | --width MM] [-
     [--drop-lines MM] [--grow-webs MM] [--inlay]
 ```
 
-which writes to `private/` (git ignores it, so a design you may not share stays off GitHub). `--drop-lines`
+Add a name with `--name TEXT --font FILE.ttf`. It is set as a 0.6 mm inlay (a second filament), as wide as fits up
+to 52 mm and at least 3 mm from the design, under it if there is room, level or tilted 7° like a signature;
+`--name-at U V --name-width MM --name-angle DEG` place it by hand. Strokes are thickened 0.15 mm a side (`--bold`)
+so a script's hairlines reach the 0.6 mm an inlay needs. `--name-cut` cuts it through instead, but a script
+does not survive that: its counters (the hole in an o) fall out and the 0.9 mm minimum eats the hairlines.
+
+All of this writes to `private/` (git ignores it, so a design you may not share stays off GitHub). `--drop-lines`
 fills in white detail lines narrower than that for a clean silhouette; `--grow-webs` keeps them, thicker;
 `--inlay` cuts only 0.6 mm deep and also writes `NAME_inlay.stl`: load both as one object in Studio, the inlay in a
 second filament (alone, the recess would be an unsupported 0.6 mm ceiling). Check `private/NAME_face.png` and the

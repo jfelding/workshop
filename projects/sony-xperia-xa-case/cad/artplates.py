@@ -15,20 +15,24 @@ from pathlib import Path
 
 import numpy as np
 from shapely import voronoi_polygons
-from shapely.affinity import scale
+from shapely.affinity import rotate, scale, translate
 from shapely.geometry import LineString, MultiPoint, Polygon
 from shapely.ops import unary_union
 
 from workshop.cad.checks import fits_bed, overhangs
-from workshop.cad.export import export
+from workshop.cad.export import export, export_many
 
 import art
+import lettering
 import xa
 from plate import BED, gaps, printed
 
 ROOT = Path(__file__).parents[1]
 CLEARANCE = 'plate_c20'      # the first-guess rail clearance; change once the coupons have picked one
 WEB = 1.2                    # web between pattern holes: 3 lines, stiffer than the 0.9 minimum
+INLAY_MIN = 0.6              # narrowest inlay stroke or gap: one wide first-layer line, never cut through
+LABEL_GAP = 3.0              # text stays this far from the design
+LABEL_MAX = 52.0             # widest text, so it keeps some room from the plate edge
 
 
 def voronoi(b, seed=7, n=150):
@@ -90,11 +94,37 @@ def chevrons(b, pitch=5.0, slot=1.4):
 PATTERNS = {'voronoi': voronoi, 'hexfade': hexfade, 'waves': waves, 'chevrons': chevrons}
 
 
-def build(b, name, design, out, through=True, **fix):
-    """Clip, fix, cut, check and export one design; returns its report."""
-    cut, rep = art.printable(design, b, through=through, **fix)
+def build(b, name, design, out, through=True, label=None, label_cut=False, **fix):
+    """Clip, fix, cut, check and export one design; returns its report.
+
+    label: a function from the design's finished cut to a placed label (see `name_label`), set as an inlay, or
+    cut through like the design when label_cut."""
+    if through:
+        cut, rep = art.printable(design, b, through=True, **fix)
+        inl = None
+    else:
+        inl, rep = art.printable(design, b, through=False, min_cut=INLAY_MIN, min_web=INLAY_MIN, **fix)
+        cut = Polygon()
+    if label is not None:
+        lab, where = label(cut.union(inl) if inl is not None else cut)
+        rep['label'] = where
+        # fill gaps between strokes too narrow to print rather than notch the letters to widen them
+        lab = lab.buffer(INLAY_MIN / 2, quad_segs=16).buffer(-INLAY_MIN / 2, quad_segs=16)
+        if label_cut:
+            before = cut
+            cut, r = art.printable(cut.union(lab), b, through=True)
+            rep['label'].update(islands_dropped=r['islands_dropped'], islands_mm2=r['islands_mm2'],
+                                closed_mm2=round(lab.difference(cut).area, 2))
+            rep.update({k: r[k] for k in ('cut_mm2', 'cut_share_of_face', 'narrowest_section_mm')})
+            assert before.difference(cut).area < 0.5, 'the label changed the design'
+        else:
+            closed = lab
+            lab, r = art.printable(closed, b, through=False, min_cut=INLAY_MIN, min_web=INLAY_MIN)
+            rep['label'].update(inlay_mm2=r['cut_mm2'], thin_left_mm2=r['thin_cuts_left_mm2'],
+                                letters_lost_mm2=round(closed.difference(lab).area, 2))
+            inl = lab if inl is None else inl.union(lab)
     blank = xa.plate(b, gaps()[CLEARANCE])
-    p, inlay = art.plate_with(b, gaps()[CLEARANCE], cut, through)
+    p, body = art.plate_with(b, gaps()[CLEARANCE], cut, inl)
     part = printed(p, b)
     assert len(part.solids()) == 1 and part.is_valid, f'{name}: not one valid solid'
     assert fits_bed(part, BED)
@@ -102,18 +132,43 @@ def build(b, name, design, out, through=True, **fix):
                removed_share=round(1 - part.volume / blank.volume, 3),
                overhang_mm2=round(overhangs(part)['steeper_than_45_mm2'], 0))
     out.mkdir(parents=True, exist_ok=True)
-    art.face_png(cut, b, out / f'{name}_face.png', f'{name}: face from the back')
+    art.face_png(cut, b, out / f'{name}_face.png', f'{name}: face from the back', inlay=inl)
     export(name, part, out)
-    if inlay is not None:   # load both STLs as one object in Studio, the inlay as a part in a second filament
-        inl = printed(inlay, b)
-        rep['inlay_parts'] = len(inl.solids())
-        if len(inl.solids()) == 1:
-            export(f'{name}_inlay', inl, out)
+    if body is not None:   # load both STLs as one object in Studio, the inlay as a part in a second filament
+        body = printed(body, b)
+        rep['inlay_parts'] = len(body.solids())
+        if len(body.solids()) == 1:
+            export(f'{name}_inlay', body, out)
         else:
-            from workshop.cad.export import export_many
-            export_many(f'{name}_inlay', inl.solids(), out)
+            export_many(f'{name}_inlay', body.solids(), out)
     print(name, rep)
     return rep
+
+
+def name_label(b, text, font, bold, gap=LABEL_GAP, width=None, at=None, angle=None):
+    """A function from a design's cut to `text` placed in the room the design leaves: as wide as fits, at least
+    `gap` from the design, centred under it if it can be; or exactly at `at` (u, v) with `width` and `angle`."""
+    make = lambda w: lettering.text(text, font, width=w, bold=bold)
+
+    def place(cut):
+        if at is not None:
+            t = rotate(make(width), angle or 0, origin='centroid')
+            x0, y0, x1, y1 = t.bounds
+            t = translate(t, at[0] - (x0 + x1) / 2, at[1] - (y0 + y1) / 2)
+            return t, {'text_width_mm': width, 'angle': angle or 0, 'centre': list(at), 'placed': 'by hand'}
+        free = art.area(b).difference(cut.buffer(gap))
+        x0, y0, x1, y1 = cut.bounds if not cut.is_empty else art.area(b).bounds
+        _, _, _, ay1 = art.area(b).bounds
+        prefer = ((x0 + x1) / 2, (y1 + ay1) / 2)
+        widths = (width, width - 1) if width else (LABEL_MAX, 20)
+        found = art.fit_label(make, free, prefer, widths=widths, angles=(0, -7) if angle is None else (angle,))
+        if found is None:
+            raise SystemExit(f'no room for "{text}" at least {gap} mm from the design')
+        t, w, ang, centre = found
+        x0, y0, x1, y1 = t.bounds
+        return t, {'text_width_mm': round(w, 1), 'text_height_mm': round(y1 - y0, 1), 'angle': ang,
+                   'centre': list(centre), 'placed': 'largest fit'}
+    return place
 
 
 def main():
@@ -126,6 +181,14 @@ def main():
     ap.add_argument('--drop-lines', type=float, default=0.0, help='close white lines narrower than this (mm)')
     ap.add_argument('--grow-webs', type=float, default=0.0, help='shrink every cut by this (mm)')
     ap.add_argument('--inlay', action='store_true', help=f'cut only {art.INLAY} mm deep, for a second colour')
+    ap.add_argument('--name', help='text to add, e.g. a name, set in --font')
+    ap.add_argument('--font', help='a .ttf or .otf file for --name')
+    ap.add_argument('--name-cut', action='store_true', help='cut the text through instead of inlaying it')
+    ap.add_argument('--name-width', type=float, help='text width in mm (default: as wide as fits)')
+    ap.add_argument('--name-at', type=float, nargs=2, metavar=('U', 'V'), help='text centre in mm (needs width)')
+    ap.add_argument('--name-angle', type=float, help='text angle in degrees, negative rises to the right')
+    ap.add_argument('--bold', type=float, help='grow the text strokes by this per side, mm (default 0.15 inlay, '
+                                               '0.3 cut)')
     o = ap.parse_args()
     b = xa.Bumper()
     if o.private:
@@ -139,8 +202,15 @@ def main():
         if o.flip:
             design = scale(design, -1, 1, origin='center')
         design = art.place(design, art.area(b), o.width, o.height, tuple(o.at))
-        rep = build(b, f'art_{name}', design, out, through=not o.inlay, drop_lines=o.drop_lines,
-                    grow_webs=o.grow_webs)
+        label = None
+        if o.name:
+            font = out / 'sources' / Path(o.font).name
+            if Path(o.font).resolve() != font.resolve():
+                shutil.copy2(o.font, font)
+            bold = o.bold if o.bold is not None else (0.3 if o.name_cut else 0.15)
+            label = name_label(b, o.name, font, bold, width=o.name_width, at=o.name_at, angle=o.name_angle)
+        rep = build(b, f'art_{name}', design, out, through=not o.inlay, label=label, label_cut=o.name_cut,
+                    drop_lines=o.drop_lines, grow_webs=o.grow_webs)
         (out / f'art_{name}.json').write_text(json.dumps(rep, indent=1) + '\n')
         return
     out = ROOT / 'exports'

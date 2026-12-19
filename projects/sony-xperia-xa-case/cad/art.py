@@ -9,6 +9,7 @@ A cut-through design has two limits a picture does not:
 - material that ends up surrounded by cut on all sides (an island: a horse's eye) has nothing holding it. It is
   dropped and reported. The inlay mode keeps it, because there the cut only goes INLAY deep.
 """
+import math
 import shutil
 import subprocess
 import tempfile
@@ -117,7 +118,7 @@ def thin(g, w, speck=0.02):
     return unary_union([p for p in polys(rest) if p.area > speck])
 
 
-def printable(cut, b, through=True, grow_webs=0.0, drop_lines=0.0):
+def printable(cut, b, through=True, grow_webs=0.0, drop_lines=0.0, min_cut=MIN_CUT, min_web=MIN_WEB):
     """Clip `cut` to the design area and make it printable. Returns (cut, report).
 
     grow_webs: shrink every cut by this much, which widens every web by twice it (keeps hairline details).
@@ -127,11 +128,11 @@ def printable(cut, b, through=True, grow_webs=0.0, drop_lines=0.0):
         cut = cut.buffer(drop_lines / 2).buffer(-drop_lines / 2)
     cut = cut.buffer(-grow_webs) if grow_webs else cut
     cut = cut.intersection(a)
-    cut = cut.buffer(-MIN_CUT / 2).buffer(MIN_CUT / 2).intersection(a)    # openings too narrow to print
+    cut = cut.buffer(-min_cut / 2).buffer(min_cut / 2).intersection(a)    # openings too narrow to print
     material = face(b).difference(cut)
-    webs = thin(material, MIN_WEB)
-    cut = cut.difference(webs.buffer(MIN_WEB / 2))                         # widen the webs that are too thin
-    cut = cut.buffer(-MIN_CUT / 2).buffer(MIN_CUT / 2).intersection(a)
+    webs = thin(material, min_web)
+    cut = cut.difference(webs.buffer(min_web / 2))                         # widen the webs that are too thin
+    cut = cut.buffer(-min_cut / 2).buffer(min_cut / 2).intersection(a)
     islands = []
     if through:
         parts = polys(face(b).difference(cut))
@@ -147,9 +148,41 @@ def printable(cut, b, through=True, grow_webs=0.0, drop_lines=0.0):
               'islands_dropped': len(islands), 'islands_mm2': round(sum(p.area for p in islands), 2),
               'narrowest_section_mm': round(min(sections), 1),
               'webs_widened_mm2': round(webs.area, 2),
-              'thin_webs_left_mm2': round(thin(rest, MIN_WEB - 0.05).area, 3),
-              'thin_cuts_left_mm2': round(thin(cut, MIN_CUT - 0.05).area, 3)}
+              'thin_webs_left_mm2': round(thin(rest, min_web - 0.05).area, 3),
+              'thin_cuts_left_mm2': round(thin(cut, min_cut - 0.05).area, 3)}
     return cut, report
+
+
+def fit_label(make, free, prefer, widths=(60, 20), angles=(0, -7), step=1.0):
+    """Place a label as wide as fits inside `free`, closest to the point `prefer` among the widest fits.
+
+    make(width) gives the label at that width; returns (label, width, angle, centre) or None."""
+    from shapely.prepared import prep
+    room = prep(free)
+    x0, y0, x1, y1 = free.bounds
+
+    def spot(w):
+        best = None
+        for ang in angles:
+            t = affinity.rotate(make(w), ang, origin='centroid')
+            hull = t.convex_hull.simplify(0.2)
+            tx0, ty0, tx1, ty1 = t.bounds
+            for cu in np.arange(x0 + (tx1 - tx0) / 2, x1 - (tx1 - tx0) / 2 + 1e-9, step):
+                for cv in np.arange(y0 + (ty1 - ty0) / 2, y1 - (ty1 - ty0) / 2 + 1e-9, step):
+                    dx, dy = cu - (tx0 + tx1) / 2, cv - (ty0 + ty1) / 2
+                    if not room.contains(affinity.translate(hull, dx, dy)):
+                        continue
+                    d = math.hypot(cu - prefer[0], cv - prefer[1])
+                    if best is None or d < best[0]:
+                        best = (d, affinity.translate(t, dx, dy), w, ang, (round(cu, 1), round(cv, 1)))
+        return best and best[1:]
+
+    lo, hi, found = widths[1], widths[0], None
+    while hi - lo > 1:
+        mid = (lo + hi) / 2
+        s = spot(mid)
+        lo, hi, found = (mid, hi, s) if s else (lo, mid, found)
+    return found or spot(lo)
 
 
 # --- into the solid --------------------------------------------------------------------------
@@ -165,17 +198,19 @@ def prism(g, b, z0, z1):
     return extrude(faces, amount=z1 - z0)
 
 
-def plate_with(b, gap, cut, through=True):
-    """(plate, inlay): the plate with `cut` through it, or with `cut` INLAY deep and the inlay body beside it."""
+def plate_with(b, gap, cut, inlay=None):
+    """(plate, inlay): the plate with `cut` through it and `inlay` INLAY deep, and the inlay body (or None)."""
     p = xa.plate(b, gap)
-    if through:
-        return p - prism(cut, b, b.zb - 1, b.zt + 1), None
-    inlay = p & prism(cut, b, b.zt - INLAY, b.zt + 1)
-    return p - inlay, inlay
+    if cut is not None and not cut.is_empty:
+        p -= prism(cut, b, b.zb - 1, b.zt + 1)
+    if inlay is None or inlay.is_empty:
+        return p, None
+    body = p & prism(inlay, b, b.zt - INLAY, b.zt + 1)
+    return p - body, body
 
 
-def face_png(cut, b, path, title):
-    """The face as it will look from the back: plate grey, cuts dark, the design area dashed."""
+def face_png(cut, b, path, title, inlay=None):
+    """The face as it will look from the back: plate grey, cuts dark, an inlay beige, the design area dashed."""
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -184,6 +219,10 @@ def face_png(cut, b, path, title):
         ax.fill(*p.exterior.xy, color='#b9c6d3')
         for h in p.interiors:
             ax.fill(*h.xy, color='#2b2b2b')
+    for p in polys(inlay) if inlay is not None else []:
+        ax.fill(*p.exterior.xy, color='#c9a979')
+        for h in p.interiors:
+            ax.fill(*h.xy, color='#b9c6d3')
     for p in polys(area(b)):
         ax.plot(*p.exterior.xy, color='#0a7', lw=0.5, ls='--')
     ax.set_xlim(-1, b.y1 - b.y0 + 1); ax.set_ylim(b.x1 - b.x0 + 1, -1); ax.set_aspect('equal'); ax.axis('off')

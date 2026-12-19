@@ -33,3 +33,8 @@ the side slots split its footprint, so it now starts at z 7.
 - Lesson: slots across the plate are hinge lines (wavy horizontal slots left 7.7 mm of plate across the narrowest
   line); lengthwise slots leave 37 mm. The report now gives the narrowest section.
 - Two private horse plates built in `private/` from the user's files; not for publishing.
+- Names: `cad/lettering.py` sets text from a TTF (fontTools, which matplotlib already brings). Parisienne
+  (OFL) at 51 mm: hairlines ~0.35 mm, so an inlay with strokes grown 0.15 a side (0.65 mm) keeps the letterforms;
+  cut through, the same name was unreadable (counters fall out, hairlines below 0.9 mm close). Gaps between
+  strokes narrower than 0.6 are filled before the clean-up, which otherwise notched the letters.
+- Built (private, not for publishing): art_horse_norah and art_horsehead_norah, "Norah" inlaid under the horse.
