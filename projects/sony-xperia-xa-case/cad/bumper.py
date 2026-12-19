@@ -1,7 +1,10 @@
-"""The bumpers, printed screen side down: the drop-in one (the plate lies on the phone, no supports), the
-sliding one and its spare with a looser cavity.
+"""The bumpers, printed screen side down: the drop-in one (the plate lies on the phone, no supports), a tight
+drop-in one, the sliding one and its spare with a looser cavity.
 
-    uv run python cad/bumper.py     # writes exports/bumper_dropin.*, bumper.* and bumper_loose.* (.stl .step .png)
+The tight drop-in one closes the c20 plate's printed gap (the pocket made for plate_c00) and adds STIFF_BAND
+round the long sides, for plates already printed that pop out of the first one.
+
+    uv run python cad/bumper.py     # writes exports/bumper_dropin*.*, bumper.* and bumper_loose.* (.stl .step .png)
 """
 from pathlib import Path
 
@@ -10,6 +13,7 @@ from workshop.cad.export import export
 
 import measurements as m
 import xa
+from plate import gaps
 
 OUT = Path(__file__).parents[1] / "exports"
 BED = (256, 256, 260)   # Bambu Lab P3C, equipment/bambulab-p3c
@@ -21,7 +25,9 @@ def printed(b):
 
 
 def main():
-    for name, b in (("bumper_dropin", xa.Bumper(dropin=True)), ("bumper", xa.Bumper()),
+    g = gaps()
+    tight = xa.Bumper(dropin=True, inset=g["plate_c20"] - g["plate_c00"], seat=0.0, band=m.STIFF_BAND)
+    for name, b in (("bumper_dropin", xa.Bumper(dropin=True)), ("bumper_dropin_tight", tight), ("bumper", xa.Bumper()),
                     ("bumper_loose", xa.Bumper(m.LOOSE_EXTRA, m.LOOSE_EXTRA_DEPTH))):
         part = printed(b)
         assert fits_bed(part, BED)

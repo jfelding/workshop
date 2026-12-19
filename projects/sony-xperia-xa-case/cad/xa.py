@@ -31,7 +31,7 @@ def rrect_face(x0, x1, y0, y1, r, z):
 class Bumper:
     """Derived sizes of one bumper. `extra` loosens the cavity (spare bumper); `wall` = vendor for the overlay."""
 
-    def __init__(self, extra=0.0, extra_depth=0.0, wall=None, dropin=False):
+    def __init__(self, extra=0.0, extra_depth=0.0, wall=None, dropin=False, inset=0.0, seat=None, band=0.0):
         self.L = dim('CAVITY_LENGTH') + extra
         self.W = dim('CAVITY_WIDTH') + extra
         self.D = dim('CAVITY_DEPTH') + extra_depth
@@ -44,6 +44,9 @@ class Bumper:
         self.Ro = dim('OUTER_CORNER_R')
         self.zf = -dim('FRONT_LIP')             # screen-side face, on the bed
         self.dropin = dropin                    # no rear lip: the plate lies on the phone in a closed dovetail
+        self.inset = inset                      # drop-in: the dovetail pocket this much smaller a side (a tight one)
+        self.seat = dim('DROPIN_SEAT') if seat is None else seat
+        self.band = band                        # drop-in: outward band on the long sides round the pocket, for stiffness
         self.zb = self.D + (0 if dropin else dim('REAR_LIP'))   # where the plate's inner face rests
         self.zt = self.zb + dim('PLATE')        # top of the rails, flush with the plate
 
@@ -149,9 +152,9 @@ def channel(b):
     """Where the plate may be: the dovetail swept out past the bottom end, plus the undercut-free tail zone.
     Drop-in: the closed dovetail, DROPIN_SEAT lower, open to the back."""
     if b.dropin:
-        sz = dim('DROPIN_SEAT')
-        c = dovetail(b, 0.0, b.zb - 0.01).translate((0, 0, -sz))
-        return c + extrude(plate_outline(b, dim('RAIL_UNDERCUT'), b.zt - sz - 0.01), amount=sz + 1)
+        sz, i = b.seat, b.inset
+        c = dovetail(b, i, b.zb - 0.01).translate((0, 0, -sz))
+        return c + extrude(plate_outline(b, dim('RAIL_UNDERCUT') + i, b.zt - sz - 0.01), amount=sz + 1)
     c = dovetail(b, 0.0, b.zb - 0.01)
     c += c.translate((-40, 0, 0))
     s = dim('RAIL_STEM')
@@ -199,11 +202,25 @@ def rim_cuts(b):
 def bumper(b, with_rails=True):
     body = phone_side(b)
     if b.dropin:
-        return body + rrect(b.x0, b.x1, b.y0, b.y1, b.Ro, b.zb, b.zt) - channel(b)
+        body += rrect(b.x0, b.x1, b.y0, b.y1, b.Ro, b.zb, b.zt)
+        if b.band:
+            body += stiffening_band(b)
+        return body - channel(b)
     if with_rails:
         body += rails(b)
         body -= rim_cuts(b)
     return body
+
+
+def stiffening_band(b):
+    """`b.band` more wall outside the long sides, over the rail and the wall just under it: the part that bends
+    when the plate is pushed out. It starts above the button openings and their flares, with a 45° underside so
+    it prints without support."""
+    t = b.band
+    z0 = dim('SLOT_Z')[1] + dim('OPENING_FLARE') + 0.2
+    outer = lambda d, z: rrect_face(b.x0, b.x1, b.y0 - d, b.y1 + d, b.Ro, z)
+    grown = loft([outer(0, z0), outer(t, z0 + t)]) + extrude(outer(t, z0 + t), amount=b.zt - z0 - t)
+    return grown - rrect(b.x0, b.x1, b.y0, b.y1, b.Ro, z0 - 1, b.zt + 1)
 
 
 def window(b, z0, z1):

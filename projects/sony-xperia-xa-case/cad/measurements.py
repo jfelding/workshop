@@ -94,6 +94,9 @@ WINDOW_CHAMFER = 0.5        # outward chamfer on the window's outer edge
 # against the same 45° dovetail flanks, closed on all four sides.
 DROPIN_SEAT = 0.1           # the pocket sits this much lower: a plate printed with SLIDE_CLEARANCES[1] (0.1 a side
                             # once printed) rides that far up the 45° flanks, so its inner face lands at the phone's back
+STIFF_BAND = 0.4            # bumper_dropin_tight: this much more wall outside the long sides at the pocket, so
+                            # the rail root is 2.0 instead of 1.6: (2.0/1.6)^3, about twice as stiff against the
+                            # plate being pushed out (the first drop-in bent open after some flexing, 2026-12-19)
 SHIMS = (0.2, 0.4, 0.6)     # plate-shaped shims between plate and phone, if the real phone rattles
 THIN_PLATE_TRIM = 0.4       # the thin plate leaves this off its inner face (the land), if the phone is tight
 SHIM_GAP = 0.2              # shim outline this far inside the cavity

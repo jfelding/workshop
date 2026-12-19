@@ -28,6 +28,7 @@ Not the XA1, XA Ultra or XA2: those are different phones, and no geometry from t
 | Picture | Part | File | How many | Notes |
 |---|---|---|---|---|
 | <img src="exports/bumper_dropin.png" width="200"> | Bumper, drop-in | `exports/bumper_dropin.stl` | 1 | PETG, screen side down, no supports; 11.1 mm thick; 8.0 g; CC BY-NC-SA |
+| <img src="exports/bumper_dropin_tight.png" width="200"> | Bumper, drop-in, tight | `exports/bumper_dropin_tight.stl` | — | PETG, screen side down, no supports; 7.6 g, about 26 min. For a plate already printed that pops out of the first: no gap round the plate, and 0.4 mm more wall on the long sides at the pocket (about twice as stiff); 70.2 mm wide; CC BY-NC-SA |
 | <img src="exports/plate_dropin.png" width="200"> | Backplate, drop-in | `exports/plate_dropin.stl` | per design | blank; the art plates below are this shape |
 | <img src="exports/plate_dropin_thin.png" width="200"> | Thin backplate | `exports/plate_dropin_thin.stl` | only if needed | 1.2 mm: 0.4 mm more room if the phone is tight |
 | <img src="exports/shim_020.png" width="200"> | Shim 0.2 | `exports/shim_020.stl` | only if needed | between plate and phone if it rattles; 2.4 g |
