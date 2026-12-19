@@ -189,3 +189,18 @@ def test_cli_send_reports_a_refusal(job, monkeypatch, capsys):
     monkeypatch.setattr(send.bambu, "fetch_report", lambda cfg: {**IDLE, "gcode_state": "RUNNING"})
     assert cli.main(["send", str(job), "--map", "4,0"]) == 1
     assert "leave it alone" in capsys.readouterr().err
+
+
+def _with_tools(mounted):
+    """IDLE plus a rack of tools 2-4, `mounted` on the carriage (its snow equals the extruder's)."""
+    return {**IDLE, "device": {"extruder": {"info": [{"snow": f"t{mounted}"}]},
+                               "nozzle": {"info": [{"addr_id": n, "snow": f"t{n}"} for n in (2, 3, 4)]}}}
+
+
+def test_tool_note_names_a_swap_and_the_spool_already_mounted(job):
+    """2026-12-19: slate (slot 3) sent with beige's tool 4 on the carriage; the swap and offset calibration cost ~1 min."""
+    one = send.job_info(job)["filaments"][:1]
+    note = send.tool_note({1: (33, 3)}, one, _with_tools(4))
+    assert "tool 4 is on the carriage" in note and "--map 4 would skip it" in note
+    assert send.tool_note({1: (33, 4)}, one, _with_tools(4)) is None
+    assert send.tool_note({1: (33, 3)}, one, IDLE) is None          # no tool data: say nothing

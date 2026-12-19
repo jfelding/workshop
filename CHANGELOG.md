@@ -4,6 +4,11 @@ Versions of the `workshop` library (`src/workshop`). Knowledge files and project
 
 ## Unreleased
 
+- `workshop-print watch --to-end` follows the job past layer 1 to its finish (exit 0) or a stop (1), printing
+  progress every 10 %. `send` notes when the job's first tool is not on the carriage (a swap plus nozzle offset
+  calibration, about 1 min) and names the `--map` that avoids it when the mounted tool holds the same material.
+  `preview` shows the start routine as `send` runs it (about 5 min, levelling and flow calibration Off) beside
+  the slicer's figure, which assumes both.
 - `workshop-print watch` and `status` name the start-routine stage as Bambu Studio does ("13 homing toolhead",
   "39 nozzle offset calibration"; `bambu.STAGES` from Studio's `get_stage_string`); a stage Studio does not name
   stays a number. `send` no longer warns about colour on a one-filament job: slicing keeps the preset's

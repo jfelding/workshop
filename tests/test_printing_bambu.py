@@ -222,3 +222,18 @@ def test_stages_are_named_from_studio_and_unknown_ones_stay_numbers():
     assert bambu.stage_name(13) == "13 homing toolhead"
     assert bambu.stage_name(39) == "39 nozzle offset calibration"
     assert bambu.stage_name(82) == "82" and bambu.stage_name(-1) == "-1" and bambu.stage_name(None) == "None"
+
+
+def test_watch_to_end_follows_the_job_to_its_finish_or_its_stop(capsys):
+    run = [{"gcode_state": "RUNNING", "layer_num": 0, "stg_cur": 13},
+           {"gcode_state": "RUNNING", "layer_num": 1, "stg_cur": 0, "mc_percent": 1, "mc_remaining_time": 29},
+           {"gcode_state": "RUNNING", "layer_num": 40, "stg_cur": 0, "mc_percent": 52, "mc_remaining_time": 14}]
+    reports = iter(run + [{"gcode_state": "FINISH", "layer_num": 80, "stg_cur": 255, "mc_percent": 100}])
+    assert cli.watch(fetch=lambda: next(reports), sleep=lambda s: None, to_end=True) == 0
+    out = capsys.readouterr().out
+    assert "layer 1 is printing" in out and "50 %" in out and "finished" in out
+    reports = iter(run + [{"gcode_state": "PAUSE", "layer_num": 41, "stg_cur": 0, "print_error": 0x0C008016}])
+    assert cli.watch(fetch=lambda: next(reports), sleep=lambda s: None, to_end=True) == 1
+    assert "STOPPED" in capsys.readouterr().out
+    reports = iter(run)                                             # without --to-end it still stops at layer 1
+    assert cli.watch(fetch=lambda: next(reports), sleep=lambda s: None) == 0

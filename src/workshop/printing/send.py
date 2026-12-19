@@ -103,6 +103,24 @@ def check_map(mapping, filaments, loaded):
     return warnings
 
 
+def tool_note(mapping, filaments, report):
+    """A note when the job's first filament is in a tool that is not on the carriage, or None.
+
+    Feeder slot n feeds tool n (toolchanger.md). A swap adds the change and nozzle offset calibration, about 1 min
+    (2026-12-19); naming a spool of the same type already in the mounted tool lets the person choose it instead.
+    """
+    tools = bambu.tools(report)
+    mounted = next((t["slot"] for t in tools if t["mounted"]), None)
+    first = mapping[filaments[0]["id"]][1]
+    if mounted is None or first == mounted:
+        return None
+    note = f"tool change: tool {mounted} is on the carriage, the job starts with tool {first}: about 1 min more"
+    same = [m for m in loaded_spools(report) if m["slot"] == mounted and m["type"] == filaments[0]["type"]]
+    if same and len(filaments) == 1:
+        note += f" (slot {mounted} holds {same[0]['type']} #{same[0]['colour']}: --map {mounted} would skip it)"
+    return note
+
+
 def remote_name(f):
     stem = f.parent.name if f.name == "job.3mf" else f.stem      # a workshop-print job is named by its directory
     name = re.sub(r"[^A-Za-z0-9._-]+", "_", stem.removesuffix(".gcode"))[:60]
@@ -172,6 +190,9 @@ def send(path, plate=1, map_text=None, start=True, bed_leveling=False, flow_cali
     mapping = parse_map(map_text, info["filaments"], loaded) if map_text else auto_map(info["filaments"], loaded)
     for w in check_map(mapping, info["filaments"], loaded):
         out(f"note: {w}")
+    swap = tool_note(mapping, info["filaments"], report)
+    if swap:
+        out(f"note: {swap}")
     for fil in info["filaments"]:
         out(f"filament {fil['id']} {fil['type']} #{fil['colour']} {fil['grams']} g → feeder {mapping[fil['id']][0]} "
             f"slot {mapping[fil['id']][1]}")
@@ -186,5 +207,5 @@ def send(path, plate=1, map_text=None, start=True, bed_leveling=False, flow_cali
     command = start_command(name, mapping, info["filaments"], plate, bed_leveling, flow_cali)
     time.sleep(2)                                  # the printer settles the file before it opens it
     (publish_fn or publish)(cfg, command)
-    out(f"started plate {plate}: follow it with 'workshop-print watch'")
+    out(f"started plate {plate}: follow it with 'workshop-print watch' (--to-end to the finish)")
     return name

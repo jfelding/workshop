@@ -337,6 +337,12 @@ STAGES = {
     77: 'Preparing AMS',
 }
 
+# The start routine as `send` runs it (levelling and flow calibration Off), measured on 2026-12-19 with the bed warm:
+# Send to layer 1 in about 6 min, of which a tool swap plus nozzle offset calibration (stages 4 and 39) took about
+# 1 min. The slicer's own figure assumes levelling and flow calibration (7 min 27 s; measured 7 min 17 s with both).
+SEND_START_S = 5 * 60
+TOOL_SWAP_S = 60
+
 
 def stage_name(stage):
     """'13 homing toolhead'-style label for a `stg_cur` value; the bare number when Studio does not name it."""
