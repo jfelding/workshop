@@ -145,6 +145,8 @@ def test_map_by_hand_and_check_it(job):
     with pytest.raises(bambu.PrinterError, match="holds PLA"):
         send.check_map(send.parse_map("2,0", fil, loaded), fil, loaded)
     assert "holds #688197" in send.check_map(send.parse_map("3,0", fil, loaded), fil, loaded)[0]
+    one = fil[:1]                                   # one filament: the colour is the person's pick, not a mismatch
+    assert send.check_map({1: (33, 3)}, one, loaded) == []
 
 
 def test_start_command_matches_what_studio_sent(job):

@@ -86,7 +86,10 @@ def parse_map(text, filaments, loaded):
 
 
 def check_map(mapping, filaments, loaded):
-    """Refuse a slot that is empty or holds another material. Returns warnings for colour differences."""
+    """Refuse a slot that is empty or holds another material. Returns warnings for colour differences.
+
+    Colour is only how a multi-filament job tells its filaments apart; a one-filament job gets no colour warning,
+    since slicing keeps the preset's placeholder colour and the person picked the spool."""
     by_slot = {(m["feeder"], m["slot"]): m for m in loaded}
     warnings = []
     for f in filaments:
@@ -95,7 +98,7 @@ def check_map(mapping, filaments, loaded):
             raise bambu.PrinterError(f"filament {f['id']} is mapped to feeder slot {mapping[f['id']]}, which is empty")
         if m["type"] != f["type"]:
             raise bambu.PrinterError(f"filament {f['id']} is {f['type']} but slot {mapping[f['id']]} holds {m['type']}")
-        if (m["colour"] or "").upper() != f["colour"]:
+        if len(filaments) > 1 and (m["colour"] or "").upper() != f["colour"]:
             warnings.append(f"filament {f['id']} is #{f['colour']}, slot {mapping[f['id']]} holds #{m['colour']}")
     return warnings
 

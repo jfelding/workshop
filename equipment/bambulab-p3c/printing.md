@@ -130,10 +130,12 @@ number in a doc, a log or an earlier session is history, not the current state.
    2026-12-19 while the job ran and the printer's screen showed nothing. The watch names any HMS entry when
    layer 1 prints; pass it on to the person. A real stop (the plate check of 2026-12-16) also pauses the job
    or sets a print error.
-   What the 7 min are (2026-12-19, bed already at 70 °C): homing, bed foreign-object and hotend detection,
-   heating, extrusion calibration (~1 min), nozzle wipe, a 2 min bed-temperature settle (stage 82, ran with
-   the bed already hot) and bed levelling (~1 min). The calibrations ran because `send` did not yet send
-   the three-way Off (`automation.md`); the detection steps stay.
+   Stages are named as Bambu Studio names them (`bambu.STAGES`, from its `get_stage_string`); Studio does not
+   name 82. With levelling and flow calibration Off (2026-12-19, second send, bed warm) Send to layer 1 took
+   about 6 min: homing, bed foreign-object detection (74), chamber cooling (29), a tool change (4), nozzle
+   wipe (14), vibration compensation (3), a 2 min wait at stage 82, nozzle offset calibration (39, ~50 s; it
+   runs after a tool change and sets the picked tool's offsets, so `send` leaves it on auto), calibration
+   lines (51). None of these is ours to skip. With levelling and flow calibration On it was 7 min 17 s.
    **Backup by computer use**, when the command cannot reach the printer or its codes need words: Bambu
    Studio's *Device* tab. A red banner or pop-up names the problem; *Assistant (HMS)* lists the alerts; the
    *Printing Progress* panel shows the stage; the camera shows the plate. The printer's own screen says the

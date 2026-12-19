@@ -80,7 +80,7 @@ def watch(minutes=20.0, every=15.0, fetch=None, sleep=time.sleep, clock=time.mon
             sleep(every)
             continue
         st = bambu.status(report)
-        line = (f"{st['state']}, stage {st['stage']}, layer {st['layer'][0]}/{st['layer'][1]}, "
+        line = (f"{st['state']}, stage {bambu.stage_name(st['stage'])}, layer {st['layer'][0]}/{st['layer'][1]}, "
                 f"{st['remaining_min']} min left" + "".join(f"; {a}" for a in st["alerts"]))
         if line != last:
             print(f"{datetime.datetime.now():%H:%M:%S} {line}", flush=True)
@@ -168,7 +168,7 @@ def main(argv=None):
                 print(f"local commands: {'locked (Developer mode off)' if data['commands_locked'] else 'open'}; "
                       f"local video: {'on' if data['local_video'] else 'off'}")
                 if not bambu.is_idle(report) and data["stage"] not in (None, 0):
-                    print(f"stage {data['stage']}: not printing yet (start routine) or paused")
+                    print(f"stage {bambu.stage_name(data['stage'])}: not printing yet (start routine) or paused")
                 for alert in data["alerts"]:
                     print(f"{'notice' if alert.startswith('HMS') else 'ALERT'}: {alert}")
             else:

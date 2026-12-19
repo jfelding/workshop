@@ -216,3 +216,9 @@ def test_watch_follows_a_job_past_an_hms_notice_and_names_it(capsys):
     assert cli.watch(fetch=lambda: next(reports), sleep=lambda s: None) == 0
     out = capsys.readouterr().out
     assert "STOPPED" not in out and "0500_0100_0003_0007: tell the person" in out
+
+
+def test_stages_are_named_from_studio_and_unknown_ones_stay_numbers():
+    assert bambu.stage_name(13) == "13 homing toolhead"
+    assert bambu.stage_name(39) == "39 nozzle offset calibration"
+    assert bambu.stage_name(82) == "82" and bambu.stage_name(-1) == "-1" and bambu.stage_name(None) == "None"

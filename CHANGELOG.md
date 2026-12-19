@@ -4,6 +4,11 @@ Versions of the `workshop` library (`src/workshop`). Knowledge files and project
 
 ## Unreleased
 
+- `workshop-print watch` and `status` name the start-routine stage as Bambu Studio does ("13 homing toolhead",
+  "39 nozzle offset calibration"; `bambu.STAGES` from Studio's `get_stage_string`); a stage Studio does not name
+  stays a number. `send` no longer warns about colour on a one-filament job: slicing keeps the preset's
+  placeholder colour, so the warning fired on every job. Second real send: levelling and flow calibration Off
+  held, layer 1 after about 6 min.
 - `workshop-print send` sends Studio's three-way switches `auto_bed_leveling`, `extrude_cali_flag` (0 off,
   1 on) and `nozzle_offset_cali` (2 auto). With only the booleans the P3C levelled the bed and calibrated flow
   on the first real send (2026-12-19). `workshop-print watch` no longer stops on an HMS entry alone, only on a
