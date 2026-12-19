@@ -21,3 +21,21 @@ merged both ways (branch `reconcile-p3c`):
 - Spools straightened out: the carrier and Eaton prints 1-2 were untagged black PETG, print 3 PETG Basic, all
   sliced as Generic PETG.
 No print was started and no printer setting was changed.
+
+## 2026-12-19 Horse kit card on the P3C; slot 0 confirmed
+
+- The owner confirmed the untagged black spool in feeder slot 0 is **Elegoo PETG Pro** (sliced as Generic PETG).
+  It shows `None % left` because it has no tag; check it has enough left by eye.
+- Job: `Horse_Kit_Card_Frameless_AMS_Optimized_custom.3mf` (a downloaded model, not in the repo), 2 PETG
+  colours (beige PETG Basic, slot 4; black Elegoo PETG Pro, slot 0), 17.8 g, about 44 min.
+- After the switch to LAN-only (2026-12-18), Bambu Studio's *Send print job* dialog opened blank. Studio had
+  been running since 2026-12-17, still connected to the printer through the old cloud account.
+- The owner then asked for the job to be sent from code, overriding the "never send from code" rule for this
+  job. It sliced fine from the command line (`--slice 0 --export-3mf` on the Studio-made 3MF: 17.81 g, 43 m 47 s,
+  2 tool changes, the same as the window). The upload failed: the printer's file server refuses writes (`553`)
+  with no storage card fitted, so nothing was sent. `automation.md` updated with the finding and the filament
+  map format read from the report.
+- After adding the printer to Studio over LAN, Studio said the job was sent and the printer failed it at once;
+  the printer's report still showed the previous job. Cause, as far as the evidence goes: no storage card, so
+  there is nowhere for a LAN-only job to land (`setup.md`). Next: fit a card and send again.
+- The owner dropped the plate-clear word and the no-send-from-code rule (`log/decisions.md`, 2026-12-19).

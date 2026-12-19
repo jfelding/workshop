@@ -6,8 +6,8 @@
     workshop-print materials            what filament is loaded in each feeder slot
     workshop-print watch                after Send: wait until layer 1 prints, or stop on the printer's alert
     workshop-print open [JOB]           the sliced job as a project in Bambu Studio, ready for "Print plate"
-    workshop-print send --no-start      refuses: jobs go to the printer only through Bambu Studio's window
-    workshop-print start                refuses: same
+    workshop-print send --no-start      not built yet: send from Bambu Studio's window
+    workshop-print start                not built yet: same
 """
 import argparse
 import datetime
@@ -19,8 +19,8 @@ from pathlib import Path
 
 from workshop.printing import bambu
 
-REFUSED = ("is refused by rule, not by the printer: this code never sends or starts a print. A person asks for "
-           "the job and confirms the plate is clear, then it goes from Bambu Studio's window: run "
+REFUSED = ("is not built yet: uploading a job needs a storage card in the printer "
+           "(equipment/bambulab-p3c/automation.md). Send it from Bambu Studio's window: run "
            "'workshop-print open' and use Print plate (equipment/bambulab-p3c/printing.md).")
 
 
@@ -139,8 +139,7 @@ def main(argv=None):
             if not project.exists():
                 raise bambu.PrinterError(f"no job.3mf in {job}")
             _preview(job)
-            # Nothing here sends. Sending and starting are clicks in Bambu Studio, after a person has said
-            # the plate is clear (equipment/bambulab-p3c/README.md).
+            # Nothing here sends: sending is Bambu Studio's Print plate.
             if _studio_running():
                 # Launching again starts a second copy, and File -> Import would drop the job's settings.
                 print("Bambu Studio is already running. In its window use File → Open Project (not Import):")

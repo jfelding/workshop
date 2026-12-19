@@ -12,11 +12,11 @@ printer works. Nothing has ever been sent to it from this repo.
 | Status over local MQTT | **works**, listen-only | `workshop-print status` during a running cloud job: state, job, percent, layer, minutes left, temperatures. First read 2026-12-16 while the printer was bound to a Bambu account; the access code alone was enough. Unchanged in LAN-only mode since 2026-12-18 |
 | Loaded materials and installed tools | **works**, listen-only | `workshop-print materials`: 7 feeder slots (type, name, colour, percent left) and 5 tools (nozzle, hotend, filament, which is on the carriage) |
 | Developer mode | **on since 2026-12-18**, read from the report | Bit `0x20000000` of the report's `fun` field is now clear: the printer takes unsigned local commands. `workshop-print status` prints "local commands: open" (it printed "locked" while the bit was set, 2026-12-16 to 2026-12-18) |
-| File server (FTPS, port 990) | **login works**, nothing uploaded | User `bblp` and the access code logged in (2026-12-16, Developer mode still off); the top folder lists empty (no storage card: `sdcard: false`). Upload itself is untested |
-| Start a job from our code | **technically open, forbidden by rule** | With Developer mode on, the MQTT start command is no longer locked. `AGENTS.md` still says never send from code: a person, or an agent operating Bambu Studio's window on a person's word, starts prints. Untested on purpose |
+| File server (FTPS, port 990) | **login works, upload refused** | User `bblp` and the access code logged in (2026-12-16, Developer mode still off). 2026-12-19, LAN-only with Developer mode on: an upload to the top folder is refused with `553`, and `data`, `cache`, `model`, `sdcard`, `usb`, `udisk` cannot be entered. With no storage card (`sdcard: false`) there is nowhere to put a job, so code cannot send one. Studio's own jobs still arrive (`gcode_file` `/data/Metadata/plate_1.gcode`), presumably through its network plugin on ports 6000/3000 |
+| Start a job from our code | **open, blocked by storage** | With Developer mode on, the MQTT start command is no longer locked. A job must first be uploaded over FTPS, which needs a storage card (row above). Not built yet |
 | Open ports | checked 2026-12-18 | 8883 (MQTT), 990 (FTPS), 322 (local video), 6000, 3000, 3002 answer; no web or SSH. 322 refused before the local video was switched on |
 | Camera | **on locally since 2026-12-18** | The report's `rtsp_url` is no longer `disable` and port 322 answers. Not yet viewed from Studio or an agent. Port 6000 is open but on this family it serves job files, not pictures (per ha-bambulab) |
-| Tool and filament assignment from code | untested | in the window, the send dialog maps filaments to slots |
+| Tool and filament assignment from code | read, not sent | The report's `mapping` lists each job filament's source as feeder id × 256 + slot (feeder 33 slot 0 = 8448), 65535 for none (2026-12-19). Otherwise untested | in the window, the send dialog maps filaments to slots |
 
 MQTT is the small publish/subscribe protocol the printer uses to report its state; FTPS is file transfer
 over an encrypted connection; RTSP is a video stream protocol.
@@ -31,9 +31,9 @@ uv run workshop-print preview [job]      # time, grams, layers, tool changes, he
 uv run workshop-print status [--json]    # asks the printer for one report
 uv run workshop-print materials [--json] # filament per feeder slot
 uv run workshop-print open [job]         # the sliced job in Bambu Studio's window; sends nothing
-uv run workshop-print send --no-start    # refuses by rule: jobs go through Bambu Studio's window
-uv run workshop-print start              # refuses by rule: same
-uv run workshop-print watch              # follows a job a person sent until it prints, fails or ends
+uv run workshop-print send --no-start    # not built yet: send from Bambu Studio's window
+uv run workshop-print start              # not built yet: same
+uv run workshop-print watch              # follows a sent job until it prints, fails or ends
 ```
 
 `status` and `materials` connect to port 8883 with TLS, user `bblp` and the access code, subscribe to the
@@ -55,7 +55,8 @@ on the carriage is the one whose `snow` equals `device.extruder.info[0].snow`; `
 being fed. Empty slots report a blank `tray_type`.
 
 Next, with the printer idle and a person present: the same read with a slot physically emptied. Upload and
-start from code stay out by rule (`AGENTS.md`), although Developer mode no longer blocks them.
+start from code: fit a storage card, then upload over FTPS and publish the start command with the filament
+map read from the report (see the table above).
 
 ## Reaching the printer from another network
 
@@ -72,8 +73,7 @@ Tested 2026-12-16 over a Tailscale subnet route (Tailscale is a private network 
 `status` and `materials` answered from another network. An approved route also needs an access rule for the
 printer's ports (8883, 990, 322, 6000, 3000, 3002); without one, packets are dropped silently and the read
 times out. Studio's automatic discovery does not cross networks (it listens for a local broadcast), so there
-the printer is added by IP address and access code; untested. Developer mode being on does not change what an
-agent may do (`AGENTS.md`): read freely, operate Studio's window on a person's word, never send from code.
+the printer is added by IP address and access code; untested.
 
 ## Multi-colour slicing from the command line
 
