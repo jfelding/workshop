@@ -31,6 +31,8 @@ ROOT = Path(__file__).parents[1]
 CLEARANCE = 'plate_c20'      # the plate's gap (the drop-in pocket is seated for it, DROPIN_SEAT)
 WEB = 1.2                    # web between pattern holes: 3 lines, stiffer than the 0.9 minimum
 INLAY_MIN = 0.6              # narrowest inlay stroke or gap: one wide first-layer line, never cut through
+SPECK = 0.15                 # mm²: smaller holes in a flat-colour drawing are pixel noise (an eye's highlight is 0.4)
+LINE_GROW = 0.2              # a black line too thin to print grows this much a side rather than vanish
 LABEL_GAP = 3.0              # text stays this far from the design
 LABEL_MAX = 52.0             # widest text, so it keeps some room from the plate edge
 
@@ -100,17 +102,33 @@ def chevrons(b, pitch=5.0, slot=1.4):
 PATTERNS = {'voronoi': voronoi, 'hexfade': hexfade, 'waves': waves, 'chevrons': chevrons}
 
 
-def build(b, name, design, out, through=True, label=None, label_cut=False, **fix):
+def build(b, name, design, out, through=True, label=None, label_cut=False, accent=None, **fix):
     """Clip, fix, cut, check and export one design; returns its report.
 
     label: a function from the design's finished cut to a placed label (see `name_label`), set as an inlay, or
-    cut through like the design when label_cut."""
+    cut through like the design when label_cut. accent: a second inlay colour inside or beside the design (inlay
+    only); where it touches the design the two meet edge to edge."""
     if through:
         cut, rep = art.printable(design, b, through=True, **fix)
         inl = None
     else:
-        inl, rep = art.printable(design, b, through=False, min_cut=INLAY_MIN, min_web=INLAY_MIN, **fix)
+        if accent is not None:   # a drawing in flat colours: its fine black lines and specks
+            design = art.fill_specks(design, SPECK)
+            design = design.union(art.thin(design, INLAY_MIN).buffer(LINE_GROW))   # thicken, don't lose, hairlines
+            accent = art.fill_specks(accent, SPECK).difference(design)
+        whole = design if accent is None else art.fill_specks(design.union(accent), SPECK)
+        inl, rep = art.printable(whole, b, through=False, min_cut=INLAY_MIN, min_web=INLAY_MIN, **fix)
         cut = Polygon()
+    acc = None
+    if accent is not None:
+        assert not through, 'an accent colour is an inlay'
+        dark, _ = art.printable(design, b, through=False, min_cut=INLAY_MIN, min_web=INLAY_MIN, **fix)
+        acc = inl.difference(dark)
+        sliver = art.thin(acc, INLAY_MIN)          # accent too narrow to print goes to the design's colour
+        acc = unary_union([p for p in art.polys(acc.difference(sliver).simplify(0.02).buffer(0)) if p.area > 0.05])
+        rep['accent'] = {'mm2': round(acc.area, 1), 'slivers_to_design_mm2': round(sliver.area, 2),
+                         'thin_design_left_mm2': round(art.thin(inl.difference(acc), INLAY_MIN - 0.05).area, 3)}
+    name_inl = None
     if label is not None:
         lab, where = label(cut.union(inl) if inl is not None else cut)
         rep['label'] = where
@@ -128,7 +146,7 @@ def build(b, name, design, out, through=True, label=None, label_cut=False, **fix
             lab, r = art.printable(closed, b, through=False, min_cut=INLAY_MIN, min_web=INLAY_MIN)
             rep['label'].update(inlay_mm2=r['cut_mm2'], thin_left_mm2=r['thin_cuts_left_mm2'],
                                 letters_lost_mm2=round(closed.difference(lab).area, 2))
-            inl = lab if inl is None else inl.union(lab)
+            inl, name_inl = (lab, None) if inl is None else (inl.union(lab), lab)
     blank = xa.plate(b, gaps()[CLEARANCE])
     p, body = art.plate_with(b, gaps()[CLEARANCE], cut, inl)
     part = printed(p, b)
@@ -138,9 +156,17 @@ def build(b, name, design, out, through=True, label=None, label_cut=False, **fix
                removed_share=round(1 - part.volume / blank.volume, 3),
                overhang_mm2=round(overhangs(part)['steeper_than_45_mm2'], 0))
     out.mkdir(parents=True, exist_ok=True)
-    art.face_png(cut, b, out / f'{name}_face.png', f'{name}: face from the back', inlay=inl)
+    art.face_png(cut, b, out / f'{name}_face.png', f'{name}: face from the back', inlay=inl, accent=acc)
     export(name, part, out)
-    if body is not None:   # load both STLs as one object in Studio, the inlay as a part in a second filament
+    for part, g in (('name', name_inl), ('accent', acc)):   # more colours: each apart from the design's inlay
+        if body is None or g is None or g.is_empty:
+            continue
+        pr = art.prism(g, b, b.zb - 1, b.zt + 1)
+        nb = printed(body & pr, b)
+        export_many(f'{name}_{part}', nb.solids(), out) if len(nb.solids()) > 1 else export(f'{name}_{part}', nb, out)
+        body = body - pr
+        rep[f'{part}_parts'] = len(nb.solids())
+    if body is not None:   # load the STLs as one object in Studio, each inlay as a part in its own filament
         body = printed(body, b)
         rep['inlay_parts'] = len(body.solids())
         if len(body.solids()) == 1:
@@ -187,6 +213,8 @@ def main():
     ap.add_argument('--drop-lines', type=float, default=0.0, help='close white lines narrower than this (mm)')
     ap.add_argument('--grow-webs', type=float, default=0.0, help='shrink every cut by this (mm)')
     ap.add_argument('--inlay', action='store_true', help=f'cut only {art.INLAY} mm deep, for a second colour')
+    ap.add_argument('--accent', metavar='HEX', help='with --inlay: trace this colour (e.g. #dbb383) as a second '
+                    'inlay, NAME_accent')
     ap.add_argument('--name', help='text to add, e.g. a name, set in --font')
     ap.add_argument('--font', help='a .ttf or .otf file for --name')
     ap.add_argument('--name-cut', action='store_true', help='cut the text through instead of inlaying it')
@@ -204,10 +232,20 @@ def main():
         keep.parent.mkdir(parents=True, exist_ok=True)
         if Path(src).resolve() != keep.resolve():
             shutil.copy2(src, keep)
-        design = art.trace(art.raster(keep))
+        if o.accent:   # every pixel to the nearest of white, black and the accent
+            white, dark, acc = art.nearest(keep, ('#ffffff', '#000000', o.accent))
+            design, accent = art.trace(dark), art.trace(acc)
+        else:
+            design, accent = art.trace(art.raster(keep)), None
+        whole = design if accent is None else design.union(accent)
+        move = art.placing(whole, art.area(b, inlay=o.inlay), o.width, o.height, tuple(o.at))
+        if o.accent:   # white enclosed in the drawing (an eye's shine) stays walled off from the background, past any fringe
+            mm_per_px = move(LineString([(0, 0), (1, 0)])).length
+            design = art.trace(art.rim_islands(white, dark, 2 * INLAY_MIN / mm_per_px))
         if o.flip:
-            design = scale(design, -1, 1, origin='center')
-        design = art.place(design, art.area(b), o.width, o.height, tuple(o.at))
+            c = whole.envelope.centroid
+            move = (lambda m: lambda g: m(scale(g, -1, 1, origin=c)))(move)
+        design, accent = move(design), accent and move(accent)
         label = None
         if o.name:
             font = out / 'sources' / Path(o.font).name
@@ -216,7 +254,7 @@ def main():
             bold = o.bold if o.bold is not None else (0.3 if o.name_cut else 0.15)
             label = name_label(b, o.name, font, bold, width=o.name_width, at=o.name_at, angle=o.name_angle)
         rep = build(b, f'art_{name}', design, out, through=not o.inlay, label=label, label_cut=o.name_cut,
-                    drop_lines=o.drop_lines, grow_webs=o.grow_webs)
+                    accent=accent, drop_lines=o.drop_lines, grow_webs=o.grow_webs)
         (out / f'art_{name}.json').write_text(json.dumps(rep, indent=1) + '\n')
         return
     out = ROOT / 'exports'

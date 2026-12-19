@@ -38,10 +38,10 @@ Not the XA1, XA Ultra or XA2: those are different phones, and no geometry from t
 | <img src="exports/plate_c20.png" width="200"> | Sliding backplate, 0.2 clearance | `exports/plate_c20.stl` | per design | first guess; 18.7 g in PETG |
 | <img src="exports/plate_c00.png" width="200"> | Backplate, 0.0 clearance | `exports/plate_c00.stl` | — | tighter variant |
 | <img src="exports/plate_c40.png" width="200"> | Backplate, 0.4 clearance | `exports/plate_c40.stl` | — | looser variant |
-| <img src="exports/art_voronoi.png" width="200"> | Art plate: Voronoi | `exports/art_voronoi.stl` | per design | cells dense by the camera, opening up below; 57 % cut away, 7.8 g |
-| <img src="exports/art_hexfade.png" width="200"> | Art plate: hex fade | `exports/art_hexfade.stl` | per design | hexagons growing toward the bottom; 15.5 g |
-| <img src="exports/art_waves.png" width="200"> | Art plate: waves | `exports/art_waves.stl` | per design | lengthwise wavy slots; 13.7 g |
-| <img src="exports/art_chevrons.png" width="200"> | Art plate: chevrons | `exports/art_chevrons.stl` | per design | V slots pointing at the camera; 14.4 g |
+| <img src="exports/art_voronoi.png" width="200"> | Art plate: Voronoi | `exports/art_voronoi.stl` | per design | cells dense by the camera, opening up below; 64 % cut away, 6.9 g |
+| <img src="exports/art_hexfade.png" width="200"> | Art plate: hex fade | `exports/art_hexfade.stl` | per design | hexagons growing toward the bottom; 15.3 g |
+| <img src="exports/art_waves.png" width="200"> | Art plate: waves | `exports/art_waves.stl` | per design | lengthwise wavy slots; 13.4 g |
+| <img src="exports/art_chevrons.png" width="200"> | Art plate: chevrons | `exports/art_chevrons.stl` | per design | V slots pointing at the camera; 14.1 g |
 | <img src="exports/rail_coupon.png" width="200"> | Rail coupon | `exports/rail_coupon.stl` | 1 | bottom 33 mm of the bumper from z 7 up, with a bar across the open end |
 | <img src="exports/plate_coupons.png" width="200"> | Plate coupons | `exports/plate_coupons.stl` | 1 set | bottom 35 mm of each plate; 1, 2 and 3 notches = c00, c20, c40 |
 | <img src="exports/dummy_phone.png" width="200"> | Dummy phone | `exports/dummy_phone.stl` | optional | the published size; 75 cm³, so print it with sparse infill |
@@ -221,16 +221,16 @@ kept from the sliding version, where the tail flexed). `cad/art.py` makes any de
 | Design | Cut away | Narrowest section | Islands | Mass (PETG) |
 |---|---|---|---|---|
 | blank `plate_dropin` | 0 | — | — | 18.4 g |
-| voronoi | 57 % | 12.4 mm | 0 | 7.8 g |
-| hexfade | 15 % | 18.8 mm | 0 | 15.5 g |
-| waves | 25 % | 37.2 mm | 0 | 13.7 g |
-| chevrons | 21 % | 40.9 mm | 0 | 14.4 g |
+| voronoi | 64 % | 12.1 mm | 0 | 6.9 g |
+| hexfade | 17 % | 18.8 mm | 0 | 15.3 g |
+| waves | 28 % | 37.0 mm | 0 | 13.4 g |
+| chevrons | 24 % | 40.9 mm | 0 | 14.1 g |
 
 All are drop-in plates with `plate_c20`'s gap (`CLEARANCE` in `cad/artplates.py`). Your own artwork (SVG, EPS, PNG or JPEG; dark = cut) goes in with
 
 ```sh
 uv run python cad/artplates.py --private NAME FILE [--height MM | --width MM] [--at U V] [--flip] \
-    [--drop-lines MM] [--grow-webs MM] [--inlay]
+    [--drop-lines MM] [--grow-webs MM] [--inlay [--accent HEX]]
 ```
 
 Add a name with `--name TEXT --font FILE.ttf`. It is set as a 0.6 mm inlay (a second filament), as wide as fits up
@@ -242,7 +242,11 @@ does not survive that: its counters (the hole in an o) fall out and the 0.9 mm m
 All of this writes to `private/` (git ignores it, so a design you may not share stays off GitHub). `--drop-lines`
 fills in white detail lines narrower than that for a clean silhouette; `--grow-webs` keeps them, thicker;
 `--inlay` cuts only 0.6 mm deep and also writes `NAME_inlay.stl`: load both as one object in Studio, the inlay in a
-second filament (alone, the recess would be an unsupported 0.6 mm ceiling). Check `private/NAME_face.png` and the
+second filament (alone, the recess would be an unsupported 0.6 mm ceiling). An inlay may use the whole face, to the
+plate's edge; a cut keeps a 2.5 mm frame. `--accent '#d6b58b'` reads a flat three-colour drawing (white, black and
+that colour, each pixel to the nearest) and writes the third colour as `NAME_accent.stl`: specks under 0.15 mm² are
+filled, black lines too thin to print are thickened rather than lost, and white enclosed in the drawing (an eye's
+shine) gets a dark rim 1.2 mm wide over the background so it stays walled off. The name is `NAME_name.stl`. Check `private/NAME_face.png` and the
 numbers in `private/NAME.json`.
 
 ## Build

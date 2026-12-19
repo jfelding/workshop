@@ -32,8 +32,8 @@ from artwork import outlines
 dim = dims(m)
 MIN_WEB = 0.9      # narrowest plate material left between cuts: 2 lines of a 0.4 nozzle
 MIN_CUT = 0.9      # narrowest opening: below this a slot closes up in print
-BORDER = 2.5       # solid frame inside the plate's face edge: keeps the plate stiff and the rails' grip intact
-TAIL_KEEP = 14.0   # no art in the bottom 14 mm: the tail flexes over the detent there (TAIL_FREE 12 + 2)
+BORDER = 2.5       # solid frame round a through-cut design: keeps the plate stiff where it meets the bumper
+TAIL_KEEP = 14.0   # no art in a sliding plate's bottom 14 mm: the tail flexes over the detent (TAIL_FREE 12 + 2)
 INLAY = 0.6        # inlay depth: the first 3 layers of the face-down print
 
 
@@ -52,18 +52,19 @@ def face(b):
     return Polygon(o['plate']).difference(Polygon(o['window']))
 
 
-def area(b):
-    """Where a design may go: the face less BORDER, the window's keep-off and the tail."""
+def area(b, inlay=False):
+    """Where a design may go: the face less BORDER and the window's keep-off, or for an inlay, which leaves the
+    plate whole, the entire face; a sliding plate's tail stays clear too."""
     o = outlines(b)
+    a = face(b) if inlay else Polygon(o['plate']).buffer(-BORDER).difference(Polygon(o['window_keep_off']))
     h = b.x1 - b.x0
-    return (Polygon(o['plate']).buffer(-BORDER).difference(Polygon(o['window_keep_off']))
-            .difference(sbox(-1, h - TAIL_KEEP, 100, h + 1)))
+    return a if b.dropin else a.difference(sbox(-1, h - TAIL_KEEP, 100, h + 1))
 
 
 # --- getting a design in -----------------------------------------------------------------------
 
-def raster(src, px=3000):
-    """A greyscale image array (0 black .. 1 white) from an SVG, EPS, PNG or JPEG file."""
+def image(src, px=3000):
+    """An RGB image array (0..1) from an SVG, EPS, PNG or JPEG file, transparent areas on white."""
     src = Path(src)
     with tempfile.TemporaryDirectory() as d:
         png = Path(d) / 'art.png'
@@ -79,10 +80,43 @@ def raster(src, px=3000):
         else:
             png = src
         from PIL import Image
-        img = Image.open(png).convert('L')
+        img = Image.open(png)
+        rgba = img.convert('RGBA')
+        img = Image.new('RGBA', rgba.size, 'white')
+        img.alpha_composite(rgba)
+        img = img.convert('RGB')
         if max(img.size) > px:
             img.thumbnail((px, px))
         return np.asarray(img, dtype=float) / 255.0
+
+
+def raster(src, px=3000):
+    """A greyscale image array (0 black .. 1 white)."""
+    return image(src, px) @ np.array([0.299, 0.587, 0.114])
+
+
+def nearest(src, colours, px=3000):
+    """For each colour ('#dbb383'), an array that is 0 where the pixel is nearer that colour than the others, else 1:
+    trace() then gives that colour's regions, and neighbouring colours share their borders exactly."""
+    rgb = np.array([[int(c.lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4)] for c in colours])
+    d = ((image(src, px)[:, :, None, :] - rgb) ** 2).sum(3)
+    near = d.argmin(2)
+    return [(near != i).astype(float) for i in range(len(colours))]
+
+
+def rim_islands(white, dark, r):
+    """`dark` (0 = dark) with a ring `r` px wide round every island of `white` (0 = white) that the image's edge does
+    not touch, laid over the background: an enclosed white detail stays walled off from it once printed."""
+    from scipy import ndimage
+    w = white == 0
+    lab, n = ndimage.label(w)
+    edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])))
+    islands = np.isin(lab, [i for i in range(1, n + 1) if i not in edge])
+    yy, xx = np.mgrid[-int(r) - 1:int(r) + 2, -int(r) - 1:int(r) + 2]
+    ring = ndimage.binary_dilation(islands, structure=xx ** 2 + yy ** 2 <= r * r) & w & ~islands
+    out = dark.copy()
+    out[ring] = 0
+    return out
 
 
 def trace(gray, level=0.5):
@@ -97,17 +131,21 @@ def trace(gray, level=0.5):
     return unary_union(out)
 
 
-def place(g, region, width=None, height=None, at=(0.5, 0.5)):
-    """Scale `g` to `width` or `height` mm (default: as large as fits) and centre it at fraction `at` of the
-    region's bounding box."""
+def placing(g, region, width=None, height=None, at=(0.5, 0.5)):
+    """The move that scales `g` to `width` or `height` mm (default: as large as fits) and centres it at fraction
+    `at` of the region's bounding box, as a function to apply to `g` and anything drawn with it."""
     x0, y0, x1, y1 = g.bounds
     rx0, ry0, rx1, ry1 = region.bounds
     s = (width / (x1 - x0) if width else height / (y1 - y0) if height
          else min((rx1 - rx0) / (x1 - x0), (ry1 - ry0) / (y1 - y0)))
-    g = affinity.scale(g, s, s, origin=(0, 0))
-    x0, y0, x1, y1 = g.bounds
     cx, cy = rx0 + at[0] * (rx1 - rx0), ry0 + at[1] * (ry1 - ry0)
-    return affinity.translate(g, cx - (x0 + x1) / 2, cy - (y0 + y1) / 2)
+    dx, dy = cx - s * (x0 + x1) / 2, cy - s * (y0 + y1) / 2
+    return lambda h: affinity.affine_transform(h, [s, 0, 0, s, dx, dy])
+
+
+def place(g, region, width=None, height=None, at=(0.5, 0.5)):
+    """`g` moved by `placing`."""
+    return placing(g, region, width, height, at)(g)
 
 
 # --- making it printable ----------------------------------------------------------------------
@@ -118,12 +156,17 @@ def thin(g, w, speck=0.02):
     return unary_union([p for p in polys(rest) if p.area > speck])
 
 
+def fill_specks(g, a):
+    """`g` with its holes smaller than `a` mm² filled: specks of background a pixel or two across."""
+    return unary_union([Polygon(p.exterior, [h for h in p.interiors if Polygon(h).area >= a]) for p in polys(g)])
+
+
 def printable(cut, b, through=True, grow_webs=0.0, drop_lines=0.0, min_cut=MIN_CUT, min_web=MIN_WEB):
     """Clip `cut` to the design area and make it printable. Returns (cut, report).
 
     grow_webs: shrink every cut by this much, which widens every web by twice it (keeps hairline details).
     drop_lines: close white features narrower than this instead (a cleaner silhouette)."""
-    a = area(b)
+    a = area(b, inlay=not through)
     if drop_lines:
         cut = cut.buffer(drop_lines / 2).buffer(-drop_lines / 2)
     cut = cut.buffer(-grow_webs) if grow_webs else cut
@@ -209,21 +252,28 @@ def plate_with(b, gap, cut, inlay=None):
     return p - body, body
 
 
-def face_png(cut, b, path, title, inlay=None):
-    """The face as it will look from the back: plate grey, cuts dark, an inlay beige, the design area dashed."""
+def face_png(cut, b, path, title, inlay=None, accent=None):
+    """The face as it will look from the back: plate grey, cuts dark, an inlay beige, an accent inlay brown, the
+    design area dashed."""
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
+    from matplotlib.patches import PathPatch
+    from matplotlib.path import Path as MPath
+
+    def fill(g, c):    # holes stay open, so what lies under them shows
+        for p in polys(g):
+            rings = [p.exterior, *p.interiors]
+            ax.add_patch(PathPatch(MPath.make_compound_path(*[MPath(np.asarray(r.coords)) for r in rings]),
+                                   color=c, lw=0))
+
     fig, ax = plt.subplots(figsize=(3.6, 7))
-    for p in polys(face(b).difference(cut)):
-        ax.fill(*p.exterior.xy, color='#b9c6d3')
-        for h in p.interiors:
-            ax.fill(*h.xy, color='#2b2b2b')
-    for p in polys(inlay) if inlay is not None else []:
-        ax.fill(*p.exterior.xy, color='#c9a979')
-        for h in p.interiors:
-            ax.fill(*h.xy, color='#b9c6d3')
-    for p in polys(area(b)):
+    fill(unary_union([Polygon(p.exterior) for p in polys(face(b))]), '#2b2b2b')   # cuts and the camera window
+    fill(face(b).difference(cut), '#b9c6d3')
+    for g, c in ((inlay, '#c9a979'), (accent, '#7a4e22')):
+        if g is not None:
+            fill(g, c)
+    for p in polys(area(b, inlay=inlay is not None)):
         ax.plot(*p.exterior.xy, color='#0a7', lw=0.5, ls='--')
     ax.set_xlim(-1, b.y1 - b.y0 + 1); ax.set_ylim(b.x1 - b.x0 + 1, -1); ax.set_aspect('equal'); ax.axis('off')
     ax.set_title(title, fontsize=9)

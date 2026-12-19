@@ -243,72 +243,72 @@
  "exports": {
   "art_chevrons": {
    "mesh": {
-    "triangles": 5558,
+    "triangles": 5774,
     "watertight": true,
     "nonmanifold_edges": 0,
     "degenerate_faces": 0,
     "connected_components": 1,
-    "signed_volume_mm3": 11353.003,
+    "signed_volume_mm3": 11104.037,
     "component_bottoms_mm": [
      0.0
     ]
    },
    "layers": {
-    "first_layer_material_area_mm2": 6906.539,
+    "first_layer_material_area_mm2": 6750.935,
     "max_area_outside_45deg_layer_envelope_mm2": 147.985104,
     "worst_layer_boundary_offset_mm": 0.203079
    }
   },
   "art_hexfade": {
    "mesh": {
-    "triangles": 21786,
+    "triangles": 22690,
     "watertight": true,
     "nonmanifold_edges": 0,
     "degenerate_faces": 0,
     "connected_components": 1,
-    "signed_volume_mm3": 12219.164,
+    "signed_volume_mm3": 12079.126,
     "component_bottoms_mm": [
      0.0
     ]
    },
    "layers": {
-    "first_layer_material_area_mm2": 7447.889,
+    "first_layer_material_area_mm2": 7360.365,
     "max_area_outside_45deg_layer_envelope_mm2": 147.985104,
     "worst_layer_boundary_offset_mm": 0.203079
    }
   },
   "art_voronoi": {
    "mesh": {
-    "triangles": 14590,
+    "triangles": 14670,
     "watertight": true,
     "nonmanifold_edges": 0,
     "degenerate_faces": 0,
     "connected_components": 1,
-    "signed_volume_mm3": 6142.74,
+    "signed_volume_mm3": 5422.502,
     "component_bottoms_mm": [
      0.0
     ]
    },
    "layers": {
-    "first_layer_material_area_mm2": 3650.124,
+    "first_layer_material_area_mm2": 3199.975,
     "max_area_outside_45deg_layer_envelope_mm2": 147.985104,
     "worst_layer_boundary_offset_mm": 0.203079
    }
   },
   "art_waves": {
    "mesh": {
-    "triangles": 8150,
+    "triangles": 8562,
     "watertight": true,
     "nonmanifold_edges": 0,
     "degenerate_faces": 0,
     "connected_components": 1,
-    "signed_volume_mm3": 10788.057,
+    "signed_volume_mm3": 10513.112,
     "component_bottoms_mm": [
      0.0
     ]
    },
    "layers": {
-    "first_layer_material_area_mm2": 6553.447,
+    "first_layer_material_area_mm2": 6381.607,
     "max_area_outside_45deg_layer_envelope_mm2": 147.985104,
     "worst_layer_boundary_offset_mm": 0.203079
    }
