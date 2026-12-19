@@ -18,5 +18,9 @@ scratch/
 !projects/*/vendor/**
 stream.pid
 progress.sqlite3
+# Phone originals carry where they were taken (GPS): tools/images.sh makes a clean .jpg to commit.
+*.jxl
+*.heic
+*.HEIC
 # Site tokens for publish scripts (Thingiverse). Never commit.
 .env
