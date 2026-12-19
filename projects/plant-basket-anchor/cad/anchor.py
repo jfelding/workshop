@@ -55,7 +55,9 @@ y0 = W / 2 - c
 outline = ([(-W / 2, -H), (W / 2, -H)] + arc(y0, -c, c, 0, 90) + arc(-y0, -c, c, 90, 180))
 # The trim is a straight prism along x, so its width is measured on the chord; at this radius the
 # difference from the arc is under 0.1 mm.
-plate &= extrude(Plane.YZ.offset(F - 1) * make_face(Polyline(*outline, close=True)), amount=T + 2)
+# the trimming prism must start in front of the plate's curve at its ends (sag W²/8R ≈ 3.5 mm), or it shaves them
+sag = F - math.sqrt(F**2 - (W / 2) ** 2)
+plate &= extrude(Plane.YZ.offset(F - sag - 1) * make_face(Polyline(*outline, close=True)), amount=T + sag + 2)
 
 # --- hooks: a J in side view. Pocket at the bottom, narrowed entrance, rounded top ---------------
 P, E, TH = dim("HOOK_POCKET"), dim("HOOK_ENTRANCE"), dim("HOOK_THICKNESS")
@@ -87,7 +89,12 @@ a = yh / R
 at = lambda u, z: ((F - u) * math.cos(a), (F - u) * math.sin(a), z)
 xh, ah = R - T / 2, math.radians(deg(s / 2))
 empty = lambda p0, p1: probe(part, p0, p1) == 0.0
+radial = lambda ang, z, r0: probe(part, (r0 * math.cos(ang), r0 * math.sin(ang), z), ((R + 1) * math.cos(ang), (R + 1) * math.sin(ang), z))
+a_end = (W / 2 - 0.3) / R                 # 0.3 mm in from the plate's end
 probes = {
+    "plate at its very end, bottom edge (mm)": radial(a_end, -H + 0.5, F - 1),
+    "plate at its very end, mid-height (mm)": radial(a_end, -H / 2, F - 1),
+    "plate behind a hook's pocket (mm)": radial(a, (zb + zt) / 2, F - 0.05),
     "plate, through the wall at a cord hole's side (mm)": probe(part, (F - 1, 0, zh + d), (R + 1, 0, zh + d)),
     "plate above a cord hole (mm)": probe(part, *[(xh * math.cos(ah), xh * math.sin(ah), z)
                                                   for z in (zh + d / math.sqrt(2) + 0.01, 1)]),

@@ -1,5 +1,8 @@
 {
   "probes_mm": {
+    "plate at its very end, bottom edge (mm)": 3.0,
+    "plate at its very end, mid-height (mm)": 3.0,
+    "plate behind a hook's pocket (mm)": 3.0,
     "plate, through the wall at a cord hole's side (mm)": 3.0,
     "plate above a cord hole (mm)": 4.52,
     "hook, front to back at mid-pocket (mm)": 2.19,
@@ -10,7 +13,7 @@
     "entrance (mm)": 1.0
   },
   "overhangs_mm2": {
-    "steeper_than_45_mm2": 9.2,
+    "steeper_than_45_mm2": 9.8,
     "flat_ceilings_mm2": 0.0
   },
   "print_size_mm": [
@@ -18,14 +21,14 @@
     44.0,
     14.0
   ],
-  "volume_cm3": 1.94,
+  "volume_cm3": 2.25,
   "mesh": {
-    "triangles": 1856,
+    "triangles": 1974,
     "watertight": true,
     "nonmanifold_edges": 0,
     "degenerate_faces": 0,
     "connected_components": 1,
-    "signed_volume_mm3": 1937.858,
+    "signed_volume_mm3": 2247.832,
     "component_bottoms_mm": [
       0.0
     ]
@@ -36,14 +39,14 @@
     "first_layer_height_mm": 0.2,
     "reference_line_width_mm": 0.42,
     "layers_sampled": 70,
-    "first_layer_material_area_mm2": 170.213,
+    "first_layer_material_area_mm2": 188.71,
     "first_layer_connected_regions": 1,
     "new_islands_without_previous_layer_overlap": [],
     "max_downward_surface_angle_from_vertical_deg": 45.0,
-    "worst_layer_boundary_offset_mm": 0.200238,
+    "worst_layer_boundary_offset_mm": 0.200024,
     "worst_offset_layer": 43,
-    "approx_line_overlap_at_worst_offset_percent": 52.3,
-    "max_area_outside_45deg_layer_envelope_mm2": 1e-05,
+    "approx_line_overlap_at_worst_offset_percent": 52.4,
+    "max_area_outside_45deg_layer_envelope_mm2": 3e-06,
     "limits": "Footprint geometry only; does not simulate beads, cooling, infill or adhesion."
   }
 }

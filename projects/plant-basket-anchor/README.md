@@ -41,7 +41,7 @@ On the **Bambu Lab P3C**, in PETG, with
 [`petg-basic-4wall-20-0.4`](../../equipment/bambulab-p3c/profiles/petg-basic-4wall-20-0.4/) (or the Generic
 PETG profile beside it, to match the spool). The STL is oriented as it hangs: it stands on its bottom edge,
 a curved strip 44 mm long and 3–7 mm wide, 14 mm tall. Every layer is the same shape, so it needs
-**no supports**. The holes have 45° roofs. Print three, or four to keep a spare. Each is 1.9 cm³, under 3 g.
+**no supports**. The holes have 45° roofs. Print three, or four to keep a spare. Each is 2.2 cm³, under 3 g.
 Use a brim if the slicer's preview shows the strip rocking.
 
 ## Putting it together
