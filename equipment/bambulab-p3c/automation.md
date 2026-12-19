@@ -12,11 +12,11 @@ printer works. Nothing has ever been sent to it from this repo.
 | Status over local MQTT | **works**, listen-only | `workshop-print status` during a running cloud job: state, job, percent, layer, minutes left, temperatures. First read 2026-12-16 while the printer was bound to a Bambu account; the access code alone was enough. Unchanged in LAN-only mode since 2026-12-18 |
 | Loaded materials and installed tools | **works**, listen-only | `workshop-print materials`: 7 feeder slots (type, name, colour, percent left) and 5 tools (nozzle, hotend, filament, which is on the carriage) |
 | Developer mode | **on since 2026-12-18**, read from the report | Bit `0x20000000` of the report's `fun` field is now clear: the printer takes unsigned local commands. `workshop-print status` prints "local commands: open" (it printed "locked" while the bit was set, 2026-12-16 to 2026-12-18) |
-| File server (FTPS, port 990) | **login works, upload refused** | User `bblp` and the access code logged in (2026-12-16, Developer mode still off). 2026-12-19, LAN-only with Developer mode on: an upload to the top folder is refused with `553`, and `data`, `cache`, `model`, `sdcard`, `usb`, `udisk` cannot be entered. With no storage card (`sdcard: false`) there is nowhere to put a job, so code cannot send one. Studio's own jobs still arrive (`gcode_file` `/data/Metadata/plate_1.gcode`), presumably through its network plugin on ports 6000/3000 |
-| Start a job from our code | **open, blocked by storage** | With Developer mode on, the MQTT start command is no longer locked. A job must first be uploaded over FTPS, which needs a storage card (row above). Not built yet |
+| File server (FTPS, port 990) | **login works, upload refused** | User `bblp` and the access code logged in (2026-12-16, Developer mode still off). 2026-12-19, LAN-only with Developer mode on: an upload to the top folder is refused with `553`, and `data`, `cache`, `model`, `sdcard`, `usb`, `udisk` cannot be entered. The printer has no storage card (`sdcard: false`), yet Studio's LAN-only jobs arrive (`gcode_file` `/data/Metadata/plate_1.gcode`, 2026-12-19), presumably through its network plugin on ports 6000/3000. FTPS is not the way in |
+| Start a job from our code | **open, no upload route** | With Developer mode on, the MQTT start command is no longer locked. A job must first reach the printer, and FTPS refuses it (row above). Not built yet |
 | Open ports | checked 2026-12-18 | 8883 (MQTT), 990 (FTPS), 322 (local video), 6000, 3000, 3002 answer; no web or SSH. 322 refused before the local video was switched on |
 | Camera | **on locally since 2026-12-18** | The report's `rtsp_url` is no longer `disable` and port 322 answers. Not yet viewed from Studio or an agent. Port 6000 is open but on this family it serves job files, not pictures (per ha-bambulab) |
-| Tool and filament assignment from code | read, not sent | The report's `mapping` lists each job filament's source as feeder id × 256 + slot (feeder 33 slot 0 = 8448), 65535 for none (2026-12-19). Otherwise untested | in the window, the send dialog maps filaments to slots |
+| Tool and filament assignment from code | read, not sent | The report's `mapping` lists each job filament's source as feeder id × 256 + slot (feeder 33 slot 0 = 8448), 65535 for none. Confirmed 2026-12-19: a job mapped beige to slot 4 and black to slot 0 read `[8452, 8448]`. Otherwise untested | in the window, the send dialog maps filaments to slots |
 
 MQTT is the small publish/subscribe protocol the printer uses to report its state; FTPS is file transfer
 over an encrypted connection; RTSP is a video stream protocol.
@@ -55,8 +55,8 @@ on the carriage is the one whose `snow` equals `device.extruder.info[0].snow`; `
 being fed. Empty slots report a blank `tray_type`.
 
 Next, with the printer idle and a person present: the same read with a slot physically emptied. Upload and
-start from code: fit a storage card, then upload over FTPS and publish the start command with the filament
-map read from the report (see the table above).
+start from code: find the upload route Studio uses (FTPS refuses), then publish the start command with the
+filament map read from the report (see the table above).
 
 ## Reaching the printer from another network
 

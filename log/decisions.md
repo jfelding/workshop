@@ -15,7 +15,7 @@ entry. Started 2026-12-18.
 
 The owner dropped two rules: a person no longer has to say the plate is clear, and a job may be sent and started
 from code as well as from Bambu Studio's window. A print still starts only when a person asks for that job.
-Sending from code is not built: the printer refuses FTPS uploads without a storage card (2026-12-19).
+Sending from code is not built: the printer refuses our FTPS upload (2026-12-19).
 Supersedes the no-code-send part of the 2026-12-18 entry.
 
 ## 2026-12-18 P3C LAN-only with Developer mode on

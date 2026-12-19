@@ -39,3 +39,6 @@ No print was started and no printer setting was changed.
   the printer's report still showed the previous job. Cause, as far as the evidence goes: no storage card, so
   there is nowhere for a LAN-only job to land (`setup.md`). Next: fit a card and send again.
 - The owner dropped the plate-clear word and the no-send-from-code rule (`log/decisions.md`, 2026-12-19).
+- Correction: the storage card was not the cause. After a restart the same job printed from Studio with no card
+  (`sdcard: false`); the filament map read `[8452, 8448]` as predicted. `setup.md` now says to restart Studio
+  after the switch to LAN-only.

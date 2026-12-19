@@ -9,9 +9,9 @@ connects the same way, with the access code. Bambu's cloud and the Handy phone a
 **Developer mode is on** (switched on with LAN-only, 2026-12-18): the printer accepts unsigned local commands.
 The local video stream is on as well.
 
-**LAN-only printing needs a storage card in the printer.** In LAN-only mode Bambu Studio uploads the job to the
-printer's storage over FTPS before starting it; with no card fitted Studio says the job was sent and the printer
-fails it at once (2026-12-19). Jobs sent through the cloud before 2026-12-18 needed no card.
+**After switching to LAN-only, restart Bambu Studio and add the printer from the LAN list.** A Studio that was
+running before the switch said the job was sent and the printer failed it at once; after a restart the same job
+printed (2026-12-19). No storage card is needed: the printer has none and keeps the job in its own storage.
 
 | You want to | On the printer's network | Anywhere else |
 |---|---|---|

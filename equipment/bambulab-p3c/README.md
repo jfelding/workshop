@@ -16,7 +16,7 @@ printer's own status report, and each page says what is unverified.
 ## Rules (agents and people)
 
 - **Start a print when a person asks for that job.** Send it from Bambu Studio's window (`workshop-print
-  open`, then *Print plate*) or from code. From code needs a storage card in the printer (`automation.md`).
+  open`, then *Print plate*) or from code. Sending from code is not built yet (`automation.md`).
 - **Assume the printer changed since the last job.** Read `status` and `materials` fresh, and ask a person
   what any untagged spool is. The plate is always Textured PEI, the only one owned
   ([`printing.md`](printing.md), step 4).
