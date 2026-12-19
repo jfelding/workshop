@@ -6,8 +6,8 @@
     workshop-print materials            what filament is loaded in each feeder slot
     workshop-print watch                after Send: wait until layer 1 prints, or stop on the printer's alert
     workshop-print open [JOB]           the sliced job as a project in Bambu Studio, ready for "Print plate"
-    workshop-print send --no-start      not built yet: send from Bambu Studio's window
-    workshop-print start                not built yet: same
+    workshop-print send [JOB] [--map 4,0] [--plate N] [--no-start]
+                                        upload a sliced job over port 6000 and start it (printer must be idle)
 """
 import argparse
 import datetime
@@ -17,11 +17,8 @@ import sys
 import time
 from pathlib import Path
 
-from workshop.printing import bambu
-
-REFUSED = ("is not built yet: the printer refuses our FTPS upload "
-           "(equipment/bambulab-p3c/automation.md). Send it from Bambu Studio's window: run "
-           "'workshop-print open' and use Print plate (equipment/bambulab-p3c/printing.md).")
+from workshop.printing import bambu, send
+from workshop.printing.tunnel import TunnelError
 
 
 def _hm(seconds):
@@ -118,8 +115,13 @@ def main(argv=None):
         sub.add_parser(name).add_argument("--json", action="store_true")
     w = sub.add_parser("watch")
     w.add_argument("--minutes", type=float, default=20.0, help="give up after this long (default 20)")
-    sub.add_parser("send").add_argument("--no-start", action="store_true")
-    sub.add_parser("start")
+    sd = sub.add_parser("send", help="upload a sliced job and start it")
+    sd.add_argument("job", nargs="?", help="job directory or sliced .3mf (default: the latest job under scratch/)")
+    sd.add_argument("--plate", type=int, default=1)
+    sd.add_argument("--map", help="feeder slot per filament, in filament order, e.g. 4,0 (default: by type and colour)")
+    sd.add_argument("--no-start", action="store_true", help="upload only")
+    sd.add_argument("--level", action="store_true", help="auto bed levelling (default off, as the owner keeps it)")
+    sd.add_argument("--flow-cali", action="store_true", help="flow dynamics calibration (default off)")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "slice":
@@ -139,7 +141,6 @@ def main(argv=None):
             if not project.exists():
                 raise bambu.PrinterError(f"no job.3mf in {job}")
             _preview(job)
-            # Nothing here sends: sending is Bambu Studio's Print plate.
             if _studio_running():
                 # Launching again starts a second copy, and File -> Import would drop the job's settings.
                 print("Bambu Studio is already running. In its window use File → Open Project (not Import):")
@@ -176,9 +177,9 @@ def main(argv=None):
                     what = (f"{m['type']} {m['name'] or ''} #{m['colour']}, {m['remaining_percent']} % left"
                             if m["type"] else "empty")
                     print(f"feeder {m['feeder']} slot {m['slot']}: {what}")
-        else:
-            raise bambu.PrinterError(f"'{a.cmd}' {REFUSED}")
-    except bambu.PrinterError as exc:
+        elif a.cmd == "send":
+            send.send(a.job or _latest_job(), a.plate, a.map, not a.no_start, a.level, a.flow_cali)
+    except (bambu.PrinterError, TunnelError) as exc:
         print(f"workshop-print: {exc}", file=sys.stderr)
         return 1
     return 0

@@ -26,7 +26,8 @@ used on a Mac only (2026-12-16); on Windows and Linux the steps below are untrie
 4. Add the model (STL, STEP or 3MF) and slice the plate. Check time, grams and the first layer in the preview.
    Stock is 2 walls and 15 % infill, which suits covers; a part that carries load needs more (section 3).
 5. Check that the filament you sliced for is loaded, and that the plate sits flat against the rear pins.
-6. *Print plate*, choose the printer, map each filament to the feeder slot it is in, send.
+6. *Print plate*, choose the printer, map each filament to the feeder slot it is in, send. Or, without the
+   window: `uv run workshop-print send --map <slots>` (`automation.md`, "Sending from code").
 7. Watch the first layer in the camera. For several minutes after sending, the printer homes, checks the
    plate and heats; it has not started until the first layer goes down (pitfall 8).
 
