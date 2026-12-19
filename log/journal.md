@@ -86,3 +86,12 @@ one core and 170 MB, server 1 % and 30 MB, 0.3 to 0.6 MB/s per viewer; one ffmpe
 after they left; back 3.4 s after killing ffmpeg. ffmpeg's `-/i` does not take inputs, so the URL with the access
 code goes in on stdin as an ffconcat script. Not yet tried: an Android phone over Tailscale Serve, the service
 files, a long run.
+
+## 2026-12-20 — P3C camera page in use from a phone
+
+The phone page (`workshop-print web`, PR #20) ran first on the Mac behind Tailscale Serve and opened on an
+Android phone away from the office. It then went on an always-on Ubuntu 24.04 machine as a systemd user
+service with its own Tailscale Serve HTTPS port, since that machine's plain address was taken. Two things
+found there: the unit's bare `ExecStart=uv` failed with 203/EXEC (systemd does not search `PATH` for it; now
+started through `/bin/sh`), and `tailscale serve` on Linux needs root unless an operator is set. uv came from
+Nix. Not yet tried: days of running, a reboot.

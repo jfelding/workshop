@@ -30,9 +30,9 @@ Device tab does.
 | `web`: reconnects | **works** for a dead ffmpeg | ffmpeg killed mid-stream: the viewer got pictures again 3.4 s later on the same connection. A real Wi-Fi drop of the printer has not been tried |
 | `web`: secrets stay on the server | **checked** | No response and no log line contains the access code, address or serial number; no process command line contains the access code (`ps -ax`) |
 | Two clients at once on the printer | **works** | Bambu Studio's own viewer was open during all the tests above |
-| Page on Android Chrome over Tailscale | **awaiting a test** | Tried only in desktop Chrome at phone width (500 px wide). Fullscreen, landscape lock and "pause when the tab is hidden" are untested on a phone |
-| Tailscale Serve in front of it | **awaiting a test** | The command below is documented, not run: it changes the tailnet machine's configuration |
-| Running for days as a service | **awaiting a test** | The unit files below are written, not installed. Nothing has run for more than a few minutes |
+| Page on Android Chrome over Tailscale | **works** | Opened from an Android phone away from the office: live picture and status. Fullscreen, landscape lock and "pause when the tab is hidden" not checked one by one |
+| Tailscale Serve in front of it | **works** | On a Mac and on an Ubuntu 24.04 box, each on its own HTTPS port; page and snapshot load through the ts.net address from another tailnet machine (snapshot 3.4 s) |
+| As a service | **works**; days and reboots **awaiting a test** | systemd user unit enabled and running on Ubuntu 24.04 (linger on), launchd agent on macOS. Neither has yet run for days or been through a reboot |
 | Latency from the plate to the screen | not measured | No clock was in the picture to compare against |
 
 Other Bambu models are not assumed to match: the path, port and login here are what our P3C reports.
@@ -107,6 +107,10 @@ listens only on 127.0.0.1; Tailscale Serve (below) is the way in from a phone.
      `~/Library/Logs/workshop-print-web.log`.
 3. Check it on the machine itself: `curl -s http://127.0.0.1:8088/api/status`.
 
+uv can come from its installer (`~/.local/bin`) or Nix (`nix profile add nixpkgs#uv`, `~/.nix-profile/bin`):
+both are on the unit's `PATH`. The unit starts uv through `/bin/sh` because systemd looks a bare `ExecStart`
+command up in its own fixed path, not in `PATH`: without the shell it fails with status `203/EXEC`.
+
 ## From a phone over Tailscale
 
 Tailscale is a private network between one's own devices. **Tailscale Serve** passes a local port on to the
@@ -116,9 +120,12 @@ Funnel**: that publishes to the whole internet.
 1. Once per tailnet, in the Tailscale admin console under DNS: MagicDNS on and HTTPS certificates on.
 2. On the always-on machine (this setting survives reboots; `tailscale serve reset` removes it):
    ```sh
-   tailscale serve --bg http://127.0.0.1:8088
-   tailscale serve status
+   tailscale serve status                                  # what the machine already serves
+   tailscale serve --bg http://127.0.0.1:8088              # if its plain https://<machine>... address is free
+   tailscale serve --bg --https=3300 http://127.0.0.1:8088 # otherwise, on a port of its own
    ```
+   On Linux it needs root (`sudo tailscale serve ...`) unless `tailscale set --operator=$USER` was run once.
+   With a port of its own the address below gets `:3300` on the end.
 3. On the Android phone: the Tailscale app, signed in to the same tailnet and connected. Open Chrome at
 
    **`https://<machine>.<tailnet>.ts.net/`**
