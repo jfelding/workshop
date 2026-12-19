@@ -126,6 +126,10 @@ Funnel**: that publishes to the whole internet.
    ```
    On Linux it needs root (`sudo tailscale serve ...`) unless `tailscale set --operator=$USER` was run once.
    With a port of its own the address below gets `:3300` on the end.
+
+   **Ours** runs on the always-on office machine that is also the tailnet's subnet router, on port 3300:
+   `https://<that machine>.<tailnet>.ts.net:3300/`. Anyone on the tailnet finds both names in the Tailscale
+   app's machine list. The real address stays out of this repo.
 3. On the Android phone: the Tailscale app, signed in to the same tailnet and connected. Open Chrome at
 
    **`https://<machine>.<tailnet>.ts.net/`**
