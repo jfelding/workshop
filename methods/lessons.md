@@ -102,3 +102,7 @@ somewhere, not seen here).
   texts as JSON on disk (`BambuStudio/hms/{cloud,local}/hms_<lang>_<model>.json`, model = start of the serial
   number). `0500_0100_0003_0007` went "meaning unknown" for a day while the answer sat there. `workshop-print`
   now reads them; look there before calling a code unknown.
+- [O] 2026-12-20. "As fast as possible" decides the preset before slicing, not after: pick the fastest stock
+  layer height that suits the part (a flat 2 mm PLA kit card at 0.28 mm instead of 0.20 mm saves roughly
+  25–30 %), say so, then send. The stock 0.20 mm PLA preset is already near the P3C standard hotend's
+  25 mm³/s flow limit (≈280 mm/s at 0.20 × 0.45 mm), so the printer's Sport mode adds only about 10 % on top.
