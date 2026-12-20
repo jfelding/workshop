@@ -129,7 +129,9 @@ number in a doc, a log or an earlier session is history, not the current state.
    alone: clearing an alert, resuming and reprinting are theirs. `workshop-print status` shows print errors
    (`ALERT:`), HMS entries (`notice:`) and the stage (0 = printing) at any time.
    An HMS entry alone does not stop the watch: `0500_0100_0003_0007` stood from homing to layer 1 on
-   2026-12-19 while the job ran and the printer's screen showed nothing. The watch names any HMS entry when
+   2026-12-19 while the job ran and the printer's screen showed nothing. It means "no external storage: the
+   live-view camera cannot record a time-lapse" (Bambu Studio's own HMS tables, 2026-12-20): harmless, the
+   P3C has no USB drive or card in it. The watch names any HMS entry when
    layer 1 prints; pass it on to the person. A real stop (the plate check of 2026-12-16) also pauses the job
    or sets a print error.
    Stages are named as Bambu Studio names them (`bambu.STAGES`, from its `get_stage_string`); Studio does not
