@@ -128,12 +128,18 @@ number in a doc, a log or an earlier session is history, not the current state.
    "printing" only on 0. On 1 or 2, tell the person the code and what Studio says, and leave the printer
    alone: clearing an alert, resuming and reprinting are theirs. `workshop-print status` shows print errors
    (`ALERT:`), HMS entries (`notice:`) and the stage (0 = printing) at any time.
-   An HMS entry alone does not stop the watch: `0500_0100_0003_0007` stood from homing to layer 1 on
-   2026-12-19 while the job ran and the printer's screen showed nothing. It means "no external storage: the
-   live-view camera cannot record a time-lapse" (Bambu Studio's own HMS tables, 2026-12-20): harmless, the
-   P3C has no USB drive or card in it. The watch names any HMS entry when
-   layer 1 prints; pass it on to the person. A real stop (the plate check of 2026-12-16) also pauses the job
-   or sets a print error.
+   **What a code means.** `status`, `watch` (once per code) and the phone page put Bambu's words under each code,
+   and our verdict when we have one ("harmless" or "stop and tell the person"). Bambu's words come at runtime
+   from Bambu Studio's own tables on this machine (`~/Library/Application Support/BambuStudio/hms/`, on Linux
+   `~/.config/BambuStudio/hms/`, or a copied folder named by `BAMBU_HMS_DIR`): `hms_en_331.json`, 331 being the
+   start of our P3C's serial number, the newer of `cloud/` and `local/` first. They carry no licence, so they
+   stay out of git. Without them the line says "meaning unknown". Our verdicts are in
+   `src/workshop/printing/hms_notes.py`: to add one, a line there with the date and what happened (a PR, as for
+   all of `src/`), and the story in `log/journal.md`. Neither changes what stops the watch.
+   An HMS entry alone does not stop the watch: `0500_0100_0003_0007` ("no external storage: no time-lapse")
+   stands from homing through every job, harmless, since the P3C has no USB drive or card in it. The watch names
+   any HMS entry when layer 1 prints; pass it on to the person. A real stop (the plate check of 2026-12-16) also
+   pauses the job or sets a print error.
    Stages are named as Bambu Studio names them (`bambu.STAGES`, from its `get_stage_string`); Studio does not
    name 82. With levelling and flow calibration Off (2026-12-19, second send, bed warm) Send to layer 1 took
    about 6 min: homing, bed foreign-object detection (74), chamber cooling (29), a tool change (4), nozzle

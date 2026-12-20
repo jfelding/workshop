@@ -20,7 +20,7 @@ import sys
 import time
 from pathlib import Path
 
-from workshop.printing import bambu, camera, send
+from workshop.printing import bambu, camera, hms, send
 from workshop.printing.tunnel import TunnelError
 
 
@@ -66,17 +66,19 @@ def _preview(job):
             print(f"    WARNING: {p['warning']}")
 
 
-def watch(minutes=20.0, every=15.0, fetch=None, sleep=time.sleep, clock=time.monotonic, grace=120.0, to_end=False):
+def watch(minutes=20.0, every=15.0, fetch=None, sleep=time.sleep, clock=time.monotonic, grace=120.0, to_end=False,
+          serial=None):
     """Follow a just-sent job through the start routine. 0: layer 1 is printing; 1: an alert or stop; 2: timed out.
 
     to_end: after layer 1 keep following until the job finishes (0), stops or pauses (1), or runs 15 min past
     the printer's own estimate without a report of progress (2). Progress is printed every 10 %.
     A report that does not arrive (a TLS handshake timeout, 2026-12-17) is retried, not taken as a fault. For
     `grace` seconds after the start an idle or finished state is the previous job's, not the new one ending.
+    Each alert is explained once, when it first appears (`hms.py`); the explanation never changes the exit code.
     """
     fetch = fetch or bambu.fetch_report
     start = clock()
-    end, last, printing = start + minutes * 60, None, False
+    end, last, printing, explained = start + minutes * 60, None, False, set()
     stopped = ("STOPPED: the printer reports a problem or the job is not running. Look at Bambu Studio's "
                "Device tab or the printer's screen, and tell the person; do not resume or reprint yourself")
     while True:
@@ -100,6 +102,10 @@ def watch(minutes=20.0, every=15.0, fetch=None, sleep=time.sleep, clock=time.mon
             extra = f", layer {st['layer'][0]}/{st['layer'][1]}, {st['remaining_min']} min left" if printing else ""
             print(f"{datetime.datetime.now():%H:%M:%S} {line}{extra}", flush=True)
             last = line
+        for alert in st["alerts"]:
+            if alert not in explained:
+                explained.add(alert)
+                print(f"  {alert}:", *("  " + x for x in hms.lines(alert, serial)), sep="\n", flush=True)
         if printing:
             if st["state"] == "FINISH":
                 print("finished: the part is ready to come off the plate")
@@ -113,9 +119,9 @@ def watch(minutes=20.0, every=15.0, fetch=None, sleep=time.sleep, clock=time.mon
             if verdict == "fault" and st["state"] in ("IDLE", "FINISH") and not st["alerts"] and clock() - start < grace:
                 verdict = None
             if verdict == "printing":
-                hms = [a for a in st["alerts"] if a.startswith("HMS")]
-                print("layer 1 is printing" + (f"; the printer also lists {', '.join(hms)}: tell the person, it did "
-                                               "not stop the job" if hms else " with no alert"), flush=True)
+                notices = [a for a in st["alerts"] if a.startswith("HMS")]
+                print("layer 1 is printing" + (f"; the printer also lists {', '.join(notices)}: tell the person, it "
+                                               "did not stop the job" if notices else " with no alert"), flush=True)
                 if not to_end:
                     return 0
                 printing, last = True, None
@@ -192,11 +198,15 @@ def main(argv=None):
             print(f"before Print plate, check the Strength tab shows {_strength(job) or 'the walls and infill the part needs'}")
             print("nothing was sent to the printer")
         elif a.cmd == "watch":
-            return watch(a.minutes, to_end=a.to_end)
+            cfg = bambu.load_config()
+            return watch(a.minutes, to_end=a.to_end, fetch=lambda: bambu.fetch_report(cfg), serial=cfg["serial"])
         elif a.cmd in ("status", "materials"):
-            report = bambu.fetch_report()
+            cfg = bambu.load_config()
+            report = bambu.fetch_report(cfg)
             data = bambu.status(report) if a.cmd == "status" else {
                 "feeder": bambu.materials(report), "tools": bambu.tools(report)}
+            if a.cmd == "status":
+                data["alert_details"] = [hms.explain(x, cfg["serial"]) for x in data["alerts"]]
             if a.json:
                 print(json.dumps(data, indent=2))
             elif a.cmd == "status":
@@ -210,6 +220,7 @@ def main(argv=None):
                     print(f"stage {bambu.stage_name(data['stage'])}: not printing yet (start routine) or paused")
                 for alert in data["alerts"]:
                     print(f"{'notice' if alert.startswith('HMS') else 'ALERT'}: {alert}")
+                    print(*hms.lines(alert, cfg["serial"]), sep="\n")
             else:
                 for t in data["tools"]:
                     print(f"tool {t['slot']}: {t['nozzle_mm']} mm {t['hotend']}, holds {t['preset'] or 'nothing'} "

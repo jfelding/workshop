@@ -98,3 +98,7 @@ somewhere, not seen here).
   (`wipe_tower_x`/`wipe_tower_y`, the tower's lower-left corner). Otherwise it stays at the preset's (15, 220)
   and can collide with the parts (`return_code -101`, "G-code conflicts"). The real tower for four PETGs and
   six tool changes over two layers measured 57.2 × 55.7 mm with its brim, 3 layers tall.
+- [O] 2026-12-20. **Bambu Studio already knows what every P3C code means.** It keeps its HMS and print-error
+  texts as JSON on disk (`BambuStudio/hms/{cloud,local}/hms_<lang>_<model>.json`, model = start of the serial
+  number). `0500_0100_0003_0007` went "meaning unknown" for a day while the answer sat there. `workshop-print`
+  now reads them; look there before calling a code unknown.

@@ -21,7 +21,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib import resources
 from urllib.parse import parse_qs, urlsplit
 
-from workshop.printing import bambu, camera
+from workshop.printing import bambu, camera, hms
 
 STATUS_IDLE_S = 120.0
 #: Hosts a request may name. Anything else is refused, so a web page elsewhere cannot reach this server
@@ -39,6 +39,7 @@ class StatusFeed:
 
     def __init__(self, cfg, client_factory=bambu.mqtt_client, idle_s=STATUS_IDLE_S, clock=time.monotonic, log=None):
         self._cfg, self._factory, self.idle_s, self._clock = cfg, client_factory, idle_s, clock
+        self.serial = cfg.get("serial")
         self._log = log or (lambda msg: None)
         self._lock = threading.Condition()
         self._client, self._report, self._at, self._used = None, {}, None, None
@@ -99,8 +100,11 @@ class StatusFeed:
         self._log("status: MQTT opened")
 
 
-def public_status(report, age_s, cam=None, connected=True):
-    """The fields the page shows. Built field by field so nothing secret can slip in with a new report key."""
+def public_status(report, age_s, cam=None, connected=True, serial=None):
+    """The fields the page shows. Built field by field so nothing secret can slip in with a new report key.
+
+    `serial` only picks Bambu Studio's table for this printer model (`hms.lookup`); it is never sent.
+    """
     st = bambu.status(report) if report else {}
     stage = st.get("stage")
     return {
@@ -117,9 +121,16 @@ def public_status(report, age_s, cam=None, connected=True):
         "chamber_c": st.get("chamber_c"),
         "stage": None if stage in (None, -1, 0, 255) else bambu.STAGES.get(stage, f"stage {stage}"),
         "alerts": st.get("alerts") or [],
+        "alert_details": [_alert_detail(a, serial) for a in st.get("alerts") or []],
         "print_error": bool(int(report.get("print_error") or 0)),
         "camera": cam,
     }
+
+
+def _alert_detail(alert, serial):
+    """One alert for the page: the code, Studio's meaning (local file, so cleaned and escaped as untrusted), our verdict."""
+    e = hms.explain(alert, serial)
+    return {"alert": e["alert"], "meaning": e["meaning"], "verdict": e["verdict"], "note": e["note"]}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -173,7 +184,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, resources.files("workshop.printing").joinpath("web_static", name).read_bytes(), ctype)
         if url.path == "/api/status":
             report, age = self.server.feed.report()
-            data = public_status(report, age, self.server.hub.stats(), self.server.feed.connected)
+            data = public_status(report, age, self.server.hub.stats(), self.server.feed.connected,
+                                 self.server.feed.serial)
             return self._send(200, json.dumps(data), "application/json")
         if url.path == "/stream.mjpg":
             return self._stream()

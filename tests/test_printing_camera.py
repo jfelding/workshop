@@ -156,6 +156,7 @@ def test_an_unreachable_printer_is_retried_and_reported_redacted():
 
 class FakeFeed:
     connected = True
+    serial = CFG["serial"]          # the real feed passes it to the HMS lookup; it must not reach the page
 
     def report(self, wait_s=0.0):
         return dict(REPORT, ipcam={"rtsp_url": f"rtsps://{CFG['host']}:322/streaming/live/1"},

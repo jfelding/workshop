@@ -4,6 +4,13 @@ Versions of the `workshop` library (`src/workshop`). Knowledge files and project
 
 ## Unreleased
 
+- `workshop-print status`, `watch` and the `web` page explain the P3C's HMS and print-error codes (`printing/hms.py`):
+  Bambu's words from Bambu Studio's own tables, read at runtime from its `hms/` folder (or `BAMBU_HMS_DIR`) and
+  never committed, picked by the serial number's model prefix, newest table first, with another model's table as
+  a labelled fallback and "meaning unknown" without tables. Our verdicts ("harmless", "stop and tell the person")
+  live in `printing/hms_notes.py`, seeded with `0500_0100_0003_0007` (harmless: no storage, no time-lapse),
+  print error `0300_8042` and `0300_9600_0001_0001`. `status --json` and the page's status JSON gain
+  `alert_details`. What stops `watch` is unchanged.
 - The P3C camera, read-only (`camera.py`, `web.py`, `web_static/`): `workshop-print snapshot` saves one
   full-resolution JPEG, `camera` opens the live picture in ffplay, `web` serves a dark phone page on 127.0.0.1:8088
   (MJPEG camera, snapshot download, fullscreen, state, progress, finish time, layer, temperatures, alert codes) for
