@@ -15,7 +15,7 @@ printer works. Nothing has ever been sent to it from this repo.
 | File server (FTPS, port 990) | **login works, upload refused** | User `bblp` and the access code logged in (2026-12-16, Developer mode still off). 2026-12-19, LAN-only with Developer mode on: an upload to the top folder is refused with `553`, and `data`, `cache`, `model`, `sdcard`, `usb`, `udisk` cannot be entered. The printer has no storage card (`sdcard: false`), yet Studio's LAN-only jobs arrive (`gcode_file` `/data/Metadata/plate_1.gcode`, 2026-12-19), presumably through its network plugin on ports 6000/3000. FTPS is not the way in |
 | Start a job from our code | **works** (2026-12-19) | `workshop-print send`: upload through the port-6000 tunnel, then MQTT `project_file` (section below). First real send 2026-12-19: 0.4 MB uploaded and started in 6 s, `ams_mapping` slot codes accepted, layer 1 after 7 min 17 s |
 | Open ports | checked 2026-12-18 | 8883 (MQTT), 990 (FTPS), 322 (local video), 6000, 3000, 3002 answer; no web or SSH. 322 refused before the local video was switched on |
-| Camera | **on locally since 2026-12-18** | The report's `rtsp_url` is no longer `disable` and port 322 answers. Not yet viewed from Studio or an agent. Port 6000 is open but on this family it serves job files, not pictures (per ha-bambulab) |
+| Camera | **works** (2026-12-20), read-only | `rtsp_url` reads `rtsps://<printer>:322/streaming/live/1`; login `bblp` and the access code (Digest). H.264, 1680 x 1080, 30 fps. `workshop-print snapshot`, `camera` and `web` use it; numbers and the phone page in [`camera.md`](camera.md). Studio's viewer and ours ran at the same time. Port 6000 serves job files, not pictures (per ha-bambulab) |
 | Tool and filament assignment from code | read; `send` writes it, works for one filament (2026-12-19) | The report's `mapping` lists each job filament's source as feeder id × 256 + slot (feeder 33 slot 0 = 8448), 65535 for none. Confirmed 2026-12-19: a job mapped beige to slot 4 and black to slot 0 read `[8452, 8448]`. Otherwise untested | in the window, the send dialog maps filaments to slots |
 
 MQTT is the small publish/subscribe protocol the printer uses to report its state; FTPS is file transfer
@@ -23,7 +23,7 @@ over an encrypted connection; RTSP is a video stream protocol.
 
 ## `workshop-print`
 
-`src/workshop/printing/` (`bambu.py`, `cli.py`), installed as `workshop-print`.
+`src/workshop/printing/` (`bambu.py`, `cli.py`; the camera in `camera.py` and `web.py`), installed as `workshop-print`.
 
 ```sh
 uv run workshop-print slice part.stl --profile pla-basic-standard-0.4-stock   # new job under scratch/
@@ -34,6 +34,9 @@ uv run workshop-print open [job]         # the sliced job in Bambu Studio's wind
 uv run workshop-print send [job] --map 4,0   # upload over port 6000 and start; printer must be idle
 uv run workshop-print send [job] --no-start  # upload only
 uv run workshop-print watch              # follows a sent job until it prints, fails or ends
+uv run workshop-print snapshot [-o f.jpg]  # one full-resolution camera picture
+uv run workshop-print camera             # live camera in a desktop window (ffplay)
+uv run workshop-print web                # read-only phone page on 127.0.0.1:8088 (camera.md)
 ```
 
 `status` and `materials` connect to port 8883 with TLS, user `bblp` and the access code, subscribe to the

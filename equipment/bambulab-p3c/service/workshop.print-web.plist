@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  The P3C's read-only phone page (equipment/bambulab-p3c/camera.md) as a launchd agent.
+  Replace /Users/YOU/code/workshop with the checkout, copy to ~/Library/LaunchAgents/, then
+    launchctl load -w ~/Library/LaunchAgents/workshop.print-web.plist
+  Listens on 127.0.0.1 only; reach it from a phone through Tailscale Serve.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>workshop.print-web</string>
+  <key>WorkingDirectory</key><string>/Users/YOU/code/workshop</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string><string>-c</string>
+    <string>exec uv run --extra printer workshop-print web --host 127.0.0.1 --port 8088</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <!-- uv and ffmpeg must be on this PATH: launchd does not read your shell's profile. -->
+    <key>PATH</key>
+    <string>/Users/YOU/.local/bin:/Users/YOU/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <key>PYTHONUNBUFFERED</key><string>1</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>StandardOutPath</key><string>/Users/YOU/Library/Logs/workshop-print-web.log</string>
+  <key>StandardErrorPath</key><string>/Users/YOU/Library/Logs/workshop-print-web.log</string>
+</dict>
+</plist>

@@ -181,20 +181,12 @@ def load_config(path=CONFIG):
     return cfg
 
 
-def fetch_report(cfg=None, timeout=10.0):
-    """One full status report from the printer over local MQTT, by listening only.
-
-    The P3C broadcasts a complete report about once a second (observed 2026-12-16, firmware 01.01.00.00,
-    during a print), so nothing is published to the printer at all: no `pushall`, no command.
-    """
+def mqtt_client(cfg):
+    """A paho client set up for the printer's local MQTT: TLS, user `bblp`, the access code. Not yet connected."""
     try:
         import paho.mqtt.client as mqtt
     except ImportError:
         raise PrinterError("needs the 'printer' extra: uv sync --extra printer") from None
-    import threading
-
-    cfg = cfg or load_config()
-    got, report = threading.Event(), {}
     client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
     client.username_pw_set("bblp", cfg["access_code"])
     # The printer presents a certificate signed by Bambu's own CA for its serial number, not for its IP.
@@ -203,6 +195,20 @@ def fetch_report(cfg=None, timeout=10.0):
     context.check_hostname = False
     context.verify_mode = ssl.CERT_NONE
     client.tls_set_context(context)
+    return client
+
+
+def fetch_report(cfg=None, timeout=10.0):
+    """One full status report from the printer over local MQTT, by listening only.
+
+    The P3C broadcasts a complete report about once a second (observed 2026-12-16, firmware 01.01.00.00,
+    during a print), so nothing is published to the printer at all: no `pushall`, no command.
+    """
+    import threading
+
+    cfg = cfg or load_config()
+    got, report = threading.Event(), {}
+    client = mqtt_client(cfg)
 
     def on_connect(c, _u, _f, reason, _p):
         if reason.is_failure:

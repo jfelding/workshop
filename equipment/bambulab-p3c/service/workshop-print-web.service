@@ -1,0 +1,26 @@
+# The P3C's read-only phone page (equipment/bambulab-p3c/camera.md) as a systemd user service.
+# Install: copy to ~/.config/systemd/user/, then
+#   systemctl --user daemon-reload && systemctl --user enable --now workshop-print-web
+#   loginctl enable-linger "$USER"
+# Listens on 127.0.0.1 only; reach it from a phone through Tailscale Serve.
+[Unit]
+Description=P3C camera and status page (workshop-print web)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# The repo checkout; change it if yours is elsewhere.
+WorkingDirectory=%h/code/workshop
+# uv and ffmpeg must be on this PATH (a service does not read your shell's profile).
+Environment=PATH=%h/.local/bin:%h/.cargo/bin:%h/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+# Through a shell: systemd looks a bare command up in its own fixed path, not in PATH above.
+ExecStart=/bin/sh -c 'exec uv run --extra printer workshop-print web --host 127.0.0.1 --port 8088'
+Restart=always
+RestartSec=10
+# Hardening: it needs only the network and to read the checkout and ~/.config/workshop.
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=default.target
