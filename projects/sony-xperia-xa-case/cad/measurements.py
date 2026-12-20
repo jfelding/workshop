@@ -97,6 +97,12 @@ DROPIN_SEAT = 0.1           # the pocket sits this much lower: a plate printed w
 STIFF_BAND = 0.4            # bumper_dropin_tight: this much more wall outside the long sides at the pocket, so
                             # the rail root is 2.0 instead of 1.6: (2.0/1.6)^3, about twice as stiff against the
                             # plate being pushed out (the first drop-in bent open after some flexing, 2026-12-19)
+# The printed Nala art plate (plate_c20 outline, P3C, PETG Translucent with PETG inlays), across its widest (root)
+# outline. MEASURED with calipers by the owner, 2026-12-20. Modelled 142.70 × 65.70: it printed 0.51 short and
+# 0.32 narrow, so in bumper_dropin_tight (pocket modelled 0.15 a side over the model) it had room to shift lengthwise
+# and its end lost most of the 0.6 undercut. bumper_dropin_fit's pocket is sized to these, through workshop.fits.
+PRINTED_PLATE_LENGTH = 142.19   # MEASURED
+PRINTED_PLATE_WIDTH = 65.38     # MEASURED
 SHIMS = (0.2, 0.4, 0.6)     # plate-shaped shims between plate and phone, if the real phone rattles
 THIN_PLATE_TRIM = 0.4       # the thin plate leaves this off its inner face (the land), if the phone is tight
 SHIM_GAP = 0.2              # shim outline this far inside the cavity

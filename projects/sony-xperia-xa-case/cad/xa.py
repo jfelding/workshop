@@ -31,7 +31,8 @@ def rrect_face(x0, x1, y0, y1, r, z):
 class Bumper:
     """Derived sizes of one bumper. `extra` loosens the cavity (spare bumper); `wall` = vendor for the overlay."""
 
-    def __init__(self, extra=0.0, extra_depth=0.0, wall=None, dropin=False, inset=0.0, seat=None, band=0.0):
+    def __init__(self, extra=0.0, extra_depth=0.0, wall=None, dropin=False, inset=0.0, seat=None, band=0.0,
+                 pocket=None):
         self.L = dim('CAVITY_LENGTH') + extra
         self.W = dim('CAVITY_WIDTH') + extra
         self.D = dim('CAVITY_DEPTH') + extra_depth
@@ -45,6 +46,11 @@ class Bumper:
         self.zf = -dim('FRONT_LIP')             # screen-side face, on the bed
         self.dropin = dropin                    # no rear lip: the plate lies on the phone in a closed dovetail
         self.inset = inset                      # drop-in: the dovetail pocket this much smaller a side (a tight one)
+        self.inset_end = inset                  # ... and at the two ends
+        if pocket is not None:                  # drop-in: the pocket's land modelled at this (length, width)
+            s = dim('RAIL_STEM')
+            self.inset_end = (self.x1 - self.x0 - 2 * s - pocket[0]) / 2
+            self.inset = (self.y1 - self.y0 - 2 * s - pocket[1]) / 2
         self.seat = dim('DROPIN_SEAT') if seat is None else seat
         self.band = band                        # drop-in: outward band on the long sides round the pocket, for stiffness
         self.zb = self.D + (0 if dropin else dim('REAR_LIP'))   # where the plate's inner face rests
@@ -127,24 +133,26 @@ def openings(b):
     return s
 
 
-def plate_outline(b, inset, z, tail=None):
-    """The plate's outline at height z, `inset` in from its widest (root) outline. The tail stays at the
-    bumper's bottom edge (a drop-in plate's is closed like the others); the other sides sit RAIL_STEM in from
-    the outside."""
+def plate_outline(b, inset, z, tail=None, end=0.0):
+    """The plate's outline at height z, `inset` in from its widest (root) outline, the two ends `end` further.
+    The tail stays at the bumper's bottom edge (a drop-in plate's is closed like the others); the other sides sit
+    RAIL_STEM in from the outside."""
     s = dim('RAIL_STEM')
     if b.dropin:
-        tail = b.x0 + s + inset
-    return rrect_face(b.x0 if tail is None else tail, b.x1 - s - inset, b.y0 + s + inset, b.y1 - s - inset, b.Ro - s - inset, z)
+        tail = b.x0 + s + inset + end
+    return rrect_face(b.x0 if tail is None else tail, b.x1 - s - inset - end, b.y0 + s + inset, b.y1 - s - inset,
+                      b.Ro - s - inset, z)
 
 
-def dovetail(b, gap=0.0, z0=None):
-    """The plate's dovetail body, `gap` per side smaller than the rails' channel: land, 45° face, top."""
+def dovetail(b, gap=0.0, z0=None, end=0.0):
+    """The plate's dovetail body, `gap` per side smaller than the rails' channel (`end` more at the two ends):
+    land, 45° face, top."""
     land, u = dim('RAIL_LAND'), dim('RAIL_UNDERCUT')
     za = b.zb if z0 is None else z0
     zl, zu = b.zb + land, b.zb + land + u
-    root = extrude(plate_outline(b, gap, za), amount=zl - za)
-    face = loft([plate_outline(b, gap, zl), plate_outline(b, gap + u, zu)])
-    top = extrude(plate_outline(b, gap + u, zu), amount=b.zt - zu)
+    root = extrude(plate_outline(b, gap, za, end=end), amount=zl - za)
+    face = loft([plate_outline(b, gap, zl, end=end), plate_outline(b, gap + u, zu, end=end)])
+    top = extrude(plate_outline(b, gap + u, zu, end=end), amount=b.zt - zu)
     return root + face + top
 
 
@@ -152,9 +160,9 @@ def channel(b):
     """Where the plate may be: the dovetail swept out past the bottom end, plus the undercut-free tail zone.
     Drop-in: the closed dovetail, DROPIN_SEAT lower, open to the back."""
     if b.dropin:
-        sz, i = b.seat, b.inset
-        c = dovetail(b, i, b.zb - 0.01).translate((0, 0, -sz))
-        return c + extrude(plate_outline(b, dim('RAIL_UNDERCUT') + i, b.zt - sz - 0.01), amount=sz + 1)
+        sz, i, e = b.seat, b.inset, b.inset_end - b.inset
+        c = dovetail(b, i, b.zb - 0.01, e).translate((0, 0, -sz))
+        return c + extrude(plate_outline(b, dim('RAIL_UNDERCUT') + i, b.zt - sz - 0.01, end=e), amount=sz + 1)
     c = dovetail(b, 0.0, b.zb - 0.01)
     c += c.translate((-40, 0, 0))
     s = dim('RAIL_STEM')

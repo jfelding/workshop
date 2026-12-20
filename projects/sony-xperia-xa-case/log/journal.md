@@ -57,3 +57,14 @@ phone's back so a printed `plate_c20` lands on the phone. 11.1 mm thick, no supp
 since the real phone cannot be tried first: shims 0.2/0.4/0.6 (rattle) and a 1.2 mm thin plate (tight). Old sliding
 plates fit with the tail cut to the drop-in face outline (2.5 mm off, corners rounded). Owner's instruction: the
 bumper is built to the vendor's measured cavity, not loosened.
+
+## 2026-12-20: plate falls out of the tight bumper; fitted bumper
+
+The printed Nala plate (plate_c20 outline) fell out of `bumper_dropin_tight` and looked short. Calipers (owner):
+plate 142.19 × 65.38 against 142.70 × 65.70 modelled, so 0.51 short and 0.32 narrow (the P3C's PETG outer shrink,
+not in `workshop.fits`). The tight pocket's land prints about 142.7 × 65.7 (modelled 143.0 × 66.0 less the measured
+0.3 opening shrink): 0.5 mm play lengthwise, 0.3 across. Centred, the undercut held 0.35 at the ends; shifted to
+one end, 0.1 at the other, and the end rails (unbanded, the USB slot under the bottom one) flex that much.
+Without the phone the plate also drops inward, which is by design. `bumper_dropin_fit` sizes the land to the
+measured plate plus the opening shrink (142.49 × 65.68 modelled): zero play printed, 0.6 undercut all round.
+Sliced (stock PETG Translucent, 4 walls): 22 min print, about 27 min with the start, 7.7 g. Not printed yet.

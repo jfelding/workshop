@@ -29,6 +29,7 @@ Not the XA1, XA Ultra or XA2: those are different phones, and no geometry from t
 |---|---|---|---|---|
 | <img src="exports/bumper_dropin.png" width="200"> | Bumper, drop-in | `exports/bumper_dropin.stl` | 1 | PETG, screen side down, no supports; 11.1 mm thick; 8.0 g; CC BY-NC-SA |
 | <img src="exports/bumper_dropin_tight.png" width="200"> | Bumper, drop-in, tight | `exports/bumper_dropin_tight.stl` | — | PETG, screen side down, no supports; 7.6 g, about 26 min. For a plate already printed that pops out of the first: no gap round the plate, and 0.4 mm more wall on the long sides at the pocket (about twice as stiff); 70.2 mm wide; CC BY-NC-SA |
+| <img src="exports/bumper_dropin_fit.png" width="200"> | Bumper, drop-in, fitted | `exports/bumper_dropin_fit.stl` | 1 | PETG, screen side down, no supports; 7.7 g, about 27 min. Pocket made for the printed Nala plate as measured (142.19 × 65.38): zero play once printed, 0.6 mm undercut on all four sides; the tight one's band kept; CC BY-NC-SA |
 | <img src="exports/plate_dropin.png" width="200"> | Backplate, drop-in | `exports/plate_dropin.stl` | per design | blank; the art plates below are this shape |
 | <img src="exports/plate_dropin_thin.png" width="200"> | Thin backplate | `exports/plate_dropin_thin.stl` | only if needed | 1.2 mm: 0.4 mm more room if the phone is tight |
 | <img src="exports/shim_020.png" width="200"> | Shim 0.2 | `exports/shim_020.stl` | only if needed | between plate and phone if it rattles; 2.4 g |
@@ -142,6 +143,7 @@ Other models looked at:
 |---|---|---|
 | Phone in bumper | 0.2 mm a side lengthwise, 0.1 across, 0.1 deep | vendor, proven in PLA |
 | Plate in drop-in pocket | `plate_c20`'s gap, pocket 0.1 lower so the plate seats on the phone | design; untested. Rattle: a shim; tight: `plate_dropin_thin` |
+| Printed plate in `bumper_dropin_fit` | pocket land = measured plate + the P3C's PETG opening shrink (`slot_for(…, 0)`): 142.49 × 65.68 modelled, 0 play printed | printed Nala plate measured 142.19 × 65.38 (modelled 142.70 × 65.70: 0.51 short, 0.32 narrow), 2026-12-20. In `bumper_dropin_tight` that left 0.5 mm of lengthwise play, so a shifted plate kept 0.1 mm of undercut at one end; plate outer shrink on the P3C is otherwise unmeasured |
 | Phone in spare bumper | 0.35 / 0.25 / 0.3 | vendor + 0.15 a side |
 | Plate in rails | 0.15, 0.25 or 0.35 mm a side modelled (total 0.0, 0.2, 0.4 after the P3C's measured PETG slot shrink of 0.3) | `workshop.fits.slot_for`. **The sliding fit itself is not measured on the P3C** (`printed_slide` is uncharacterised), hence three variants and the coupons. |
 | Detent | 0.4 bump in 0.3 groove | design; check with the coupons |
