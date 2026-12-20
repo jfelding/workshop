@@ -69,7 +69,8 @@ of a core; measure it there with `top` while a viewer is open.
   itself after an error or a stall.
 - **Status.** One MQTT connection, opened with the first page load and closed 2 min after the last; it only
   subscribes to the report topic. The page asks the server every 2 s and gets a short JSON built field by field
-  (state, job, percent, minutes left, layer, temperatures, stage, alert codes), never the raw report.
+  (state, job, percent, minutes left, layer, temperatures, stage, alert codes with their meaning and our
+  verdict), never the raw report.
 
 ## The phone page
 
@@ -78,8 +79,10 @@ of a core; measure it there with `top` while a viewer is open.
 State and job name, the live picture with *Pause*, *Snapshot* (downloads a JPEG) and *Fullscreen*, alert
 codes, progress with the finish time, layer, and nozzle, bed and chamber temperatures with their targets. Dark,
 no external fonts, scripts or images, no analytics. There is no button that does anything to the printer; the
-server answers every write request with 405. HMS codes (Bambu's "health management system" numbers) show as
-codes; look them up in Bambu Studio or the wiki ([`reference/`](reference/README.md)).
+server answers every write request with 405. HMS codes (Bambu's "health management system" numbers) show with
+Bambu's words under them and our verdict when we have one (`printing.md`, step 9, "What a code means"). The
+words come from a file on the serving machine, so the page treats them as untrusted text (never as HTML); on a
+machine without Bambu Studio's tables it says "meaning unknown".
 
 ## Running it on an always-on machine
 

@@ -38,7 +38,10 @@ button:active, .button:active { background: var(--line); }
 .value small { font-size: 12px; color: var(--muted); font-weight: 400; }
 .alerts { margin: 12px; padding: 12px 14px; border-radius: 12px; background: #2a1716; border: 1px solid #5a2826; color: #f3b2ae; }
 .alerts.notice { background: #2a2416; border-color: #5a4a26; color: #f0d9a8; }
-.alerts div { font-family: ui-monospace, monospace; font-size: 14px; }
+.alerts > div + div { margin-top: 10px; }
+.alerts .code { font-family: ui-monospace, monospace; font-size: 14px; }
+.alerts p { margin: 4px 0 0; font-size: 13px; line-height: 1.35; }
+.alerts .verdict { opacity: 0.8; }
 footer { padding: 4px 14px; }
 @media (orientation: landscape) and (max-height: 500px) {
   .cam { aspect-ratio: auto; height: 100vh; }

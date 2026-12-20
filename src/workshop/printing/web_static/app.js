@@ -94,7 +94,19 @@ function render(s) {
   $("bed").innerHTML = temp(s.bed_c, s.bed_target_c);
   $("chamber").innerHTML = fmt(s.chamber_c, "°");
   const box = $("alerts");
-  box.replaceChildren(...(s.alerts || []).map((a) => { const d = document.createElement("div"); d.textContent = a; return d; }));
+  // Meanings come from a local file: textContent only, never innerHTML.
+  const details = s.alert_details || [];
+  box.replaceChildren(...(s.alerts || []).map((a, i) => {
+    const d = document.createElement("div"), code = document.createElement("div");
+    code.className = "code"; code.textContent = a; d.append(code);
+    const x = details[i] && details[i].alert === a ? details[i] : null;
+    if (x && x.meaning) { const m = document.createElement("p"); m.className = "meaning"; m.textContent = x.meaning; d.append(m); }
+    if (x && x.verdict) {
+      const v = document.createElement("p"); v.className = "verdict";
+      v.textContent = "Ours: " + x.verdict + (x.note ? ". " + x.note : ""); d.append(v);
+    }
+    return d;
+  }));
   box.hidden = !(s.alerts && s.alerts.length);
   box.className = "alerts" + (s.print_error || st === "FAILED" || st === "PAUSE" ? "" : " notice");
   const c = s.camera || {};
