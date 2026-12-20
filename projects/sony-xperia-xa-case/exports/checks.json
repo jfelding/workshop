@@ -1,0 +1,607 @@
+{
+ "vendor_overlay": [
+  {
+   "plane": "z=-1.03",
+   "vendor_mm2": 955.6,
+   "build_mm2": 953.4,
+   "differ_mm2": 3.1,
+   "mean_offset_mm": 0.008,
+   "hausdorff_mm": 0.446
+  },
+  {
+   "plane": "z=-0.31",
+   "vendor_mm2": 955.6,
+   "build_mm2": 953.4,
+   "differ_mm2": 3.1,
+   "mean_offset_mm": 0.008,
+   "hausdorff_mm": 0.446
+  },
+  {
+   "plane": "z=0.52",
+   "vendor_mm2": 458.79,
+   "build_mm2": 458.09,
+   "differ_mm2": 4.39,
+   "mean_offset_mm": 0.011,
+   "hausdorff_mm": 0.414
+  },
+  {
+   "plane": "z=1.21",
+   "vendor_mm2": 346.76,
+   "build_mm2": 343.32,
+   "differ_mm2": 4.65,
+   "mean_offset_mm": 0.013,
+   "hausdorff_mm": 0.414
+  },
+  {
+   "plane": "z=2.47",
+   "vendor_mm2": 335.03,
+   "build_mm2": 333.68,
+   "differ_mm2": 2.71,
+   "mean_offset_mm": 0.008,
+   "hausdorff_mm": 0.414
+  },
+  {
+   "plane": "z=4.03",
+   "vendor_mm2": 330.6,
+   "build_mm2": 329.24,
+   "differ_mm2": 2.68,
+   "mean_offset_mm": 0.008,
+   "hausdorff_mm": 0.414
+  },
+  {
+   "plane": "z=5.51",
+   "vendor_mm2": 335.0,
+   "build_mm2": 333.64,
+   "differ_mm2": 2.7,
+   "mean_offset_mm": 0.008,
+   "hausdorff_mm": 0.414
+  },
+  {
+   "plane": "z=7.49",
+   "vendor_mm2": 391.86,
+   "build_mm2": 390.95,
+   "differ_mm2": 3.89,
+   "mean_offset_mm": 0.01,
+   "hausdorff_mm": 0.417
+  },
+  {
+   "plane": "z=8.73",
+   "vendor_mm2": 1423.8,
+   "build_mm2": 1424.41,
+   "differ_mm2": 0.68,
+   "mean_offset_mm": 0.002,
+   "hausdorff_mm": 0.041
+  },
+  {
+   "plane": "x=24.1",
+   "vendor_mm2": 28.05,
+   "build_mm2": 28.11,
+   "differ_mm2": 0.09,
+   "mean_offset_mm": 0.004,
+   "hausdorff_mm": 0.078
+  },
+  {
+   "plane": "x=70.1",
+   "vendor_mm2": 28.05,
+   "build_mm2": 28.11,
+   "differ_mm2": 0.09,
+   "mean_offset_mm": 0.004,
+   "hausdorff_mm": 0.078
+  },
+  {
+   "plane": "x=82.6",
+   "vendor_mm2": 28.06,
+   "build_mm2": 28.12,
+   "differ_mm2": 0.09,
+   "mean_offset_mm": 0.004,
+   "hausdorff_mm": 0.078
+  },
+  {
+   "plane": "x=140.1",
+   "vendor_mm2": 37.17,
+   "build_mm2": 35.95,
+   "differ_mm2": 1.23,
+   "mean_offset_mm": 0.038,
+   "hausdorff_mm": 0.078
+  },
+  {
+   "plane": "y=10.1",
+   "vendor_mm2": 27.92,
+   "build_mm2": 28.1,
+   "differ_mm2": 0.18,
+   "mean_offset_mm": 0.007,
+   "hausdorff_mm": 0.224
+  },
+  {
+   "plane": "y=33.3",
+   "vendor_mm2": 19.78,
+   "build_mm2": 19.98,
+   "differ_mm2": 0.23,
+   "mean_offset_mm": 0.012,
+   "hausdorff_mm": 0.414
+  }
+ ],
+ "phone": {
+  "bumper_dropin": {
+   "overlap_mm3": 0.0,
+   "clearance_end_side_depth_mm": [
+    0.2,
+    0.1,
+    0.1
+   ]
+  },
+  "bumper": {
+   "overlap_mm3": 0.0,
+   "clearance_end_side_depth_mm": [
+    0.2,
+    0.1,
+    0.1
+   ]
+  },
+  "bumper_loose": {
+   "overlap_mm3": 0.0,
+   "clearance_end_side_depth_mm": [
+    0.35,
+    0.25,
+    0.3
+   ]
+  }
+ },
+ "dropin": {
+  "seated_overlap_mm3": 0.0,
+  "plate_meets_cap_when_pushed_out_mm": 0.2,
+  "cap_at_back_mm": {
+   "side_at_x70": 2.2,
+   "top_end": 2.2,
+   "bottom_end": 2.2,
+   "over_usb_slot": 1.6
+  },
+  "old_plate_tail_trim_overlap_mm3": {
+   "cut_square_2.5_mm": 7.54,
+   "traced_to_face_outline": 0.0
+  },
+  "case_thickness_mm": 11.1,
+  "mass_g_petg": 8.0
+ },
+ "plates": {
+  "plate_c00": {
+   "gap_per_side_mm": 0.15,
+   "seated_overlap_mm3": 0.0,
+   "slide_contacts_at_mm": [],
+   "tail_lift_overlap_mm3": 0.0,
+   "bump_preload_mm3": 1.552,
+   "thickness_mm": 1.6,
+   "outer_face_strip_beside_window_mm": 1.158,
+   "mass_g_petg": 18.8
+  },
+  "plate_c20": {
+   "gap_per_side_mm": 0.25,
+   "seated_overlap_mm3": 0.0,
+   "slide_contacts_at_mm": [],
+   "tail_lift_overlap_mm3": 0.0,
+   "bump_preload_mm3": 1.552,
+   "thickness_mm": 1.6,
+   "outer_face_strip_beside_window_mm": 1.058,
+   "mass_g_petg": 18.7
+  },
+  "plate_c40": {
+   "gap_per_side_mm": 0.35,
+   "seated_overlap_mm3": 0.0,
+   "slide_contacts_at_mm": [],
+   "tail_lift_overlap_mm3": 0.0,
+   "bump_preload_mm3": 1.552,
+   "thickness_mm": 1.6,
+   "outer_face_strip_beside_window_mm": 0.958,
+   "mass_g_petg": 18.6
+  }
+ },
+ "plates_in_spare_bumper_overlap_mm3": {
+  "plate_c00": 0.0,
+  "plate_c20": 0.0,
+  "plate_c40": 0.0
+ },
+ "probes_mm": {
+  "side_wall_at_x70_z4": 1.2,
+  "rail_root_at_x70": 1.65,
+  "rail_top_at_x70": 2.2,
+  "top_stop_root": 1.65,
+  "rim_under_groove_y12": 1.2,
+  "rim_over_usb_slot": 1.5,
+  "rear_lip_reach_x70": 3.7,
+  "front_lip_reach_x70": 2.7
+ },
+ "detent": {
+  "cantilever_mm": 10.3,
+  "lift_mm": 0.4,
+  "peak_strain": 0.009
+ },
+ "camera": {
+  "margin_mm": {
+   "lens_to_top": 0.8,
+   "lens_to_side": 1.6,
+   "lens_to_inner_side": 2.5,
+   "flash_to_bottom": 2.5
+  },
+  "cone_overlap_mm3": {
+   "plate_c00": 0.0,
+   "plate_c20": 0.0,
+   "plate_c40": 0.0
+  }
+ },
+ "size_mm": {
+  "bumper": [
+   146.4,
+   69.4,
+   12.6
+  ],
+  "case_thickness_with_plate": 12.6
+ },
+ "mass_g_petg": {
+  "bumper": 10.6,
+  "bumper_loose": 9.9
+ },
+ "exports": {
+  "art_chevrons": {
+   "mesh": {
+    "triangles": 5774,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 11104.037,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 6750.935,
+    "max_area_outside_45deg_layer_envelope_mm2": 147.985104,
+    "worst_layer_boundary_offset_mm": 0.203079
+   }
+  },
+  "art_hexfade": {
+   "mesh": {
+    "triangles": 22690,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 12079.126,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 7360.365,
+    "max_area_outside_45deg_layer_envelope_mm2": 147.985104,
+    "worst_layer_boundary_offset_mm": 0.203079
+   }
+  },
+  "art_voronoi": {
+   "mesh": {
+    "triangles": 14670,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 5422.502,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 3199.975,
+    "max_area_outside_45deg_layer_envelope_mm2": 147.985104,
+    "worst_layer_boundary_offset_mm": 0.203079
+   }
+  },
+  "art_waves": {
+   "mesh": {
+    "triangles": 8562,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 10513.112,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 6381.607,
+    "max_area_outside_45deg_layer_envelope_mm2": 147.985104,
+    "worst_layer_boundary_offset_mm": 0.203079
+   }
+  },
+  "bumper": {
+   "mesh": {
+    "triangles": 9862,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 8323.318,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 1036.559,
+    "max_area_outside_45deg_layer_envelope_mm2": 949.786867,
+    "worst_layer_boundary_offset_mm": 7.96
+   }
+  },
+  "bumper_dropin": {
+   "mesh": {
+    "triangles": 9846,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 6312.272,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 1036.559,
+    "max_area_outside_45deg_layer_envelope_mm2": 102.483791,
+    "worst_layer_boundary_offset_mm": 7.96
+   }
+  },
+  "bumper_dropin_fit": {
+   "mesh": {
+    "triangles": 10374,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 6664.102,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 1036.559,
+    "max_area_outside_45deg_layer_envelope_mm2": 221.225645,
+    "worst_layer_boundary_offset_mm": 7.96
+   }
+  },
+  "bumper_dropin_tight": {
+   "mesh": {
+    "triangles": 10374,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 6540.337,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 1036.559,
+    "max_area_outside_45deg_layer_envelope_mm2": 143.404001,
+    "worst_layer_boundary_offset_mm": 7.96
+   }
+  },
+  "bumper_loose": {
+   "mesh": {
+    "triangles": 9800,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 7810.733,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 978.348,
+    "max_area_outside_45deg_layer_envelope_mm2": 948.893639,
+    "worst_layer_boundary_offset_mm": 10.299998
+   }
+  },
+  "dummy_phone": {
+   "mesh": {
+    "triangles": 8972,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 75387.643,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 9564.55,
+    "max_area_outside_45deg_layer_envelope_mm2": 0,
+    "worst_layer_boundary_offset_mm": 1e-06
+   }
+  },
+  "plate_c00": {
+   "mesh": {
+    "triangles": 2842,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 14772.81,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 9068.325,
+    "max_area_outside_45deg_layer_envelope_mm2": 147.985295,
+    "worst_layer_boundary_offset_mm": 0.203146
+   }
+  },
+  "plate_c20": {
+   "mesh": {
+    "triangles": 2908,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 14717.568,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 9033.871,
+    "max_area_outside_45deg_layer_envelope_mm2": 147.985295,
+    "worst_layer_boundary_offset_mm": 0.203079
+   }
+  },
+  "plate_c40": {
+   "mesh": {
+    "triangles": 2906,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 14662.364,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 8999.451,
+    "max_area_outside_45deg_layer_envelope_mm2": 147.985295,
+    "worst_layer_boundary_offset_mm": 0.203014
+   }
+  },
+  "plate_coupons": {
+   "mesh": {
+    "triangles": 3832,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 3,
+    "signed_volume_mm3": 10862.014,
+    "component_bottoms_mm": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 6700.005,
+    "max_area_outside_45deg_layer_envelope_mm2": 6.1e-05,
+    "worst_layer_boundary_offset_mm": 0.200002
+   }
+  },
+  "plate_dropin": {
+   "mesh": {
+    "triangles": 2998,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 14484.448,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 8863.692,
+    "max_area_outside_45deg_layer_envelope_mm2": 147.985104,
+    "worst_layer_boundary_offset_mm": 0.203079
+   }
+  },
+  "plate_dropin_thin": {
+   "mesh": {
+    "triangles": 2734,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 10802.601,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 8863.692,
+    "max_area_outside_45deg_layer_envelope_mm2": 147.985104,
+    "worst_layer_boundary_offset_mm": 0.203079
+   }
+  },
+  "rail_coupon": {
+   "mesh": {
+    "triangles": 986,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 1460.52,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 329.648,
+    "max_area_outside_45deg_layer_envelope_mm2": 285.482067,
+    "worst_layer_boundary_offset_mm": 1.2
+   }
+  },
+  "shim_020": {
+   "mesh": {
+    "triangles": 1056,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 1877.766,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 9388.83,
+    "max_area_outside_45deg_layer_envelope_mm2": 0,
+    "worst_layer_boundary_offset_mm": 0.0
+   }
+  },
+  "shim_040": {
+   "mesh": {
+    "triangles": 1056,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 3755.532,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 9388.83,
+    "max_area_outside_45deg_layer_envelope_mm2": 0,
+    "worst_layer_boundary_offset_mm": 1e-06
+   }
+  },
+  "shim_060": {
+   "mesh": {
+    "triangles": 1056,
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "connected_components": 1,
+    "signed_volume_mm3": 5633.298,
+    "component_bottoms_mm": [
+     0.0
+    ]
+   },
+   "layers": {
+    "first_layer_material_area_mm2": 9388.83,
+    "max_area_outside_45deg_layer_envelope_mm2": 0,
+    "worst_layer_boundary_offset_mm": 1e-06
+   }
+  }
+ }
+}

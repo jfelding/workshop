@@ -1,0 +1,62 @@
+{
+ "art_voronoi": {
+  "cut_mm2": 5663.7,
+  "cut_share_of_face": 0.635,
+  "islands_dropped": 0,
+  "islands_mm2": 0,
+  "narrowest_section_mm": 12.1,
+  "webs_widened_mm2": 0.68,
+  "thin_webs_left_mm2": 0.0,
+  "thin_cuts_left_mm2": 0.0,
+  "plate": "plate_c20",
+  "volume_mm3": 5423.0,
+  "mass_g_petg": 6.9,
+  "removed_share": 0.626,
+  "overhang_mm2": 125.0
+ },
+ "art_hexfade": {
+  "cut_mm2": 1503.3,
+  "cut_share_of_face": 0.169,
+  "islands_dropped": 0,
+  "islands_mm2": 0,
+  "narrowest_section_mm": 18.8,
+  "webs_widened_mm2": 0.68,
+  "thin_webs_left_mm2": 0.0,
+  "thin_cuts_left_mm2": 0.0,
+  "plate": "plate_c20",
+  "volume_mm3": 12079.0,
+  "mass_g_petg": 15.3,
+  "removed_share": 0.166,
+  "overhang_mm2": 125.0
+ },
+ "art_waves": {
+  "cut_mm2": 2482.1,
+  "cut_share_of_face": 0.278,
+  "islands_dropped": 0,
+  "islands_mm2": 0,
+  "narrowest_section_mm": 37.0,
+  "webs_widened_mm2": 0.68,
+  "thin_webs_left_mm2": 0.0,
+  "thin_cuts_left_mm2": 0.0,
+  "plate": "plate_c20",
+  "volume_mm3": 10513.0,
+  "mass_g_petg": 13.4,
+  "removed_share": 0.274,
+  "overhang_mm2": 125.0
+ },
+ "art_chevrons": {
+  "cut_mm2": 2112.8,
+  "cut_share_of_face": 0.237,
+  "islands_dropped": 0,
+  "islands_mm2": 0,
+  "narrowest_section_mm": 40.9,
+  "webs_widened_mm2": 0.68,
+  "thin_webs_left_mm2": 0.0,
+  "thin_cuts_left_mm2": 0.0,
+  "plate": "plate_c20",
+  "volume_mm3": 11104.0,
+  "mass_g_petg": 14.1,
+  "removed_share": 0.233,
+  "overhang_mm2": 125.0
+ }
+}
