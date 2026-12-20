@@ -22,9 +22,9 @@ NOTES = {
         HARMLESS, "No USB drive or card in the printer, so no time-lapse. Stands from homing through the whole job "
                   "at every start; the job runs and the screen shows nothing.", "2026-12-19"),
     "print error 0300_8042": Note(
-        STOP, "Paused the XA Nala plate at nozzle offset calibration, with HMS 0300_9600_0001_0001. Studio's text "
-              "says front door open; the person found a speck of dust on the bed, removed it and resumed.",
-        "2026-12-19"),
+        STOP, "Front door open: the door check paused the XA Nala plate at nozzle offset calibration, with HMS "
+              "0300_9600_0001_0001. The person had opened the door to pick a speck of dust off the bed; door "
+              "shut and resumed, the job ran on.", "2026-12-19"),
     "HMS 0300_9600_0001_0001": Note(
         STOP, "Came with print error 0300_8042 (the pause at nozzle offset calibration); see that code.", "2026-12-19"),
 }

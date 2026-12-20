@@ -95,3 +95,9 @@ service with its own Tailscale Serve HTTPS port, since that machine's plain addr
 found there: the unit's bare `ExecStart=uv` failed with 203/EXEC (systemd does not search `PATH` for it; now
 started through `/bin/sh`), and `tailscale serve` on Linux needs root unless an operator is set. uv came from
 Nix. Not yet tried: days of running, a reboot.
+
+## 2026-12-20 — The 0300_8042 pause was the door, opened for the dust
+
+Correction to 2026-12-19: Bambu Studio's HMS tables give print error 0300_8042 and HMS 0300_9600_0001_0001 as
+"front door open". The person saw a speck of dust or filament on the bed and opened the door to remove it;
+the open door, not the dust, is what paused the job. Both codes are in `hms_notes.py` as stop-and-tell.
