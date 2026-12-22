@@ -1,0 +1,12 @@
+[project]
+name = "madpakke"
+version = "0.1.0"
+description = "One crank makes and wraps a packed lunch; first a hand-pulled rig that measures what the design assumed"
+requires-python = ">=3.12"
+dependencies = ["workshop[cad]"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+workshop = { workspace = true }

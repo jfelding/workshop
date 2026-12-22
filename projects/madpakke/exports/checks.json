@@ -1,0 +1,111 @@
+{
+ "motion": {
+  "butter": {
+   "tests": 9597,
+   "cutter_to_frame_mm": 3.2,
+   "wire_past_well_mm": 2.9
+  },
+  "cheese": {
+   "tests": 9597,
+   "cutter_to_frame_mm": 1.0,
+   "wire_past_well_mm": 2.9
+  }
+ },
+ "parts": {
+  "runner_left": {
+   "fits_bed": true,
+   "volume_cm3": 9.7,
+   "overhang_mm2": 59.8,
+   "watertight": true,
+   "worst_area_outside_45_mm2": 24.99
+  },
+  "runner_right": {
+   "fits_bed": true,
+   "volume_cm3": 9.7,
+   "overhang_mm2": 63.8,
+   "watertight": true,
+   "worst_area_outside_45_mm2": 25.16
+  },
+  "floor": {
+   "fits_bed": true,
+   "volume_cm3": 29.5,
+   "overhang_mm2": 0.0,
+   "watertight": true,
+   "worst_area_outside_45_mm2": 0
+  },
+  "leg_left": {
+   "fits_bed": true,
+   "volume_cm3": 83.8,
+   "overhang_mm2": 0.0,
+   "watertight": true,
+   "worst_area_outside_45_mm2": 0.0
+  },
+  "leg_right": {
+   "fits_bed": true,
+   "volume_cm3": 83.8,
+   "overhang_mm2": 0.0,
+   "watertight": true,
+   "worst_area_outside_45_mm2": 0.0
+  },
+  "frame": {
+   "fits_bed": true,
+   "volume_cm3": 80.9,
+   "overhang_mm2": 1332.0,
+   "watertight": true,
+   "worst_area_outside_45_mm2": 1260.0
+  },
+  "follower": {
+   "fits_bed": true,
+   "volume_cm3": 26.5,
+   "overhang_mm2": 0.0,
+   "watertight": true,
+   "worst_area_outside_45_mm2": 0
+  },
+  "tray": {
+   "fits_bed": true,
+   "volume_cm3": 36.8,
+   "overhang_mm2": 0.0,
+   "watertight": true,
+   "worst_area_outside_45_mm2": 0
+  },
+  "crimp_jaw": {
+   "fits_bed": true,
+   "volume_cm3": 13.9,
+   "overhang_mm2": 0.0,
+   "watertight": true,
+   "worst_area_outside_45_mm2": 0
+  },
+  "cutter_butter": {
+   "fits_bed": true,
+   "volume_cm3": 21.8,
+   "overhang_mm2": 45.3,
+   "watertight": true,
+   "worst_area_outside_45_mm2": 0.43
+  },
+  "cutter_cheese": {
+   "fits_bed": true,
+   "volume_cm3": 25.9,
+   "overhang_mm2": 45.4,
+   "watertight": true,
+   "worst_area_outside_45_mm2": 0.43
+  }
+ },
+ "walls_mm": {
+  "runner, slot to screw hole": 1.75,
+  "runner, above slot": 2.2,
+  "butter cutter, under wire screw": 0.93,
+  "butter cutter, over wire screw": 0.85,
+  "wire screw to side slot": 1.54,
+  "cutter, screw hole to inside": 9.3,
+  "leg lip": 7.5
+ },
+ "crimp_overlap_mm3": {
+  "meshed": 0.0,
+  "shifted": 55.13
+ },
+ "floor_sag_mm_5N_PLA": {
+  "machine 2.0 thick": 0.31,
+  "rig 3.0 thick": 0.19
+ },
+ "failures": []
+}

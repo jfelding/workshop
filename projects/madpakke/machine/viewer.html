@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Madpakke</title>
+<style>
+:root{--ink:#16302e;--bg:#eceee8;--line:#c6cdc5;--acc:#c94c1c}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Avenir Next",Avenir,"Segoe UI",sans-serif;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:12px 20px}
+h1{font-size:19px;margin:0;font-weight:600}nav{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;font-weight:500;color:var(--ink);background:none;border:1px solid var(--line);border-radius:6px;padding:7px 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#stage{position:relative;min-height:0}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+footer{padding:10px 20px 16px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center}
+#cap{grid-column:1/-1;font-size:18px;min-height:26px;display:flex;gap:14px;align-items:baseline}#cap b{color:var(--acc);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--acc)}body.film nav,body.film #ctl{display:none}body.film footer{display:block;padding-bottom:22px}
+#ctl{display:contents}@media(max-width:600px){header{padding:10px 14px}footer{padding:8px 14px 14px}#cap{font-size:16px;min-height:46px}}
+</style></head><body>
+<header><h1>Madpakke</h1><nav aria-label="View">
+<button data-v="closed">Closed</button><button data-v="open">See inside</button><button data-v="mech">Mechanism</button><button data-v="explode">Exploded</button></nav></header>
+<div id="stage"><canvas id="c" aria-label="3D model, drag to orbit"></canvas></div>
+<footer><div id="cap"><b id="n"></b><span id="t"></span></div><div id="ctl"><button id="play">Crank</button><input id="u" type="range" min="0" max="9" step="0.001" value="0" aria-label="Crank position"></div></footer>
+<script>window.DATA=/*DATA*/;window.BLOB="/*BLOB*/";</script><script>/*JS*/</script></body></html>

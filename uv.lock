@@ -1,11 +1,12 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 
 [manifest]
 members = [
     "dyson-ontrac-bose-qc-ultra-adapter",
     "eaton-moeller-cover-screw",
+    "madpakke",
     "oral-b-single-head-case",
     "plant-basket-anchor",
     "workshop",
@@ -769,6 +770,17 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/4b/83/5cbd8815d5d57d7fdffe738309a15d7e20c21c19f8178bb257fb78dac774/lxml-6.2.1-cp315-cp315t-win_amd64.whl", hash = "sha256:60a0ad8056e931123cfac1852f31dd03f662984b978806f8265b89452d7d315b", size = 4466203, upload-time = "2026-11-30T04:39:34.769Z" },
     { url = "https://files.pythonhosted.org/packages/98/c1/e3d231bab7df4a259eab37b9243ab09d2ab56b1631a5fb5701f22fac33c3/lxml-6.2.1-cp315-cp315t-win_arm64.whl", hash = "sha256:5401478a4870d0542b5180a4474557b21ad515ec7fc63aa2cee8d6a346ce2dd3", size = 3976588, upload-time = "2026-11-30T04:39:36.834Z" },
 ]
+
+[[package]]
+name = "madpakke"
+version = "0.1.0"
+source = { virtual = "projects/madpakke" }
+dependencies = [
+    { name = "workshop", extra = ["cad"] },
+]
+
+[package.metadata]
+requires-dist = [{ name = "workshop", extras = ["cad"], editable = "." }]
 
 [[package]]
 name = "manifold3d"

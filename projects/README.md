@@ -25,6 +25,7 @@ history. Leave a row behind.
 | <img src="eaton-moeller-cover-screw/exports/preview.png" width="220"> | [Eaton / Klöckner-Moeller enclosure cover screw](eaton-moeller-cover-screw/) | Jacob | here | printed, very good; untested in use, publish-ready |
 | <img src="plant-basket-anchor/exports/preview.png" width="220"> | [Hanging plant basket anchor](plant-basket-anchor/) | Jacob | here | second design, not printed |
 | <img src="oral-b-single-head-case/exports/preview.png" width="220"> | [Oral-B single brush head travel case](oral-b-single-head-case/) (remix of DrJones's case) | Jacob | here | printed, works; ready to publish |
+| <img src="madpakke/exports/preview.png" width="220"> | [Madpakke: one crank, one wrapped lunch](madpakke/) | Jacob | here | test rig designed, not printed |
 
 ## Rules for a project here
 
