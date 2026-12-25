@@ -26,11 +26,14 @@ Model files, from `exports/` after `./check.sh`:
 
 Pictures, the first is the cover. Only the real photos; the PNG renders stay in the README:
 
-1. `images/print-3-beside-original.jpg` (print 3 beside the original, whole length)
-2. `images/print-3-thread.jpg` (thread and tip, close up)
-3. `images/print-3-thread-flat-light.jpg` (the same in flat light, ridge count easy to compare)
-4. `images/drive-end.jpg` (the original's worn cross recess: why the hex socket)
-5. `images/side.jpg`
+1. `images/fitted-in-box.jpg` (the printed screws in the real box)
+2. `images/fitted-close-up.jpg` (a printed screw going in, beside a chewed-out original)
+3. `images/print-3-beside-original.jpg` (print 3 beside the original, whole length)
+4. `images/print-3-thread.jpg` (thread and tip, close up)
+5. `images/print-3-thread-flat-light.jpg` (the same in flat light, ridge count easy to compare)
+6. `images/drive-end.jpg` (the original's worn cross recess: why the hex socket)
+7. `images/side.jpg`
+8. `images/box-threads.jpg` (the box's moulded threads)
 
 Leave `images/print-1-beside-original.jpg` out: it shows the first print, whose thread was wrong.
 
@@ -58,8 +61,7 @@ copy. It's sold as "8 × 55": about Ø9.5 over the thread and 56 mm long.
 I swapped the cross for a 6 mm hex socket, because a cross recess in printed plastic cams out and chews up
 just like the original did. The shank is round instead of fluted, for strength.
 
-The print came out very well: thread pitch, ridge count and diameter match the original. I haven't
-tightened it into a box yet, so tell me if it binds or rattles in yours.
+It works perfectly: the printed screws are in my box and holding the lid.
 
 ### Printing
 
@@ -77,8 +79,7 @@ Tighten it into the box with a 6 mm hex key, by hand: it's a plastic thread in a
 
 ### What I'd change
 
-A few dimensions (the pitch above all) are still read off a photo rather than calipers. If yours binds,
-that's the first suspect.
+Nothing so far, it does the job.
 
 ### Source and licence
 

@@ -12,9 +12,15 @@ Length, head and thread diameters are caliper readings off the original (2026-12
 and shape, the tip cone, the shank and the collar are read off a photo of the original beside the first
 print, at about ±3 % (`cad/measurements.py` says which is which).
 
-**Status (2026-12-18): publish-ready.** Print 3 (blue-grey PETG, the fixed thread) came out very good: clean ridges,
-and pitch, ridge count and crest diameter match the original by eye. It has not yet been tried in a real box or
-lid, but we trust it. The only change since is the hex socket, 6.4 to 6.3 across flats.
+**Status (2026-12-25): works perfectly.** Printed in PETG and fitted in the real box, where the screws do
+their job (photos from 2026-12-24).
+
+![Printed screws (blue-grey) holding the lid of the real box](images/fitted-in-box.jpg)
+
+| | |
+|---|---|
+| <img src="images/fitted-close-up.jpg" width="300"> | <img src="images/box-threads.jpg" width="300"> |
+| A printed screw going in, below a chewed-out original | The box's moulded threads that the screw mates with |
 
 | | |
 |---|---|
@@ -96,4 +102,4 @@ to fit, and that interface is untested on the P3C. A plastic thread in a plastic
 
 ## What I would change
 
-Caliper the few things still read off the photo, the pitch first (`inventory/to-measure.md`).
+Nothing it needs: it works. A few dimensions are still read off a photo (`inventory/to-measure.md`).

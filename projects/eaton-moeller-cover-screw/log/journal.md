@@ -174,3 +174,9 @@ read FINISH; slot 0 still the untagged black PETG.
 
 - `listing.md` written for Printables, MakerWorld and Thingiverse. Not published: the cover photo (print 3 beside the original) is not in the repo yet.
 - Added three of the owner's print 3 photos to `images/` (2000 px, JPEG, all metadata stripped: the originals carried GPS). The whole-length one beside the original is the listing's cover. Skipped one soft macro shot and one with a doubled shadow.
+
+## 2026-12-25 — Works in the real box
+
+- Owner: the printed screws work perfectly. Added three photos of 2026-12-24 (`images/fitted-in-box.jpg`,
+  `fitted-close-up.jpg`, `box-threads.jpg`; cropped, metadata stripped). README and listing text updated.
+- Checked Printables, MakerWorld (including its drafts) and Thingiverse: the screw is not published there.
