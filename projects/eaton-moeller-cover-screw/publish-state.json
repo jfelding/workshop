@@ -1,9 +1,15 @@
 {
+  "printables": {
+    "id": 1977229,
+    "url": "https://www.printables.com/model/1977229-eaton-klockner-moeller-enclosure-cover-screw-8-x-5",
+    "published": "2026-12-25",
+    "note": "tags klocknermoeller and sparepart (no hyphens allowed); print settings fields left empty"
+  },
   "makerworld": {
-    "id": null,
-    "draft_id": 11405486,
+    "id": 3913082,
+    "url": "https://makerworld.com/en/models/3913082-eaton-klockner-moeller-cover-screw-8x55",
     "published": "2026-12-25",
     "title": "Eaton / Klöckner-Moeller cover screw 8×55",
-    "note": "submitted 2026-12-25, in MakerWorld review: add the model id and url when it is live; category Electronics; tags without 'spare part'; no print profile"
+    "note": "category Electronics; tags without 'spare part'; owner's description live"
   }
 }

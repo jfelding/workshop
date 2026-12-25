@@ -52,34 +52,19 @@ Leave `images/print-1-beside-original.jpg` out: it shows the first print, whose 
 
 ## Description
 
-Kept short on purpose; the details are in the README.
+The owner's wording (2026-12-25), used as written.
 
-The grey plastic captive screw that holds the lid on my Klöckner-Moeller (now Eaton) insulated enclosure
-had a chewed-out cross recess, and Eaton doesn't sell it as a spare. So I measured the original and drew a
-copy. It's sold as "8 × 55": about Ø9.5 over the thread and 56 mm long.
+Replacement plastic captive screw that holds the lid on my Klöckner-Moeller (now Eaton) insulated enclosure/electric. Working perfectly so far.
 
-I swapped the cross for a 6 mm hex socket, because a cross recess in printed plastic cams out and chews up
-just like the original did. The shank is round instead of fluted, for strength.
+I swapped the cross for a 6 mm hex socket to avoid it from being damaged over time like the original. For added strength and simplicity, the shank is round instead of fluted (I think that was made because of injection molding concerns only).
 
-It works perfectly: the printed screws are in my box and holding the lid.
+It works perfectly: the printed screws are in my box and holding the cover.
 
 ### Printing
 
-PETG, head down, no supports, with a brim (it's 56 mm tall on a 12 mm foot). I used 0.2 mm layers, 4 walls
-and 40 % infill on a Bambu Lab P3C; about 40 minutes and 3.6 g. Avoid metal- or carbon-filled filament: the
-enclosure is insulated, and the screw is part of that insulation.
+PETG, head down, no supports, with a brim (it's 56 mm tall on a 12 mm foot). I used 0.2 mm layers, 4 walls and 40 % infill on a Bambu Lab P3C; about 40 minutes and 3.6 g.
 
-If it doesn't fit your box, `thread_gauges.stl` has four short thread sizes in one print (the notches count
-them, 2 notches is the screw), so you can find the right size before printing another full screw.
-
-### Fitting
-
-Screw it through the lid's hole once. After that it spins freely on its thinner shank and can't fall out.
-Tighten it into the box with a 6 mm hex key, by hand: it's a plastic thread in a plastic boss.
-
-### What I'd change
-
-Nothing so far, it does the job.
+If it doesn't fit your box, `thread_gauges.stl` has four short thread sizes in one print (the notches count them, 2 notches is the screw), so you can find the right size before printing another full screw.
 
 ### Source and licence
 
