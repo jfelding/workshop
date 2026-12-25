@@ -182,3 +182,4 @@ read FINISH; slot 0 still the untagged black PETG.
 - Checked Printables, MakerWorld (including its drafts) and Thingiverse: the screw is not published there.
 - Submitted to MakerWorld (draft 11405486), in review.
 - Live on MakerWorld (3913082, with the owner's description) and Printables (1977229).
+- Live on Thingiverse (thing 7459392).
