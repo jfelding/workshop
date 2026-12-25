@@ -10,6 +10,7 @@ Finished projects live in [`projects/`](projects/), each with its source, pictur
 |---|---|---|
 | <img src="projects/dyson-ontrac-bose-qc-ultra-adapter/images/worn-pair.jpg" width="220"> | [Dyson OnTrac cushions on Bose QuietComfort Ultra](projects/dyson-ontrac-bose-qc-ultra-adapter/) | A two-part printed adapter ring: Dyson's twist-lock ear cushions on Bose headphones |
 | <img src="projects/eaton-moeller-cover-screw/images/fitted-in-box.jpg" width="220"> | [Eaton / Klöckner-Moeller enclosure cover screw](projects/eaton-moeller-cover-screw/) | A printed replacement for the captive lid screw on an insulated electrical enclosure |
+| <img src="projects/oral-b-single-head-case/images/snug-open.jpg" width="220"> | [Oral-B single brush head travel case](projects/oral-b-single-head-case/) | A print-in-place travel case for one toothbrush head, remixed from DrJones's case |
 
 ## Find your way
 
