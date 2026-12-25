@@ -1,15 +1,27 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 
 [manifest]
 members = [
+    "aeropress-accessories",
     "dyson-ontrac-bose-qc-ultra-adapter",
     "eaton-moeller-cover-screw",
     "oral-b-single-head-case",
     "plant-basket-anchor",
     "workshop",
 ]
+
+[[package]]
+name = "aeropress-accessories"
+version = "0.1.0"
+source = { virtual = "projects/aeropress-accessories" }
+dependencies = [
+    { name = "workshop", extra = ["cad"] },
+]
+
+[package.metadata]
+requires-dist = [{ name = "workshop", extras = ["cad"], editable = "." }]
 
 [[package]]
 name = "anytree"

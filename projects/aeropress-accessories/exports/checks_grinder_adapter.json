@@ -1,0 +1,18 @@
+{
+  "height": 36.2,
+  "widest": 73.8,
+  "shoulder_z": 25.2,
+  "chamber_goes_in": 13.5,
+  "gap_round_chamber_per_side": 0.5,
+  "clear_bore": 40.18,
+  "skirt_wall": 2.5,
+  "neck_wall": 1.88,
+  "cone_wall_level": 2.97,
+  "plastic_cm3": 16.7,
+  "steeper_than_45_mm2": 1079.9,
+  "worst_layer_step_mm": 0.770075,
+  "against_donors": {
+    "neck_worst_difference_mm2": 2.05,
+    "skirt_worst_difference_mm2": 8.81
+  }
+}
