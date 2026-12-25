@@ -20,6 +20,8 @@ Units are metric and prices are in DKK. Be direct and decisive. Do not hedge eve
     (`workshop-print open`, then *Print plate*) or code. Before sending, read `workshop-print status` and
     `materials` fresh: spools change between jobs. Ask the person what any untagged spool is.
     The plate is always Textured PEI (the only one owned).
+  - Do not ask whether the plate is empty, and do not check it on the camera: the printer looks for foreign objects
+    and a crooked plate itself before it prints (`equipment/bambulab-p3c/printing.md`, section 4, step 4).
   - After Send, follow the job with `workshop-print watch` until it exits; "printing" means exit 0 (layer 1, no
     alert), not RUNNING at layer 0. Report an alert to the person and leave it to them (`printing.md`, section 4).
   - Reading status and loaded materials (`workshop-print status`, `materials`) is free.
