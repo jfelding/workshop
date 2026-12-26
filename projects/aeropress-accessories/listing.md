@@ -7,7 +7,7 @@ The bean containers are not part of it.
 | Field | Value |
 |---|---|
 | Title | 1Zpresso Q Air to AeroPress grinder adapter |
-| Summary | Screws on where the Q Air's catch cup goes, so you grind straight into the AeroPress. |
+| Summary | Grind straight into an inverted AeroPress with the 1Zpresso Q Air. |
 | Licence | Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0) |
 | Remix of | https://www.thingiverse.com/thing:5162300 (survivalpanda, CC BY-NC) |
 | Category | Coffee, or the closest kitchen accessories category |
@@ -39,10 +39,8 @@ Pictures, the first is the cover:
 
 ## Description
 
-I wanted to grind straight into my AeroPress with my 1Zpresso Q Air, so this screws on where the catch cup goes.
-The other end sits on the AeroPress. It works well, here with the AeroPress inverted.
-
-Keep one hand on the crank and the other on the grinder body, otherwise it is awkward.
+Grind straight into an inverted AeroPress with the 1Zpresso Q Air. Keep one hand on the crank and the other on
+the grinder body, otherwise it feels awkward.
 
 ### Printing
 
@@ -55,7 +53,7 @@ CAD source and dimensions:
 https://github.com/jfelding/workshop/tree/main/projects/aeropress-accessories
 
 CC BY-NC 4.0. The AeroPress end is a remix of "Timemore C2 AeroPress adapter" by survivalpanda
-(https://www.thingiverse.com/thing:5162300, CC BY-NC). The thread follows Alexander Pieman's public domain Q Air
+(https://www.thingiverse.com/thing:5162300, CC BY-NC). The thread follows Alexander Pieman's Q Air
 catch cups (https://www.printables.com/model/999920-1zpresso-q-air-original-catch-cup-15-20g). Changed: a Q Air
 neck instead of the C2 thread, a thicker cone and a shoulder for the grinder. Not affiliated with 1Zpresso or
 AeroPress.
