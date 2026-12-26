@@ -7,7 +7,7 @@ The bean containers are not part of it.
 | Field | Value |
 |---|---|
 | Title | 1Zpresso Q Air to AeroPress grinder adapter |
-| Summary | Grind straight into an inverted AeroPress with the 1Zpresso Q Air. |
+| Summary | Grind straight into inverted AeroPress with the 1Zpresso Q Air. |
 | Licence | Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0) |
 | Remix of | https://www.thingiverse.com/thing:5162300 (survivalpanda, CC BY-NC) |
 | Category | Coffee, or the closest kitchen accessories category |
@@ -39,7 +39,7 @@ Pictures, the first is the cover:
 
 ## Description
 
-Grind straight into an inverted AeroPress with the 1Zpresso Q Air. Keep one hand on the crank and the other on
+Grind straight into inverted AeroPress with the 1Zpresso Q Air. Keep one hand on the crank and the other on
 the grinder body, otherwise it feels awkward.
 
 ### Printing
