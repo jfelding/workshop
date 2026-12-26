@@ -1,0 +1,16 @@
+{
+  "printables": {
+    "id": 1978983,
+    "url": "https://www.printables.com/model/1978983-1zpresso-q-air-to-aeropress-grinder-adapter",
+    "published": "2026-12-26"
+  },
+  "thingiverse": {
+    "id": 7459974,
+    "url": "https://www.thingiverse.com/thing:7459974",
+    "published": "2026-12-26",
+    "note": "marked as a remix of thing:5162300"
+  },
+  "makerworld": {
+    "note": "not published: draft 11423209. The remix source field would not take the Thingiverse address (lookup returned HTTP 400; without www, publishing failed with 'invalid remix original url'). Needs 3 real photos; category Other House Models."
+  }
+}

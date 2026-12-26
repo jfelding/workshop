@@ -26,6 +26,7 @@ Pictures, the first is the cover:
 
 1. `images/on-aeropress-inverted.jpg`
 2. `images/close-up.jpg`
+3. `images/on-aeropress-inverted-2.jpg`
 
 ## Print settings fields
 
