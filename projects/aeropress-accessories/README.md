@@ -2,8 +2,8 @@
 
 ![The classic stack pulled apart: cap, one-scoop, two two-scoop containers](exports/preview.png)
 
-Owner: Jacob Felding. Started 2026-12-25. Status: classic set and
-grinder adapter in their first print, no fit tried yet. The Go set is designed, not printed.
+Owner: Jacob Felding. Started 2026-12-25. Status: the grinder
+adapter is printed and works well; the classic containers' fit is not reported yet. The Go set is designed, not printed.
 
 Printed accessories for the AeroPress: stacking bean containers, and an adapter that lets a 1Zpresso Q Air grind
 straight into it.
@@ -29,7 +29,6 @@ One set is for the classic, the other for the Go. They do not mix.
 | <img src="exports/cap_go.png" width="220"> | Cap, Go | `exports/cap_go.stl` | | 1 | |
 | <img src="exports/one_scoop_go.png" width="220"> | One-scoop, Go | `exports/one_scoop_go.stl` | | optional | 30 ml, 46 under the cap |
 | <img src="exports/two_scoop_go.png" width="220"> | Two-scoop, Go | `exports/two_scoop_go.stl` | | 2 | 60 ml, 76 under the cap |
-
 | <img src="exports/grinder_adapter.png" width="220"> | Grinder adapter, 1Zpresso Q Air to AeroPress | `exports/grinder_adapter.stl` | separate | | |
 
 A scoop here is 30 ml, level. The container under the cap gets about 15 ml more, because the cap is hollow. Any order
@@ -44,9 +43,12 @@ turn until it is snug. Take the stack out of the plunger before you open it, and
 
 ## Grinder adapter
 
+<img src="images/on-aeropress-inverted.jpg" alt="The adapter between the Q Air and an inverted AeroPress" width="360">
+
 Screws into the 1Zpresso Q Air where its catch cup goes, so it grinds straight into the AeroPress. Slip it over the
 plain end of the chamber, or, brewing inverted, over the filter end, where four lugs turn under the flange like the
-filter cap's. The way through is 40.2 mm, as wide as the catch cup, and only widens downwards: no ledge holds grounds.
+filter cap's. Keep one hand on the crank and the
+other on the grinder body, or grinding is awkward. The way through is 40.2 mm, as wide as the catch cup, and only widens downwards: no ledge holds grounds.
 
 ![The adapter on a chamber, cut in half](exports/section_grinder_adapter.png)
 

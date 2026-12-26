@@ -76,3 +76,9 @@ plate, 1.5 g of it under the adapter's 0.8 mm thread tooth, where they would sca
 PETG Basic; grey-blue, feeder slot 3. Re-sliced with `petg-basic-4wall-20-0.4` and the same changes:
 `scratch/coffee-plate-petg-basic/job.3mf`, 3 h 37 min with the start routine, 115 g, no supports, no warnings. Sent with
 `workshop-print send --map 3` from a machine on the printer's network. This job replaces every earlier one above.
+
+## 2026-12-26 Grinder adapter works
+
+Owner: the 1Zpresso Q Air to AeroPress adapter printed and works well (PETG Basic, P3C). Not said yet: whether the
+lugs were tried at the filter end (inverted), or how the bean containers fit. Photos to follow; to be published as a
+remix of survivalpanda's Timemore C2 adapter.
