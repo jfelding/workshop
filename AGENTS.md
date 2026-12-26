@@ -20,6 +20,8 @@ Units are metric and prices are in DKK. Be direct and decisive. Do not hedge eve
     (`workshop-print open`, then *Print plate*) or code. Before sending, read `workshop-print status` and
     `materials` fresh: spools change between jobs. Ask the person what any untagged spool is.
     The plate is always Textured PEI (the only one owned).
+  - Do not ask whether the plate is empty, and do not check it on the camera: the printer looks for foreign objects
+    and a crooked plate itself before it prints (`equipment/bambulab-p3c/printing.md`, section 4, step 4).
   - After Send, follow the job with `workshop-print watch` until it exits; "printing" means exit 0 (layer 1, no
     alert), not RUNNING at layer 0. Report an alert to the person and leave it to them (`printing.md`, section 4).
   - Reading status and loaded materials (`workshop-print status`, `materials`) is free.
@@ -85,9 +87,12 @@ This repo is public and as open as it can be: code is MIT, our own design files 
 
 Hobby projects go on Printables, MakerWorld and Thingiverse. Keep it loose: these are experiments, not products.
 
-- Short and sweet. Why I made it, how to print it, how to put it together, what I would change. Details live
+- Short and sweet. What it does, how to print it, how to put it together, what I would change. Details live
   in the README; link it.
 - Write it the way a person would. No sales pitch, no list of rules or warnings, no AI-sounding filler.
+- Open with what it does, said as an instruction: "Grind straight into inverted AeroPress with the 1Zpresso
+  Q Air." No invented backstory ("I wanted to…, so this…"); give a reason for making it only if the user gave one.
+- Credit the sources and name the licence that binds. Do not write "public domain" beside a source that needs none.
 - The text lives in the project's `listing.md`, the live pages in `publish-state.json`. Sites differ a little
   (title limits, categories, tags); adapt and move on.
 - Real photos first, then the part pictures.

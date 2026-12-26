@@ -94,8 +94,11 @@ number in a doc, a log or an earlier session is history, not the current state.
      person what is on that slot. Bambu's own spools carry a tag the feeder reads, so those are reliable.
 3. The plate is the Textured PEI one: it is the only plate the workshop has (the owner, 2026-12-16), so do
    not ask. The printer does not report the plate; if another is ever bought, ask again from then on.
-4. The plate sits flat and pushed against the rear pins. A crooked plate stops the job minutes later
-   (pitfall 8), and neither the camera nor a command shows it before then.
+4. **Do not ask whether the plate is empty or seated, and do not look on the camera** (the owner, 2026-12-25). The
+   start routine checks both itself: foreign objects on the bed (stage 74) and plate alignment (pitfall 8), and it
+   stops the job if something is wrong. The camera cannot settle it anyway: with the light off and the bed down
+   the picture is too dark. `workshop-print watch` reports a stop. This is one more reason never to switch
+   those checks off. It holds for the P3C only: the Neptune has no such check, so there a person confirms the bed.
 5. `uv run workshop-print open` starts Bambu Studio with the job. If Studio is already running, it prints the
    path to open with *File → Open Project*; close any project that is open first, without saving.
 6. On the Strength tab, walls and infill read as the job's, flagged as changed, and the process preset's
@@ -187,5 +190,5 @@ Leave the part on the plate until it is cool. Then:
    sliced before the fix is patched with `bambu.mark_changed_settings(job_dir, profiles_dir)`. 2026-12-16.
 8. **"RUNNING, layer 0" is not a started print.** The LED board carrier was reported started 15 s after
    Send; minutes later the printer stopped it for a build plate misalignment that the agent did not see.
-   The plate check runs inside the start routine, after that first look. Since then: the person confirms the
-   plate is seated, and `workshop-print watch` follows the job to layer 1 (section 4, step 9). 2026-12-16.
+   The plate check runs inside the start routine, after that first look. Since then
+   `workshop-print watch` follows the job to layer 1 (section 4, step 9). 2026-12-16.

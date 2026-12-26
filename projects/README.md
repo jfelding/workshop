@@ -25,6 +25,7 @@ history. Leave a row behind.
 | <img src="eaton-moeller-cover-screw/exports/preview.png" width="220"> | [Eaton / Klöckner-Moeller enclosure cover screw](eaton-moeller-cover-screw/) | Jacob | here | printed, fitted, works; published |
 | <img src="plant-basket-anchor/exports/preview.png" width="220"> | [Hanging plant basket anchor](plant-basket-anchor/) | Jacob | here | second design, not printed |
 | <img src="oral-b-single-head-case/exports/preview.png" width="220"> | [Oral-B single brush head travel case](oral-b-single-head-case/) (remix of DrJones's case) | Jacob | here | printed, works; on MakerWorld |
+| <img src="aeropress-accessories/exports/preview.png" width="220"> | [AeroPress accessories](aeropress-accessories/) (bean containers for the plunger, grinder adapter for the 1Zpresso Q Air) | Jacob | here | grinder adapter works, containers untested |
 | <img src="mattress-stop-power-strip-holder/exports/preview.png" width="220"> | [Power strip and remote holder for a bed's mattress stop](mattress-stop-power-strip-holder/) | Jacob | here | printed, being fitted |
 
 ## Rules for a project here

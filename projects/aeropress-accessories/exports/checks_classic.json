@@ -1,0 +1,36 @@
+{
+  "tube_outside_diameter": 49.0,
+  "mouth_diameter": 44.4,
+  "cap_overlap_turning_mm3": 0.0,
+  "cap_overlap_if_pulled_0.6mm_shut_mm3": 18.6,
+  "container_overlap_turning_mm3": 0.0,
+  "container_overlap_if_pulled_0.6mm_shut_mm3": 18.6,
+  "tube_wall": 1.2,
+  "floor": 1.2,
+  "stack": "2+2+1",
+  "stack_below_plunger_rim": 103.7,
+  "room_left_below": 4.3,
+  "ml_one": 30.3,
+  "ml_two": 60.3,
+  "ml_one_under_cap": 44.7,
+  "ml_two_under_cap": 74.7,
+  "ml_stack": 165.3,
+  "one_scoop": {
+    "height": 27.7,
+    "plastic_cm3": 6.8,
+    "steeper_than_45_mm2": 0.2,
+    "worst_layer_step_mm": 0.203494
+  },
+  "two_scoop": {
+    "height": 45.3,
+    "plastic_cm3": 10.0,
+    "steeper_than_45_mm2": 0.2,
+    "worst_layer_step_mm": 0.203494
+  },
+  "cap": {
+    "height": 11.9,
+    "plastic_cm3": 8.8,
+    "steeper_than_45_mm2": 55.2,
+    "worst_layer_step_mm": 0.203449
+  }
+}

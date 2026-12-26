@@ -60,7 +60,7 @@ being fed. Empty slots report a blank `tray_type`.
 Next, with the printer idle and a person present: the same read with a slot physically emptied. Upload and
 start from code: `workshop-print send`, below.
 
-## Sending from code: the port-6000 route (built 2026-12-19, not yet tried on the P3C)
+## Sending from code: the port-6000 route (works on the P3C, 2026-12-19 and 2026-12-25)
 
 Printers without a card slot keep jobs in internal memory (eMMC). Bambu Studio writes there through a TLS
 tunnel on port 6000, not FTPS. On the H2D, FTPS answers `553` with no USB stick, exactly as on our P3C. The
